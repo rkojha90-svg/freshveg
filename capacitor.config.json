@@ -1,1 +1,1 @@
-{"appId":"com.freshveg.app","appName":"FreshVeg","webDir":"www","android":{"allowMixedContent":false}}
+{"appId":"com.freshveg.app","appName":"FreshVeg","webDir":"www","server":{"url":"https://freshveg-chi.vercel.app","cleartext":false,"allowNavigation":["freshveg-chi.vercel.app","*.supabase.co"]},"android":{"allowMixedContent":false}}
