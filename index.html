@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><meta name="theme-color" content="#2e7d32"><link rel="manifest" href="manifest.json"><title>FreshVeg</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}body{font-family:system-ui,sans-serif;background:#f1f8e9;color:#1b2b1b;max-width:520px;margin:auto;min-height:100vh;padding-bottom:70px}
+header{background:#2e7d32;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center}header b{font-size:20px}header small{display:block;opacity:.85;font-size:12px}
+.c{padding:12px}.card{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px #0002}
+.row{display:flex;gap:10px;align-items:center}.sp{justify-content:space-between}.g{flex:1}
+.em{font-size:36px}.p{font-size:18px;font-weight:700;color:#2e7d32}.m{font-size:12px;color:#666}
+button,.b{background:#2e7d32;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:600}button.o{background:#fff;color:#2e7d32;border:1.5px solid #2e7d32}button.r{background:#c62828}button.s{padding:6px 10px;font-size:12px}
+input,select{width:100%;padding:11px;border:1.5px solid #c5d9c0;border-radius:10px;font-size:15px;margin:4px 0 8px;background:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#fff;display:flex;border-top:1px solid #ddd}nav div{flex:1;text-align:center;padding:8px 2px;font-size:11px;color:#777}nav div span{display:block;font-size:20px}nav .on{color:#2e7d32;font-weight:700}
+.tag{display:inline-block;background:#e8f5e9;color:#2e7d32;border-radius:8px;padding:2px 8px;font-size:11px;margin-right:4px}.best{background:#fff3e0;color:#e65100}
+.chips{display:flex;gap:6px;overflow:auto;margin-bottom:8px}.chips button{white-space:nowrap}
+.st{padding:3px 8px;border-radius:8px;font-size:11px;font-weight:700}.st.placed{background:#fff3e0;color:#e65100}.st.accepted{background:#e3f2fd;color:#1565c0}.st.delivered{background:#e8f5e9;color:#2e7d32}.st.cancelled{background:#ffebee;color:#c62828}
+h3{margin:6px 0 8px}.hero{text-align:center;padding:30px 10px}.hero .em{font-size:70px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),LS='freshveg_v1';
+const VEG=[['🍅','Tamatar','सब्ज़ी'],['🥔','Aloo','सब्ज़ी'],['🧅','Pyaaz','सब्ज़ी'],['🥕','Gajar','सब्ज़ी'],['🥬','Palak','पत्तेदार'],['🌿','Dhaniya','पत्तेदार'],['🍆','Baingan','सब्ज़ी'],['🌶️','Hari Mirch','मसाला'],['🥒','Kheera','सलाद'],['🥦','Gobhi','सब्ज़ी'],['🫛','Matar','सब्ज़ी'],['🍋','Nimbu','मसाला'],['🍌','Kela','फल'],['🍎','Seb','फल']];
+const ROLE={customer:'🛒 ग्राहक',vendor:'🧑‍🌾 लोकल सब्ज़ी वाला',wholesaler:'🏭 थोक (Wholesale) विक्रेता'};
+let S=load(),tab='home',cat='सभी',q='',sort='price',view=null;
+function load(){try{return JSON.parse(localStorage.getItem(LS))||init()}catch(e){return init()}}
+function save(){localStorage.setItem(LS,JSON.stringify(S))}
+function init(){const b=[28.6139,77.2090],r=()=>(Math.random()-.5)*.12;
+ const U=[['v1','Ramesh Sabji Wala','vendor'],['v2','Sunita Fresh Sabji','vendor'],['v3','Mohan Thela','vendor'],['w1','Azadpur Mandi Traders','wholesaler'],['w2','Kisan Thok Bhandar','wholesaler'],['w3','Gupta Wholesale','wholesaler']].map(u=>({id:u[0],name:u[1],role:u[2],phone:'98'+Math.floor(1e8*Math.random()),lat:b[0]+r(),lng:b[1]+r(),demo:1}));
+ const L=[];U.forEach(u=>{VEG.sort(()=>Math.random()-.5).slice(0,u.role=='vendor'?7:10).forEach(v=>{const base=({Tamatar:30,Aloo:20,Pyaaz:28,Gajar:40,Palak:25,Dhaniya:60,Baingan:35,'Hari Mirch':70,Kheera:30,Gobhi:35,Matar:60,Nimbu:80,Kela:50,Seb:120})[v[1]];const p=Math.round(base*(u.role=='wholesaler'?.72:1)*(.9+Math.random()*.25));
+ L.push({id:'l'+L.length,owner:u.id,e:v[0],name:v[1],cat:v[2],price:p,qty:u.role=='wholesaler'?200+Math.floor(Math.random()*800):10+Math.floor(Math.random()*60),min:u.role=='wholesaler'?20:1,day:Date.now()})})});
+ VEG.sort((a,b)=>a[1]<b[1]?-1:1);
+ return{users:U,listings:L,orders:[],me:null,cart:[],loc:{lat:b[0],lng:b[1],set:0}}}
+const me=()=>S.users.find(u=>u.id==S.me);
+const usr=id=>S.users.find(u=>u.id==id);
+function dist(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dg=t(b.lng-a.lng),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dg/2)**2;return +(2*R*Math.asin(Math.sqrt(h))).toFixed(1)}
+const target=()=>me().role=='customer'?'vendor':'wholesaler';
+function gps(cb){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{S.loc={lat:p.coords.latitude,lng:p.coords.longitude,set:1};const m=me();if(m){m.lat=S.loc.lat;m.lng=S.loc.lng}save();cb&&cb()},()=>{alert('Location allow karein, abhi default location use ho raha hai');cb&&cb()}):cb&&cb()}
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;z-index:99;font-size:14px';document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function go(t){tab=t;view=null;render()}
+
+function render(){const A=$('#app');if(!S.me)return A.innerHTML=login();const u=me(),T=tabs(u.role);
+ A.innerHTML=`<header><div><b>🥬 FreshVeg</b><small>${u.name} • ${ROLE[u.role]}</small></div><button class="o s" onclick="logout()">बाहर</button></header><div class="c">${page(u)}</div><nav>${T.map(t=>`<div class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}${t[0]=='cart'&&S.cart.length?' ('+S.cart.length+')':''}</div>`).join('')}</nav>`}
+function tabs(r){return r=='wholesaler'?[['home','🏠','होम'],['sell','➕','माल डालें'],['orders','📦','ऑर्डर'],['stats','📊','कमाई']]:
+ r=='vendor'?[['home','🏭','थोक मंडी'],['sell','➕','मेरी दुकान'],['cmp','💰','Best Price'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]:
+ [['home','🥬','सब्ज़ी'],['cmp','💰','Best Price'],['map','📍','पास में'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]}
+function login(){return`<div class="hero"><div class="em">🥬</div><h2 style="color:#2e7d32">FreshVeg</h2><p class="m">ताज़ी सब्ज़ी • सही दाम • पास में</p></div><div class="c"><div class="card"><h3>रजिस्टर / लॉगिन</h3>
+<input id="n" placeholder="आपका नाम / दुकान का नाम"><input id="ph" type="tel" placeholder="मोबाइल नंबर" maxlength="10">
+<select id="r">${Object.entries(ROLE).map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('')}</select>
+<button style="width:100%" onclick="doLogin()">📍 लोकेशन के साथ शुरू करें</button></div>
+<p class="m" style="text-align:center">डेमो के लिए आसपास के सब्ज़ी वाले और थोक विक्रेता पहले से जुड़े हैं</p></div>`}
+function doLogin(){const n=$('#n').value.trim(),ph=$('#ph').value.trim();if(!n||ph.length<10)return alert('नाम और 10 अंकों का मोबाइल नंबर डालें');
+ let u=S.users.find(x=>x.phone==ph&&!x.demo);if(!u){u={id:'u'+Date.now(),name:n,phone:ph,role:$('#r').value,lat:S.loc.lat,lng:S.loc.lng};S.users.push(u)}S.me=u.id;tab='home';gps(()=>{save();render()})}
+function logout(){S.me=null;S.cart=[];save();render()}
+
+function page(u){const f={home:home,sell:sell,cmp:cmp,cart:cart,orders:orders,map:near,stats:stats}[tab];return f(u)}
+function lst(u){return S.listings.filter(l=>usr(l.owner).role==target()&&l.qty>0).map(l=>({...l,o:usr(l.owner),d:dist(u,usr(l.owner))}))}
+function home(u){if(u.role=='wholesaler')return wHome(u);let L=lst(u);const cats=['सभी',...new Set(VEG.map(v=>v[2]))];
+ if(cat!='सभी')L=L.filter(l=>l.cat==cat);if(q)L=L.filter(l=>l.name.toLowerCase().includes(q.toLowerCase()));
+ L.sort((a,b)=>sort=='price'?a.price-b.price:a.d-b.d);const minp={};lst(u).forEach(l=>minp[l.name]=Math.min(minp[l.name]||1e9,l.price));
+ return`<input placeholder="🔍 सब्ज़ी खोजें…" value="${q}" oninput="q=this.value;render();document.querySelector('input').focus()"><div class="chips">${cats.map(c=>`<button class="${c==cat?'':'o'} s" onclick="cat='${c}';render()">${c}</button>`).join('')}</div>
+<div class="row sp" style="margin-bottom:8px"><span class="m">${L.length} विकल्प • ${u.role=='vendor'?'थोक रेट प्रति kg (न्यूनतम मात्रा लागू)':'प्रति kg'}</span><select style="width:auto;margin:0" onchange="sort=this.value;render()"><option value="price" ${sort=='price'?'selected':''}>सबसे सस्ता</option><option value="d" ${sort=='d'?'selected':''}>सबसे पास</option></select></div>
+${L.map(l=>`<div class="card row"><div class="em">${l.e}</div><div class="g"><b>${l.name}</b> ${l.price==minp[l.name]?'<span class="tag best">🏆 Best Price</span>':''}<div class="m">${l.o.name} • 📍${l.d} km</div><div class="m">स्टॉक ${l.qty} kg${l.min>1?' • न्यूनतम '+l.min+' kg':''}</div></div><div style="text-align:right"><div class="p">₹${l.price}</div><button class="s" onclick="add('${l.id}')">+ जोड़ें</button></div></div>`).join('')||'<p class="m">कोई सब्ज़ी नहीं मिली</p>'}`}
+function add(id){const l=S.listings.find(x=>x.id==id),c=S.cart.find(x=>x.id==id);if(c)c.q+=l.min;else S.cart.push({id,q:l.min>1?l.min:1});save();toast('कार्ट में जुड़ा ✓');render()}
+function cmp(u){const L=lst(u),by={};L.forEach(l=>(by[l.name]=by[l.name]||[]).push(l));
+ return`<h3>💰 हर सब्ज़ी का सबसे अच्छा दाम</h3>`+Object.entries(by).sort().map(([n,a])=>{a.sort((x,y)=>x.price-y.price);const b=a[0];return`<div class="card"><div class="row sp"><b>${b.e} ${n}</b><span class="p">₹${b.price}/kg</span></div><div class="m">🏆 ${b.o.name} • 📍${b.d} km</div>${a.slice(1,3).map(x=>`<div class="m">${x.o.name}: ₹${x.price} • ${x.d} km</div>`).join('')}<button class="s" style="margin-top:6px" onclick="add('${b.id}')">सबसे सस्ता कार्ट में डालें</button></div>`}).join('')}
+function near(u){const L=S.users.filter(x=>x.role=='vendor').map(x=>({...x,d:dist(u,x),n:S.listings.filter(l=>l.owner==x.id&&l.qty>0).length})).sort((a,b)=>a.d-b.d);
+ return`<h3>📍 आपके पास के सब्ज़ी वाले</h3><button class="o s" onclick="gps(render)" style="margin-bottom:8px">📡 मेरी लोकेशन अपडेट करें</button>${L.map(x=>`<div class="card row"><div class="em">🧑‍🌾</div><div class="g"><b>${x.name}</b><div class="m">${x.n} सब्ज़ियाँ उपलब्ध</div></div><div style="text-align:right"><b>${x.d} km</b><br><a class="b s" style="text-decoration:none;display:inline-block;margin-top:4px" href="tel:${x.phone}">📞 कॉल</a> <a class="b s" style="text-decoration:none;display:inline-block;margin-top:4px;background:#1565c0" target="_blank" href="https://maps.google.com/?q=${x.lat},${x.lng}">🗺️</a></div></div>`).join('')}`}
+function cart(u){if(!S.cart.length)return'<div class="hero"><div class="em">🛒</div><p>कार्ट खाली है</p></div>';let tot=0;const by={};
+ S.cart.forEach(c=>{const l=S.listings.find(x=>x.id==c.id);(by[l.owner]=by[l.owner]||[]).push({c,l});});
+ return`<h3>🛒 आपका कार्ट</h3>`+Object.entries(by).map(([o,a])=>{const sub=a.reduce((s,x)=>s+x.c.q*x.l.price,0);tot+=sub;return`<div class="card"><b>${usr(o).name}</b>${a.map(x=>`<div class="row sp" style="margin:8px 0"><span>${x.l.e} ${x.l.name} ₹${x.l.price}</span><span class="row"><button class="o s" onclick="qty('${x.l.id}',-1)">−</button><b>${x.c.q} kg</b><button class="o s" onclick="qty('${x.l.id}',1)">+</button></span></div>`).join('')}<div class="row sp"><b>कुल ₹${sub}</b></div></div>`}).join('')+
+ `<div class="card"><div class="row sp"><b>कुल बिल</b><span class="p">₹${tot}</span></div><select id="pay"><option>💵 डिलीवरी पर कैश</option><option>📱 UPI (डिलीवरी पर)</option></select><input id="adr" placeholder="डिलीवरी पता / लैंडमार्क" value="${u.adr||''}"><button style="width:100%" onclick="order()">✅ ऑर्डर करें</button></div>`}
+function qty(id,d){const c=S.cart.find(x=>x.id==id),l=S.listings.find(x=>x.id==id),st=l.min>1?l.min:1;c.q+=d*st;if(c.q<=0)S.cart=S.cart.filter(x=>x!=c);if(c.q>l.qty)c.q=l.qty;save();render()}
+function order(){const u=me(),a=$('#adr').value.trim();if(!a)return alert('पता डालें');u.adr=a;const by={};S.cart.forEach(c=>{const l=S.listings.find(x=>x.id==c.id);(by[l.owner]=by[l.owner]||[]).push({lid:l.id,e:l.e,name:l.name,price:l.price,q:c.q})});
+ Object.entries(by).forEach(([o,items])=>S.orders.push({id:'o'+Date.now()+o,buyer:u.id,seller:o,items,total:items.reduce((s,i)=>s+i.q*i.price,0),status:'placed',adr:a,pay:$('#pay').value,t:Date.now()}));S.cart=[];save();toast('ऑर्डर भेज दिया ✓');go('orders')}
+function orders(u){const mine=S.orders.filter(o=>o.buyer==u.id||o.seller==u.id).sort((a,b)=>b.t-a.t);const SL={placed:'🕐 नया',accepted:'✅ स्वीकार',delivered:'📦 डिलीवर',cancelled:'❌ रद्द'};
+ return`<h3>📦 ऑर्डर</h3>`+(mine.map(o=>{const sell=o.seller==u.id,oth=usr(sell?o.buyer:o.seller);return`<div class="card"><div class="row sp"><b>${sell?'📥 ग्राहक: ':'📤 से: '}${oth.name}</b><span class="st ${o.status}">${SL[o.status]}</span></div>${o.items.map(i=>`<div class="m">${i.e} ${i.name} — ${i.q}kg × ₹${i.price}</div>`).join('')}<div class="row sp" style="margin-top:6px"><b>₹${o.total}</b><span class="m">${o.pay}</span></div><div class="m">📍 ${o.adr}</div>
+ <div class="row" style="margin-top:6px"><a class="b s" style="text-decoration:none" href="tel:${oth.phone}">📞 कॉल</a>${sell&&o.status=='placed'?`<button class="s" onclick="ost('${o.id}','accepted')">स्वीकारें</button><button class="r s" onclick="ost('${o.id}','cancelled')">रद्द</button>`:''}${sell&&o.status=='accepted'?`<button class="s" onclick="ost('${o.id}','delivered')">डिलीवर हो गया</button>`:''}${!sell&&o.status=='placed'?`<button class="r s" onclick="ost('${o.id}','cancelled')">रद्द करें</button>`:''}</div></div>`}).join('')||'<div class="hero"><div class="em">📦</div><p>अभी कोई ऑर्डर नहीं</p></div>')}
+function ost(id,s){const o=S.orders.find(x=>x.id==id);o.status=s;if(s=='accepted')o.items.forEach(i=>{const l=S.listings.find(x=>x.id==i.lid);if(l)l.qty=Math.max(0,l.qty-i.q)});if(s=='cancelled'&&o.was=='accepted')0;save();render()}
+function sell(u){const mine=S.listings.filter(l=>l.owner==u.id),w=u.role=='wholesaler';
+ return`<div class="card"><h3>➕ ${w?'थोक माल':'आज की ताज़ी सब्ज़ी'} डालें</h3><select id="vn">${VEG.map(v=>`<option>${v[0]} ${v[1]}</option>`).join('')}</select><div class="row"><input id="pr" type="number" placeholder="दाम ₹/kg"><input id="qt" type="number" placeholder="स्टॉक kg"></div>${w?'<input id="mn" type="number" placeholder="न्यूनतम ऑर्डर kg (जैसे 20)">':''}<button style="width:100%" onclick="addL()">लिस्ट करें</button></div><h3>मेरी लिस्टिंग (${mine.length})</h3>
+ ${mine.map(l=>`<div class="card row"><div class="em">${l.e}</div><div class="g"><b>${l.name}</b><div class="m">स्टॉक ${l.qty} kg${l.min>1?' • min '+l.min:''}</div></div><input style="width:80px;margin:0" type="number" value="${l.price}" onchange="upd('${l.id}',this.value)"><button class="r s" onclick="del('${l.id}')">🗑</button></div>`).join('')}`}
+function addL(){const v=VEG.find(x=>$('#vn').value.includes(x[1])),p=+$('#pr').value,q=+$('#qt').value;if(!p||!q)return alert('दाम और स्टॉक डालें');S.listings.push({id:'l'+Date.now(),owner:S.me,e:v[0],name:v[1],cat:v[2],price:p,qty:q,min:+($('#mn')?.value)||1,day:Date.now()});save();toast('लिस्ट हो गया ✓');render()}
+function upd(id,p){S.listings.find(x=>x.id==id).price=+p;save();toast('दाम अपडेट ✓')}
+function del(id){if(confirm('हटाएं?')){S.listings=S.listings.filter(x=>x.id!=id);save();render()}}
+function wHome(u){const mine=S.orders.filter(o=>o.seller==u.id),n=mine.filter(o=>o.status=='placed').length;return`<div class="card"><h3>👋 ${u.name}</h3><div class="row"><div class="g card" style="margin:0;text-align:center"><div class="p">${n}</div><div class="m">नए ऑर्डर</div></div><div class="g card" style="margin:0;text-align:center"><div class="p">${S.listings.filter(l=>l.owner==u.id).length}</div><div class="m">लिस्टिंग</div></div></div></div><div class="card"><b>📍 आपके पास के सब्ज़ी वाले</b>${S.users.filter(x=>x.role=='vendor').map(x=>({...x,d:dist(u,x)})).sort((a,b)=>a.d-b.d).map(x=>`<div class="row sp m" style="margin-top:6px"><span>${x.name}</span><span>${x.d} km <a href="tel:${x.phone}">📞</a></span></div>`).join('')}</div><button style="width:100%" onclick="go('sell')">➕ नया माल डालें</button>`}
+function stats(u){const d=S.orders.filter(o=>o.seller==u.id&&o.status=='delivered'),t=d.reduce((s,o)=>s+o.total,0),k={};d.forEach(o=>o.items.forEach(i=>k[i.name]=(k[i.name]||0)+i.q));return`<h3>📊 कमाई</h3><div class="card"><div class="p">₹${t}</div><div class="m">${d.length} डिलीवर ऑर्डर</div></div><div class="card"><b>सबसे ज़्यादा बिका</b>${Object.entries(k).sort((a,b)=>b[1]-a[1]).map(e=>`<div class="row sp m"><span>${e[0]}</span><span>${e[1]} kg</span></div>`).join('')||'<div class="m">अभी डेटा नहीं</div>'}</div>`}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>
