@@ -3569,6 +3569,14 @@ async function rcXLS(who){try{toast(zl('Excel बन रही है…','Prepa
  L.filter(x=>x.d.sN+x.d.bN>0).slice(0,60).forEach(x=>{const d=x.d,rows=[[x.u.name,x.u.role,x.u.phone||''],[ZRCE[per],rg.lab],[],['Period','Sales (Rs.)','Purchases (Rs.)'],...d.bk.map((b,i)=>[b.l,R(d.sA[i]),R(d.bA[i])]),['TOTAL',R(d.sT),R(d.bT)],[],['Sales - Item','Qty','Amount (Rs.)'],...Object.entries(d.sI).sort((a,b)=>b[1].v-a[1].v).map(e=>[e[0],R(e[1].q),R(e[1].v)]),[],['Purchases - Item','Qty','Amount (Rs.)'],...Object.entries(d.bI).sort((a,b)=>b[1].v-a[1].v).map(e=>[e[0],R(e[1].q),R(e[1].v)]),[],['Top customers','Amount (Rs.)'],...Object.entries(d.sP).sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>[rcNm(e[0]),R(e[1])]),[],['Top suppliers','Amount (Rs.)'],...Object.entries(d.bP).sort((a,b)=>b[1]-a[1]).slice(0,10).map(e=>[rcNm(e[0]),R(e[1])])];XLSX.utils.book_append_sheet(wb,W(rows,[30,16,16]),sn(x.u.name))});
  await saveFile(new Uint8Array(XLSX.write(wb,{bookType:'xlsx',type:'array'})),'FreshVeg-report-'+per+'.xlsx')}catch(e){toast('Excel error: '+String(e&&e.message||e).slice(0,70))}}
 (function(){if(typeof adminMore=='function'){const _a=adminMore;adminMore=function(){return`<button class="g" style="width:100%;margin:0 0 12px;min-height:50px;font-size:16px" onclick="rcOpen()">${zl('📊 रिपोर्ट सेंटर — हर यूज़र की रिपोर्ट (PDF + Excel)','📊 Report Center — per-user reports (PDF + Excel)')}</button>`+_a.apply(this,arguments)}}})();
+
+/* back button + Android back for full-screen panels (bill, route map, internet photo search) */
+(function(){const FS=['gis','rmap','bill'],old=window.onpopstate;
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType==1&&FS.includes(n.id)&&!n.dataset.bk){n.dataset.bk=1;history.pushState({t:1},'');
+  n.querySelectorAll('button').forEach(b=>{if(/बंद/.test(b.textContent)){b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M15 5l-7 7 7 7"/></svg>'+TR('वापस');b.onclick=()=>history.back()}})}}))).observe(document.body,{childList:true});
+ window.onpopstate=function(e){const z=x=>+(getComputedStyle(x).zIndex)||0;let top=null,tz=0;FS.forEach(id=>{const x=document.getElementById(id);if(x&&z(x)>tz){top=x;tz=z(x)}});
+  if(top){const mo=[...document.querySelectorAll('.ov')].reduce((a,x)=>Math.max(a,z(x)),0),pv=document.getElementById('pv')?99999:0;if(tz>mo&&tz>pv){top.remove();return}}
+  return old&&old.apply(this,arguments)}})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
