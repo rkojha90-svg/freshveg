@@ -226,6 +226,27 @@ header .row button{padding:6px 9px!important;font-size:13px!important}
 .chips.fl{justify-content:flex-start!important}
 html body header{gap:6px}html body header>div:first-child{min-width:0;flex:0 1 auto}html body header b{font-size:16px!important;white-space:nowrap}html body header small{font-size:11px!important;display:block;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body header .row{gap:4px!important;flex:none}html body header .row button{padding:5px 8px!important;font-size:12px!important;min-width:0}html body header .row button svg{width:17px!important;height:17px!important}
+
+/* REAL look: flat, clean, photo-first (no glass/aurora/cartoon) + steady bottom bar */
+html body{background:#f4f6f3!important}
+html body::before,html body::after,.aurora{display:none!important}
+html body .card,html body .gc,html body .oc,html body .pc{background:#fff!important;border:1px solid #e3e8e2!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .card[onclick]:hover,html body .oc:hover{transform:none!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html body header{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #e3e8e2!important;box-shadow:none!important}
+html body button:not(.o):not(.x){background:#2e7d32!important;background-image:none!important;color:#fff!important;border-radius:10px!important;box-shadow:none!important;border:0!important;text-shadow:none!important}
+html body button.o{background:#fff!important;color:#2e7d32!important;border:1px solid #cfd8cf!important;border-radius:10px!important;box-shadow:none!important}
+html body input,html body select,html body textarea{border-radius:10px!important;background:#fff!important;border:1px solid #d5dcd5!important;box-shadow:none!important}
+html body .chip,html body .chips span{border-radius:8px!important;box-shadow:none!important;background-image:none!important}
+html body nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;border-top:1px solid #dfe5de!important;box-shadow:none!important;transform:translateZ(0);will-change:transform;contain:layout paint;bottom:0!important}
+html body.kb nav{display:none!important}
+html body .im{border-radius:8px!important}
+html body .ban,html body .hero{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border-radius:12px!important}
+html body button:not(.o):not(.x):not(#zz):not(.zz){background:#2e7d32!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+html body .ban *{text-shadow:none!important}
+html body div.card.ban,html body div.card.ban.g{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border:0!important;border-radius:12px!important;color:#fff!important}
+html body .ban div[onclick],html body .ban .q>div{background:rgba(255,255,255,.14)!important;border-radius:10px!important}
+html[data-theme] body div.card.ban.ban,html body div.card.ban.ban.ban{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important}
+html body .ban::after{display:none!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3138,6 +3159,11 @@ async function backupAll(){toast('बैकअप बन रहा है…');t
   if(t=='listings')a.forEach(l=>{if(l.img){let k=seen.get(l.img);if(!k){k='i'+(seen.size+1);seen.set(l.img,k);out.images[k]=l.img}l.img='@'+k}});
   out.tables[t]=a}
  const n=Object.entries(out.tables).map(([k,v])=>k+':'+v.length).join(' ');out.counts=n;const u8=new TextEncoder().encode(JSON.stringify(out)),d=new Date().toISOString().slice(0,10);await saveFile(u8,'FreshVeg-backup-'+d+'.json');toast('✓ बैकअप तैयार • '+(u8.length/1048576).toFixed(1)+' MB • '+n)}catch(e){toast('बैकअप नहीं बना: '+e.message)}}
+
+/* strip decorative emoji from buttons/headings (keep when nothing else is left); hide bottom bar while typing */
+(function(){const RE=/[\p{Extended_Pictographic}\uFE0F\u200D]/gu;function clean(){document.querySelectorAll('button,h2,h3,h4,.chip,.chips>*,.pbtn,.oag,.sh').forEach(e=>{if(e.closest('.im,.em,nav,#fab,.hero')||e.children.length>3)return;e.childNodes.forEach(n=>{if(n.nodeType==3&&RE.test(n.nodeValue)){RE.lastIndex=0;const t=n.nodeValue.replace(RE,'').replace(/^\s+/,'');if(/[\p{L}\p{N}]/u.test(e.textContent.replace(RE,'')))n.nodeValue=t;RE.lastIndex=0}RE.lastIndex=0})})}
+const _r=render;render=function(){const r=_r.apply(this,arguments);try{clean();lead()}catch(e){}return r};function lead(){const R2=/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+(?=[\p{L}\p{N}])/u;document.querySelectorAll('#app *').forEach(e=>{if(e.children.length||e.closest('.im,.em,nav,#fab,.hero')||!e.firstChild||e.firstChild.nodeType!=3)return;const v=e.firstChild.nodeValue;if(R2.test(v))e.firstChild.nodeValue=v.replace(R2,'')})};try{clean()}catch(e){}
+addEventListener('focusin',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))document.body.classList.add('kb')});addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.body.classList.remove('kb')},120))})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
