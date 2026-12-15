@@ -2703,7 +2703,7 @@ window.onpopstate=()=>{const ov=document.querySelectorAll('.ov');if(ov.length){o
 function load(){try{const o=JSON.parse(localStorage.getItem(LS))||init();o.lang=o.lang||'en';return o}catch(e){return init()}}
 const SB='https://cbgasdkqovsbqutojwoz.supabase.co/rest/v1/',K='sb_publishable_B563bY8VkkrTj2zqUlb52A_HQDS3e97';
 const H={apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'};
-let pt;function persist(){try{let bud=1000000;localStorage.setItem(LS,JSON.stringify(S.listings&&S.listings.some(l=>l.img&&l.img.length>300)?{...S,listings:S.listings.map(l=>{if(!(l.img&&l.img.length>300))return l;if(l.owner==S.me&&l.img.length<bud&&l.img.length<80000){bud-=l.img.length;return l}return{...l,img:undefined}})}:S))}catch(e){try{localStorage.removeItem('fv_ai')}catch(_){}}}function save(){persist();clearTimeout(pt);pt=setTimeout(push,400)}
+let pt;function persist(){try{let bud=1000000;localStorage.setItem(LS,JSON.stringify(S.listings&&S.listings.some(l=>l.img&&l.img.length>300)?{...S,listings:S.listings.map(l=>{if(!(l.img&&l.img.length>300))return l;if(l.owner==S.me&&l.img.length<bud&&l.img.length<80000){bud-=l.img.length;return l}return{...l,img:undefined}})}:S))}catch(e){try{localStorage.removeItem('fv_ai');localStorage.removeItem('fv_ai2')}catch(_){}}}function save(){persist();clearTimeout(pt);pt=setTimeout(push,400)}
 async function up(t,rows){if(rows.length)await fetch(SB+t,{method:'POST',headers:{...H,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows)}).catch(()=>{})}
 const uu=u=>({id:u.id,name:u.name,phone:u.phone,role:u.role,lat:u.lat,lng:u.lng,adr:u.adr||null,blocked:!!u.blocked,upi:u.upi||null,open:u.open!==false,appr:u.appr||'approved',aadhaar4:u.aadhaar4||null});
 async function push(all){if(!S.me&&!all)return;const m=S.me=='admin'?'__none':S.me,f=x=>all||x.owner==m||x.buyer==m||x.seller==m;
@@ -3283,14 +3283,15 @@ function aNew(){const v=VEG.find(x=>x[1]==$('#an_n').value),p=+$('#an_p').value,
 function del(id){if(!confirm('इस प्रोडक्ट को हटाएँ?'))return;S.listings=S.listings.filter(x=>x.id!=id);fetch(SB+'listings?id=eq.'+id,{method:'DELETE',headers:H}).catch(()=>{});save();render()}
 
 /* auto photo: every item without photo gets one from web search, cached */
-let AI={};try{AI=JSON.parse(localStorage.getItem('fv_ai')||'{}')}catch(e){}
+let AI={};try{AI=JSON.parse(localStorage.getItem('fv_ai2')||'{}')}catch(e){}
 let aiQ=[],aiR=false,aiD=0;
 let _sl=null,_sm={},_st=0;
 function sib(k){if(_sl!==S.listings||Date.now()-_st>1500){_sl=S.listings;_st=Date.now();_sm={};for(const x of S.listings)if(x.img){const n=String(x.name||'').toLowerCase().trim();if(!_sm[n])_sm[n]=x.img}}return _sm[k]}
 function autoI(l){const k=String(l.name||'').toLowerCase().trim();if(!k)return l;const sb=sib(k);if(sb)return{...l,img:sb};if(PH.has(k.replace(/ +/g,'-')))return l;const v=AI[k];if(v)return{...l,img:v};if(v===undefined&&!aiQ.includes(k)){aiQ.push(k);setTimeout(aiRun,300)}return l}
-async function aiGet(k){const n=VE(k),q=n+' fresh';let u='';try{const w=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*').then(x=>x.json());u=((Object.values((w.query||{}).pages||{}).map(p=>(p.imageinfo||[{}])[0].thumburl).filter(Boolean))[0])||''}catch(e){}
+async function aiGet(k){const n=VE(k),q=n+' fresh';let u='';try{const L=S.listings.find(x=>String(x.name||'').toLowerCase().trim()==k)||{},c=L.cat||'',w2=/फल/.test(c)?'fruit':/नॉन/.test(c)?'raw meat fresh market':/मसाला/.test(c)?'spice':'vegetable';const rr=await fetch('/api/imgsearch?q='+encodeURIComponent(n+' '+w2+' fresh farm')).then(x=>x.json());u=((rr.results||[])[0]||{}).t||''}catch(e){}
+ if(!u)try{const w=await fetch('https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('filetype:bitmap '+q)+'&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=300&format=json&origin=*').then(x=>x.json());u=((Object.values((w.query||{}).pages||{}).map(p=>(p.imageinfo||[{}])[0].thumburl).filter(Boolean))[0])||''}catch(e){}
  if(!u)try{const r=await fetch('https://api.openverse.org/v1/images/?q='+encodeURIComponent(q)+'&page_size=3&mature=false').then(x=>x.json());u=((r.results||[])[0]||{}).thumbnail||''}catch(e){}return u}
-async function aiRun(){if(aiR)return;aiR=true;while(aiQ.length){const k=aiQ.shift(),u=await aiGet(k);if(u){AI[k]=u;aiD++}else if(navigator.onLine)AI[k]='';try{localStorage.setItem('fv_ai',JSON.stringify(AI))}catch(e){}if(aiD&&(aiD%4==0||!aiQ.length)&&(!document.activeElement||document.activeElement.tagName!='INPUT')&&!document.querySelector('.ov,#gis'))rkeep();await new Promise(r=>setTimeout(r,250))}aiR=false}
+async function aiRun(){if(aiR)return;aiR=true;while(aiQ.length){const k=aiQ.shift(),u=await aiGet(k);if(u){AI[k]=u;aiD++}else if(navigator.onLine)AI[k]='';try{localStorage.setItem('fv_ai2',JSON.stringify(AI))}catch(e){}if(aiD&&(aiD%4==0||!aiQ.length)&&(!document.activeElement||document.activeElement.tagName!='INPUT')&&!document.querySelector('.ov,#gis'))rkeep();await new Promise(r=>setTimeout(r,250))}aiR=false}
 
 /* full backup: all tables, paged, duplicate photos stored once, nothing dropped */
 async function backupAll(){toast('बैकअप बन रहा है…');try{const T=['users','listings','orders','admin_config','mandi_hist','mandi_user','khata'],out={app:'FreshVeg',made:new Date().toISOString(),tables:{},images:{}},seen=new Map();
