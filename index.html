@@ -2388,7 +2388,7 @@ function tabs(r){return r=='admin'?[['home','📊','डैशबोर्ड'],[
  r=='vendor'?[['home','🏭','थोक मंडी'],['sell','➕','मेरी दुकान'],['cmp','💰','Best Price'],['map','📍','नेविगेशन'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]:
  [['home','🥬','सब्ज़ी'],['cmp','💰','Best Price'],['map','📍','नेविगेशन'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]}
 function login(){return`<div style="text-align:right;padding:10px"><button class="o s" onclick="setLang()">${S.lang=='en'?'हिन्दी':'English'}</button></div><div class="hero"><div class="em">🥬</div><h2 style="color:#2e7d32">FreshVeg</h2><p class="m">ताज़ी सब्ज़ी • सही दाम • पास में</p></div><div class="c"><div class="card"><h3>रजिस्टर / लॉगिन</h3>
-<input id="n" placeholder="आपका नाम / दुकान का नाम"><input id="ph" type="tel" inputmode="numeric" placeholder="मोबाइल नंबर" maxlength="18">
+<input id="n" placeholder="आपका नाम / दुकान का नाम"><input id="ph" type="tel" inputmode="numeric" placeholder="मोबाइल नंबर (सिर्फ़ 10 अंक)" maxlength="18" oninput="let v=this.value.replace(/\D/g,'');if(v.length>10)v=/^(91|0)/.test(v)?v.slice(-10):v.slice(0,10);this.value=v">
 <select id="r" onchange="$('#adw').style.display=this.value=='customer'?'none':'block'">${Object.entries(ROLE).filter(e=>e[0]!='admin').map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('')}</select>
 <div id="adw" style="display:none"><input id="ad" type="tel" inputmode="numeric" maxlength="4" placeholder="आधार के आख़िरी 4 अंक (सेलर के लिए ज़रूरी)"></div>
 <button style="width:100%" onclick="doLogin()">📍 लोकेशन के साथ शुरू करें</button></div>
