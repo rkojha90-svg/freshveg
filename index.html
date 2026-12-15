@@ -310,6 +310,20 @@ html[data-theme=dark] body:not(#z) nav .on,html[data-theme=dark] body:not(#z) na
 html[data-theme=dark] body:not(#z) img.im{background:#1d2e27}
 html[data-theme=dark] body:not(#z) div.card.ban,html[data-theme=dark] body:not(#z) .ban,html[data-theme=dark] body:not(#z) .hero{background:#17492a!important}
 html[data-theme=dark] body:not(#z) [style*="background:#fff"],html[data-theme=dark] body:not(#z) [style*="background:white"]{background:#14211c!important;color:#e6f4ee!important}
+/* category: top chip bar, full-width grid */
+html body:not(#z) .cl{margin:0!important;display:block!important;background:transparent!important;border:0!important;padding:0!important}
+html body:not(#z) .cl>.sb{width:auto!important;flex-direction:row!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 8px!important;gap:8px!important;margin:0 -2px}
+html body:not(#z) .cl>.sb>div{flex:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important;padding:4px 12px 4px 4px!important;border-radius:22px!important;border:1px solid #d5dcd5!important;background:#fff!important;border-left:1px solid #d5dcd5!important;white-space:nowrap}
+html body:not(#z) .cl>.sb .sbi{width:30px!important;height:30px!important;min-width:30px;margin:0!important;border-radius:50%!important;overflow:hidden;background:transparent!important}
+html body:not(#z) .cl>.sb .sbi .im,html body:not(#z) .cl>.sb .sbi img{width:30px!important;height:30px!important;border-radius:50%!important;font-size:18px!important;line-height:30px}
+html body:not(#z) .cl>.sb span:not(.im){font-size:13px!important;font-weight:600}
+html body:not(#z) .cl>.sb>div.on{background:#2e7d32!important;color:#fff!important;border-color:#2e7d32!important}
+html body:not(#z) .cl>.sb>div.on::after{display:none!important}
+html body:not(#z) .cl>.sb>div.on span{color:#fff!important}
+html body:not(#z) .cl>.cm{width:100%!important;margin:0!important;padding:0!important}
+html[data-theme=dark] body:not(#z) .cl>.sb>div{background:#14211c!important;border-color:#2c4a3e!important;color:#d5eee3!important}
+html[data-theme=dark] body:not(#z) .cl>.sb>div.on{background:#2e7d32!important;color:#fff!important}
+html[data-theme=dark] body:not(#z) .cl{background:transparent!important;border:0!important;margin:0!important;padding:0!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
