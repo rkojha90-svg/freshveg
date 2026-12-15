@@ -230,23 +230,50 @@ html body header .row{gap:4px!important;flex:none}html body header .row button{p
 /* REAL look: flat, clean, photo-first (no glass/aurora/cartoon) + steady bottom bar */
 html body{background:#f4f6f3!important}
 html body::before,html body::after,.aurora{display:none!important}
-html body .card,html body .gc,html body .oc,html body .pc{background:#fff!important;border:1px solid #e3e8e2!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html body .card[onclick]:hover,html body .oc:hover{transform:none!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
-html body header{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #e3e8e2!important;box-shadow:none!important}
-html body button:not(.o):not(.x){background:#2e7d32!important;background-image:none!important;color:#fff!important;border-radius:10px!important;box-shadow:none!important;border:0!important;text-shadow:none!important}
-html body button.o{background:#fff!important;color:#2e7d32!important;border:1px solid #cfd8cf!important;border-radius:10px!important;box-shadow:none!important}
-html body input,html body select,html body textarea{border-radius:10px!important;background:#fff!important;border:1px solid #d5dcd5!important;box-shadow:none!important}
-html body .chip,html body .chips span{border-radius:8px!important;box-shadow:none!important;background-image:none!important}
-html body nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;border-top:1px solid #dfe5de!important;box-shadow:none!important;transform:translateZ(0);will-change:transform;contain:layout paint;bottom:0!important}
-html body.kb nav{display:none!important}
-html body .im{border-radius:8px!important}
-html body .ban,html body .hero{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border-radius:12px!important}
-html body button:not(.o):not(.x):not(#zz):not(.zz){background:#2e7d32!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
-html body .ban *{text-shadow:none!important}
-html body div.card.ban,html body div.card.ban.g{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border:0!important;border-radius:12px!important;color:#fff!important}
-html body .ban div[onclick],html body .ban .q>div{background:rgba(255,255,255,.14)!important;border-radius:10px!important}
-html[data-theme] body div.card.ban.ban,html body div.card.ban.ban.ban{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important}
-html body .ban::after{display:none!important}
+html body:not(#z) .card,html body:not(#z) .gc,html body:not(#z) .oc,html body:not(#z) .pc{background:#fff!important;border:1px solid #e3e8e2!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body:not(#z) .card[onclick]:hover,html body:not(#z) .oc:hover{transform:none!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important}
+html body:not(#z) header{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom:1px solid #e3e8e2!important;box-shadow:none!important}
+html body:not(#z) button:not(.o):not(.x){background:#2e7d32!important;background-image:none!important;color:#fff!important;border-radius:10px!important;box-shadow:none!important;border:0!important;text-shadow:none!important}
+html body:not(#z) button.o{background:#fff!important;color:#2e7d32!important;border:1px solid #cfd8cf!important;border-radius:10px!important;box-shadow:none!important}
+html body:not(#z) input,html body:not(#z) select,html body:not(#z) textarea{border-radius:10px!important;background:#fff!important;border:1px solid #d5dcd5!important;box-shadow:none!important}
+html body:not(#z) .chip,html body:not(#z) .chips span{border-radius:8px!important;box-shadow:none!important;background-image:none!important}
+html body:not(#z) nav{background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;border-top:1px solid #dfe5de!important;box-shadow:none!important;transform:translateZ(0);will-change:transform;contain:layout paint;bottom:0!important}
+html body.kb:not(#z) nav{display:none!important}
+html body:not(#z) .im{border-radius:8px!important}
+html body:not(#z) .ban,html body:not(#z) .hero{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border-radius:12px!important}
+html body:not(#z) button:not(.o):not(.x):not(#zz):not(.zz){background:#2e7d32!important;background-image:none!important;color:#fff!important;box-shadow:none!important}
+html body:not(#z) .ban *{text-shadow:none!important}
+html body:not(#z) div.card.ban,html body:not(#z) div.card.ban.g{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important;border:0!important;border-radius:12px!important;color:#fff!important}
+html body:not(#z) .ban div[onclick],html body:not(#z) .ban .q>div{background:rgba(255,255,255,.14)!important;border-radius:10px!important}
+html[data-theme] body:not(#z) div.card.ban.ban,html body:not(#z) div.card.ban.ban.ban{background:#1f6b35!important;background-image:none!important;animation:none!important;box-shadow:none!important}
+html body:not(#z) .ban::after{display:none!important}
+
+/* polish pass: flat, grocery-app style */
+html body:not(#z) .sbi,html body:not(#z) .sbi .im,html body:not(#z) .sb .sbi{border-radius:10px!important;border:0!important;box-shadow:none!important}
+html body:not(#z) .sbi .im{border-radius:10px!important;background:#f3f5f2!important}
+html body:not(#z) .sb .on,html body:not(#z) .sb .on .sbi{background:#eef5ee!important;border-radius:0!important}
+html body:not(#z) .sb .on{border-left:3px solid #2e7d32!important}
+html body:not(#z) .sb>div{border-radius:0!important}
+html body:not(#z) .gi{background:#f3f5f2!important;border-radius:8px!important;border:0!important;box-shadow:none!important}
+html body:not(#z) .gi img.im{object-fit:contain!important;background:transparent!important;image-rendering:auto}
+html body:not(#z) .gc{padding:8px!important}
+html body:not(#z) .gb,html body:not(#z) .gbp{border-radius:4px!important}
+html body:not(#z) .addb,html body:not(#z) .addb.o{border-radius:8px!important;background:#fff!important;color:#2e7d32!important;border:1.5px solid #2e7d32!important;text-transform:none;font-weight:700!important;padding:6px 14px!important}
+html body:not(#z) .chips>*,html body:not(#z) .chips .s,html body:not(#z) .cl,html body:not(#z) .chips.fl>*,html body:not(#z) .chips span,html body:not(#z) .chips div,html body:not(#z) .chips button{border-radius:8px!important;background:#fff!important;border:1px solid #d5dcd5!important;box-shadow:none!important;color:#1b2b1b!important}
+html body:not(#z) .chips .on,html body:not(#z) .chips .s.on,html body:not(#z) .chips>.on{background:#2e7d32!important;color:#fff!important;border-color:#2e7d32!important}
+html body:not(#z) .tick{background:#fff!important;border-bottom:1px solid #e3e8e2!important}
+html body:not(#z) .tick *{border-radius:6px!important;box-shadow:none!important}
+html body:not(#z) .srch,html body:not(#z) input.srch{border:1px solid #d5dcd5!important;box-shadow:none!important;outline:0!important}
+html body:not(#z) input:focus,html body:not(#z) select:focus{border-color:#2e7d32!important;box-shadow:none!important;outline:0!important}
+html body:not(#z) nav .on,html body:not(#z) nav div.on{background:transparent!important;box-shadow:none!important}
+html body:not(#z) nav .on svg,html body:not(#z) nav .on em{color:#2e7d32!important;stroke:#2e7d32!important}
+html body:not(#z) nav .on::after{content:'';display:block;height:2px;width:22px;background:#2e7d32;margin:2px auto 0;border-radius:2px}
+html body:not(#z) .hrt{background:#fff!important;box-shadow:none!important}
+html body:not(#z) [class*="off"],html body:not(#z) .gb{border-radius:4px!important}
+html body:not(#z) h1,html body:not(#z) h2{letter-spacing:-.3px}
+html body:not(#z) .tag,html body:not(#z) .pill,html body:not(#z) .bdg{border-radius:4px!important}
+html body:not(#z) nav .on span,html body:not(#z) nav div.on span{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}
+html body:not(#z) nav .on span *{color:#2e7d32!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3065,7 +3092,7 @@ function gridHTML(L,u){const minp={};lst(u).forEach(l=>minp[l.name]=Math.min(min
 function home(u){if(u.role=='wholesaler')return wHome(u);let L=lst(u);const GR=tab=='cats'&&cg?LCAT.find(g=>g[0]==cg):LCAT[0];L=L.filter(l=>GR[3].includes(l.cat));const cats=GR[3].length>1?['सभी','❤️ पसंदीदा',...GR[3]]:['सभी'];
  if(cat=='❤️ पसंदीदा')L=L.filter(l=>(S.fav||[]).includes(l.owner));else if(cat!='सभी')L=L.filter(l=>l.cat==cat);if(q)L=L.filter(vm);sortL(L);
  return`<input class="srch" placeholder="सब्ज़ी खोजें…" value="${q}" oninput="q=this.value;render();document.querySelector('input').focus()"><div class="chips">${cats.length<2?'':cats.map(c=>`<button class="${c==cat?'':'o'} s" onclick="cat='${c}';render()">${c=='नॉन-वेज'?'🍗 ':''}${c}</button>`).join('')}</div>${sortChips()}<div class="m" style="margin:0 2px 8px"><b style="color:var(--ink)">${L.length} ताज़े आइटम</b> • ${u.role=='vendor'?'थोक रेट प्रति kg':'रेट प्रति kg/दर्जन'}</div>${gridHTML(L,u)}`}
-function catIc(c,u){const g=lst(u).find(l=>l.cat==c);const E={'सब्ज़ी':'🥦','पत्तेदार':'🥬','मसाला':'🌶️','सलाद':'🥗','फल':'🍎','नॉन-वेज':'🍗'};return g?IM(g):`<span class="im">${E[c]||'🥬'}</span>`}
+function catIc(c,u){const P={'सब्ज़ी':'img/p/tamatar.jpg','पत्तेदार':'img/e/1f96c.png','मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg','फल':'img/p/seb.jpg','नॉन-वेज':'img/e/1f357.png'},E={'सब्ज़ी':'🥦','पत्तेदार':'🥬','मसाला':'🌶️','सलाद':'🥗','फल':'🍎','नॉन-वेज':'🍗'};return P[c]?`<img class="im" src="${P[c]}" alt="" onerror="this.outerHTML='<span class=im>${E[c]||''}</span>'">`:`<span class="im">${E[c]||'🥬'}</span>`}
 function catsPg(u){let L=lst(u);const cs=[...new Set(LCAT.flatMap(g=>g[3]))].filter(c=>L.some(l=>l.cat==c));let sel=cat;if(sel!='सभी'&&!cs.includes(sel))sel='सभी';if(cg&&sel=='सभी'){const GR=LCAT.find(g=>g[0]==cg);if(GR)L=L.filter(l=>GR[3].includes(l.cat))}else if(sel!='सभी')L=L.filter(l=>l.cat==sel);if(q)L=L.filter(vm);sortL(L);
  const all=['सभी',...cs],ti=sel=='सभी'?(cg?(LCAT.find(g=>g[0]==cg)||[0,0,'सभी'])[2]:'सभी आइटम'):sel;
  return`<div class="row sp" style="align-items:flex-start;margin-bottom:6px"><div><div style="font-size:24px;font-weight:800">${ti}</div><div class="m" style="color:var(--acc);font-weight:700" onclick="go('map')">📍 ${S.lang=='en'?'Delivery: ':'डिलीवरी: '}${u.adr?String(u.adr).slice(0,28):(S.lang=='en'?'choose your address':'अपना पता चुनें')} ▾</div></div></div><input class="srch" placeholder="सब्ज़ी खोजें…" value="${q}" oninput="q=this.value;render();document.querySelector('input').focus()"><div class="cl"><div class="sb">${all.map(c=>`<div class="${c==sel?'on':''}" onclick="cat='${c}';cg=null;render()"><div class="sbi">${c=='सभी'?'<span class="im">🛍️</span>':catIc(c,u)}</div><span>${c}</span></div>`).join('')}</div><div class="cm">${sortChips()}<div class="m" style="margin:0 2px 8px">${L.length} ताज़े आइटम — ${ti}</div>${gridHTML(L,u)}</div></div>`}
