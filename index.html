@@ -274,6 +274,22 @@ html body:not(#z) h1,html body:not(#z) h2{letter-spacing:-.3px}
 html body:not(#z) .tag,html body:not(#z) .pill,html body:not(#z) .bdg{border-radius:4px!important}
 html body:not(#z) nav .on span,html body:not(#z) nav div.on span{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;outline:0!important}
 html body:not(#z) nav .on span *{color:#2e7d32!important}
+
+/* ADVANCED feel: skeleton + fade-in photos, press feedback, cart bar, snackbar, sheet animation */
+@keyframes shim{to{background-position:-200% 0}}
+html body:not(#z) img.im{opacity:0;transition:opacity .28s ease;background:linear-gradient(90deg,#eceeea 25%,#f7f8f5 50%,#eceeea 75%) 0 0/200% 100%;animation:shim 1.3s linear infinite}
+html body:not(#z) img.im.ld{opacity:1;animation:none;background-color:transparent;background-image:none}
+html body:not(#z) button,html body:not(#z) .gc,html body:not(#z) .oc,html body:not(#z) nav>div,html body:not(#z) .sbi{transition:transform .12s ease,opacity .12s ease}
+html body:not(#z) button:active,html body:not(#z) .gc:active,html body:not(#z) .oc:active,html body:not(#z) nav>div:active,html body:not(#z) .sb>div:active{transform:scale(.96);opacity:.9}
+html body:not(#z) #fab{left:10px!important;right:10px!important;width:auto!important;height:50px!important;bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;border-radius:12px!important;background:#2e7d32!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(30,90,40,.35)!important;display:flex!important;justify-content:space-between!important;align-items:center!important;padding:0 16px!important;font-weight:700;font-size:15px;max-width:500px;margin:0 auto}
+html body:not(#z) #fab b{font-weight:700}html body:not(#z) #fab small{display:block;font-size:11px;font-weight:500;opacity:.85}
+html body:not(#z) #fab span{display:flex;align-items:center;gap:6px}
+html body:not(#z) > div[style*="z-index:99;font-size:14px"]{background:#1b2b1b!important;border-radius:10px!important;box-shadow:0 8px 24px rgba(0,0,0,.25)!important;bottom:calc(122px + env(safe-area-inset-bottom,0px))!important;font-size:13.5px!important;padding:10px 16px!important}
+html body:not(#z) .c{padding-bottom:128px!important}
+@keyframes slin{from{transform:translateY(28px);opacity:0}}
+html body:not(#z) .ov{animation:slin .26s cubic-bezier(.2,.8,.2,1)!important}
+html body:not(#z) .c>*{animation:fvin .24s ease both}
+html{scroll-behavior:smooth}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3191,6 +3207,13 @@ async function backupAll(){toast('बैकअप बन रहा है…');t
 (function(){const RE=/[\p{Extended_Pictographic}\uFE0F\u200D]/gu;function clean(){document.querySelectorAll('button,h2,h3,h4,.chip,.chips>*,.pbtn,.oag,.sh').forEach(e=>{if(e.closest('.im,.em,nav,#fab,.hero')||e.children.length>3)return;e.childNodes.forEach(n=>{if(n.nodeType==3&&RE.test(n.nodeValue)){RE.lastIndex=0;const t=n.nodeValue.replace(RE,'').replace(/^\s+/,'');if(/[\p{L}\p{N}]/u.test(e.textContent.replace(RE,'')))n.nodeValue=t;RE.lastIndex=0}RE.lastIndex=0})})}
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{clean();lead()}catch(e){}return r};function lead(){const R2=/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+(?=[\p{L}\p{N}])/u;document.querySelectorAll('#app *').forEach(e=>{if(e.children.length||e.closest('.im,.em,nav,#fab,.hero')||!e.firstChild||e.firstChild.nodeType!=3)return;const v=e.firstChild.nodeValue;if(R2.test(v))e.firstChild.nodeValue=v.replace(R2,'')})};try{clean()}catch(e){}
 addEventListener('focusin',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))document.body.classList.add('kb')});addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))document.body.classList.remove('kb')},120))})();
+
+/* advanced: cart bar with totals, photo fade-in, haptics */
+(function(){const _r2=render;render=function(){const r=_r2.apply(this,arguments);try{const f=document.getElementById('fab');if(f){let n=0,t=0;S.cart.forEach(c=>{const l=S.listings.find(x=>x.id==c.id);if(l){n+=c.q||1;t+=(c.q||1)*l.price}});f.innerHTML='<span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>'+(S.lang=='en'?n+(n==1?' item':' items'):n+' आइटम')+'<small>₹'+Math.round(t)+'</small></b></span><b>'+(S.lang=='en'?'View cart':'कार्ट देखें')+' ›</b>'}
+ document.querySelectorAll('img.im:not(.ld)').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')})}catch(e){}return r};
+ addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('im'))e.target.classList.add('ld')},true);
+ setInterval(()=>document.querySelectorAll('img.im:not(.ld)').forEach(i=>{if(i.complete)i.classList.add('ld')}),1200);
+ addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.addb,.stp button,.gc button')){try{navigator.vibrate&&navigator.vibrate(10)}catch(_){}}},true)})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
