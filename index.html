@@ -210,6 +210,22 @@ button.oag{border:1.5px solid var(--acc)!important;background:transparent!import
 
 html body .gc button.addb,html body button.oag{border:1.5px solid var(--acc)!important;background:transparent!important;background-image:none!important;color:var(--acc)!important;box-shadow:none!important}
 html body .stp button{background:var(--acc)!important;background-image:none!important;color:#fff!important;box-shadow:none!important}html body .stp button:first-child{background:var(--card)!important;color:var(--ink)!important}
+
+/* compact aligned menu */
+html body nav{padding:2px 4px calc(2px + env(safe-area-inset-bottom))!important;border-radius:16px 16px 0 0!important}
+html body nav div{padding:5px 0 4px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;min-width:0}
+html body nav div span{height:24px!important;width:42px!important;margin:0!important;display:flex!important;align-items:center;justify-content:center;border-radius:12px}
+html body nav div .ic,html body nav div svg{width:19px!important;height:19px!important}
+html body nav div.on span{width:42px!important;height:24px!important}
+html body nav div em{font-size:9.5px!important;line-height:1.1!important;max-width:100%;text-align:center;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+html body nav .bd{top:2px!important;left:calc(50% + 4px)!important;min-width:15px!important;height:15px!important;font-size:9px!important;line-height:15px!important}
+.c{padding-bottom:78px!important}#fab{bottom:76px!important;width:50px;height:50px;border-radius:16px}
+.chips.fl{flex-wrap:nowrap!important;overflow-x:auto;margin:0 0 6px!important;padding:2px 2px 8px!important;gap:6px}.chips.fl button{padding:6px 12px!important;font-size:12.5px!important;flex:none}
+header .row button{padding:6px 9px!important;font-size:13px!important}
+
+.chips.fl{justify-content:flex-start!important}
+html body header{gap:6px}html body header>div:first-child{min-width:0;flex:0 1 auto}html body header b{font-size:16px!important;white-space:nowrap}html body header small{font-size:11px!important;display:block;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body header .row{gap:4px!important;flex:none}html body header .row button{padding:5px 8px!important;font-size:12px!important;min-width:0}html body header .row button svg{width:17px!important;height:17px!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
