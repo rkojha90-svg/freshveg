@@ -2442,23 +2442,23 @@ function mkPDF(list){const pg=[];let c,y;const np=()=>{c=[];pg.push(c);y=800};
  const T=(x,yy,t,z,b,col)=>c.push((col||'0 g')+' BT /F'+(b?2:1)+' '+(z||10)+' Tf '+x+' '+yy+' Td ('+aS(t)+') Tj ET'),
  RC=(x,yy,w,h,col)=>c.push(col+' rg '+x+' '+yy+' '+w+' '+h+' re f'),
  TW=(x,yy,t,z,b)=>T(x-(aS(t).length*z*(b?.56:.5)),yy,t,z,b);
- list.forEach(o=>{np();const se=usr(o.seller)||{name:'?'},bu=usr(o.buyer)||{name:'?'},done=o.status=='delivered';
-  RC(0,770,595,72,'0.18 0.49 0.2');T(36,806,'FreshVeg',22,1,'1 g');T(36,784,'Fresh vegetables & fruits marketplace',9,0,'1 g');
-  T(400,806,done?'FINAL BILL':'ORDER SLIP',16,1,'1 g');T(400,788,'Status: '+o.status.toUpperCase(),9,0,'1 g');
-  y=745;T(36,y,'Order: '+String(o.id).slice(-8),10,1);T(300,y,'Date: '+new Date(o.t).toLocaleString('en-IN'),10);y-=16;T(36,y,'Payment: '+String(o.pay||'').replace(/[^\x20-\x7e]/g,'').trim(),10);y-=22;
-  T(36,y,'Seller',9,1,'0.4 g');T(300,y,'Buyer',9,1,'0.4 g');y-=13;T(36,y,se.name,11,1);T(300,y,bu.name,11,1);y-=13;T(36,y,'Ph: '+(se.phone||''),10);T(300,y,'Ph: '+(bu.phone||''),10);y-=13;T(300,y,'Addr: '+String(o.adr||'').slice(0,45),9);if(o.dtype){y-=13;T(300,y,(o.dtype=='pickup'?'Pickup':'Home delivery')+(o.slot?' | slot '+(['सुबह (7-10)','दोपहर (12-3)','शाम (5-8)'].indexOf(o.slot)+1):''),9)}y-=22;
-  const head=()=>{RC(36,y-5,523,18,'0.9 0.95 0.9');T(42,y,'#',9,1);T(65,y,'Item',9,1);T(300,y,'Weight (kg)',9,1);T(385,y,'Rate (Rs/kg)',9,1);T(475,y,'Amount (Rs)',9,1);y-=20};head();
-  let kg=0;o.items.forEach((i,n)=>{if(y<70){np();y=800;head()}const a=i.q*i.price;kg+=+i.q;T(42,y,n+1,10);T(65,y,VE(i.name)+(i.disc>0?'  (MRP '+(+i.mrp).toFixed(2)+', '+i.disc+'% off)':''),10);T(300,y,(+i.q).toFixed(2),10);T(385,y,(+i.price).toFixed(2),10);T(475,y,a.toFixed(2),10);c.push('0.85 g 36 '+(y-5)+' 523 0.5 re f');y-=18});
-  if(y<230){np();y=800}
-  y-=6;T(300,y,'Total weight: '+kg.toFixed(2)+' kg',10,1);if(+o.fee){y-=14;T(300,y,'Delivery fee: Rs. '+(+o.fee).toFixed(2),10)}if(+o.off){y-=14;T(300,y,'Coupon '+(o.coupon||'')+': -Rs. '+(+o.off).toFixed(2),10)}y-=20;RC(300,y-8,259,26,'0.18 0.49 0.2');T(308,y,'TOTAL BILL',11,1,'1 g');T(470,y,'Rs. '+(+o.total).toFixed(2),12,1,'1 g');y-=40;
+ list.forEach(o=>{np();const se=usr(o.seller)||{name:'?'},bu=usr(o.buyer)||{name:'?'},done=o.status=='delivered',X=117,W=360,R=X+W,TOP=810;let top=TOP;y=top;
+  const frame=(t,b)=>c.push('0.15 0.45 0.2 RG 1.2 w '+X+' '+b+' '+W+' '+(t-b)+' re S'),LN=(yy)=>RC(X+10,yy,W-20,.6,'0.75 0.75 0.75'),cut=(t,n)=>String(t||'').slice(0,n);
+  RC(X,y-44,W,44,'0.18 0.49 0.2');T(X+12,y-24,'FreshVeg',18,1,'1 g');T(X+12,y-38,'Fresh vegetables & fruits',8,0,'1 g');T(R-108,y-24,done?'FINAL BILL':'ORDER SLIP',12,1,'1 g');T(R-108,y-38,'Status: '+o.status.toUpperCase(),8,0,'1 g');y-=62;
+  T(X+12,y,'Bill No: '+String(o.id).slice(-8),9,1);T(X+175,y,'Date: '+new Date(o.t).toLocaleString('en-IN'),9);y-=12;T(X+12,y,'Payment: '+String(o.pay||'').replace(/[^\x20-\x7e]/g,'').trim(),9);y-=16;LN(y+6);y-=6;
+  T(X+12,y,'Seller',8,1,'0.4 g');T(X+190,y,'Buyer',8,1,'0.4 g');y-=12;T(X+12,y,cut(se.name,26),10,1);T(X+190,y,cut(bu.name,26),10,1);y-=12;T(X+12,y,'Ph: '+(se.phone||''),9);T(X+190,y,'Ph: '+(bu.phone||''),9);y-=11;T(X+190,y,'Addr: '+cut(o.adr,36),8);if(o.dtype){y-=11;T(X+190,y,(o.dtype=='pickup'?'Pickup':'Home delivery')+(o.slot?' | slot '+(['सुबह (7-10)','दोपहर (12-3)','शाम (5-8)'].indexOf(o.slot)+1):''),8)}y-=14;
+  const head=()=>{RC(X+6,y-4,W-12,16,'0.9 0.95 0.9');T(X+10,y,'#',8,1);T(X+26,y,'Item',8,1);T(X+176,y,'Qty',8,1);T(X+226,y,'Rate',8,1);T(X+288,y,'Amount',8,1);y-=17};head();
+  let kg=0;o.items.forEach((i,n)=>{if(y<110){frame(top,y+6);np();top=TOP;y=top-20;head()}const a=i.q*i.price,u=UN(i.name)=='dozen'?'dz':'kg';if(u=='kg')kg+=+i.q;T(X+10,y,n+1,9);T(X+26,y,cut(VE(i.name),26)+(i.disc>0?' ('+i.disc+'% off)':''),9);T(X+176,y,(+i.q).toFixed(2)+' '+u,9);T(X+226,y,(+i.price).toFixed(2),9);T(X+288,y,a.toFixed(2),9);LN(y-5);y-=15});
+  if(y<190){frame(top,y+6);np();top=TOP;y=top-20}
+  y-=4;T(X+190,y,'Total weight: '+kg.toFixed(2)+' kg',9,1);if(+o.fee){y-=13;T(X+190,y,'Delivery fee: Rs. '+(+o.fee).toFixed(2),9)}if(+o.off){y-=13;T(X+190,y,'Coupon '+cut(o.coupon,10)+': -Rs. '+(+o.off).toFixed(2),9)}y-=20;RC(X+176,y-8,W-186,24,'0.18 0.49 0.2');T(X+184,y,'TOTAL',10,1,'1 g');T(X+262,y,'Rs. '+(+o.total).toFixed(2),11,1,'1 g');y-=26;
   const up=(se.upi||'').trim();
   if(up){const u='upi://pay?pa='+up+'&pn='+encodeURIComponent(se.name)+'&am='+(+o.total).toFixed(2)+'&cu=INR&tn='+encodeURIComponent('FreshVeg '+String(o.id).slice(-8));
-   const q=qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount(),m=4,sz=130/(n+2*m),X=36,Y=y-130;RC(X,Y,130,130,'1 1 1');
-   for(let r=0;r<n;r++){let s0=-1;for(let k=0;k<=n;k++){const d=k<n&&q.isDark(r,k);if(d&&s0<0)s0=k;if(!d&&s0>=0){RC(X+(s0+m)*sz,Y+130-(r+m+1)*sz,(k-s0)*sz,sz+.2,'0 0 0');s0=-1}}}
-   c.push('0.6 G 36 '+Y+' 130 130 re S');T(185,y-30,'Scan to pay (UPI)',12,1);T(185,y-50,'UPI ID: '+up,11);T(185,y-68,'Pay to: '+se.name,10);T(185,y-84,'Amount: Rs. '+(+o.total).toFixed(2),10,1)}
-  else{T(36,y-10,'Seller has not added a UPI ID. Pay as agreed with the seller.',10)}
-  RC(36,62,523,1.2,'0.2 0.5 0.25');TW(297.5,44,'Thank you! Visit again.',11,1);RC(36,30,523,1.2,'0.2 0.5 0.25')});
- const ob=[];const add=t=>ob.push(t);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>');
+   const q=qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount(),m=3,Z=96,sz=Z/(n+2*m),QX=X+12,QY=y-Z;RC(QX,QY,Z,Z,'1 1 1');
+   for(let r=0;r<n;r++){let s0=-1;for(let k=0;k<=n;k++){const d=k<n&&q.isDark(r,k);if(d&&s0<0)s0=k;if(!d&&s0>=0){RC(QX+(s0+m)*sz,QY+Z-(r+m+1)*sz,(k-s0)*sz,sz+.2,'0 0 0');s0=-1}}}
+   c.push('0.6 G '+QX+' '+QY+' '+Z+' '+Z+' re S');T(X+124,y-22,'Scan to pay (UPI)',10,1);T(X+124,y-38,'UPI: '+cut(up,30),9);T(X+124,y-52,'Pay to: '+cut(se.name,26),9);T(X+124,y-66,'Amount: Rs. '+(+o.total).toFixed(2),9,1);y=QY-14}
+  else{T(X+12,y-10,'Seller has not added a UPI ID. Pay as agreed.',9);y-=28}
+  RC(X+10,y,W-20,1.2,'0.2 0.5 0.25');TW(X+W/2,y-16,'Thank you! Visit again.',11,1);RC(X+10,y-28,W-20,1.2,'0.2 0.5 0.25');frame(top,y-40)});
+  const ob=[];const add=t=>ob.push(t);add('<</Type/Catalog/Pages 2 0 R>>');add('');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>');add('<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold>>');
  const kids=[];pg.forEach(p=>{const st=p.join('\n');add('<</Length '+st.length+'>>\nstream\n'+st+'\nendstream');const ci=ob.length;add('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+ci+' 0 R>>');kids.push(ob.length)});
  ob[1]='<</Type/Pages/Count '+kids.length+'/Kids['+kids.map(k=>k+' 0 R').join(' ')+']>>';
  let out='%PDF-1.4\n';const off=[];ob.forEach((t,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+t+'\nendobj\n'});const x=out.length;
