@@ -372,6 +372,21 @@ html[data-theme=light] body:not(#z) > div.tst{background:#fff!important;color:#1
 html[data-theme=dark] body:not(#z) > div.tst{background:#14211c!important;color:#e6f4ee!important;border:1px solid #2c4a3e!important}
 html[data-theme=light] body:not(#z) .stp button:not(#zz):not(#zy){background:#46b983!important;color:#fff!important}
 html[data-theme=light] body:not(#z) .stp button:first-child:not(#zz):not(#zy){background:#fff!important;color:#2f9e5f!important;border:1px solid #bfe3cf!important}
+/* Amazon-style bottom nav: white bar, line icons, top indicator on active tab */
+html body:not(#z) nav{height:auto;padding:0 0 env(safe-area-inset-bottom)!important;border-top:1px solid #d5d9d9!important;box-shadow:none!important;background:#fff!important}
+html body:not(#z) nav>div{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:9px 2px 7px!important;font-size:11px!important;font-weight:500!important;color:#565959!important;overflow:visible!important;position:relative}
+html body:not(#z) nav>div svg{width:24px!important;height:24px!important;stroke-width:1.7!important;color:#565959;stroke:#565959}
+html body:not(#z) nav>div.on,html body:not(#z) nav>.on{color:#007185!important;font-weight:700!important}
+html body:not(#z) nav>div.on svg,html body:not(#z) nav>.on svg{color:#007185!important;stroke:#007185!important;stroke-width:2!important}
+html body:not(#z) nav>div.on span,html body:not(#z) nav>div.on span *{color:#007185!important}
+html body:not(#z) nav>div.on::after{content:''!important;display:block!important;position:absolute!important;top:0;left:12%;right:12%;width:auto!important;height:3px!important;margin:0!important;background:#007185!important;border-radius:0 0 3px 3px!important}
+html body:not(#z) nav>div:active{background:#f3f7f7!important;transform:none!important;opacity:1!important}
+html[data-theme=dark] body:not(#z) nav{background:#131a1a!important;border-top:1px solid #2b3a3a!important}
+html[data-theme=dark] body:not(#z) nav>div{color:#9fb0b0!important}
+html[data-theme=dark] body:not(#z) nav>div svg{stroke:#9fb0b0;color:#9fb0b0}
+html[data-theme=dark] body:not(#z) nav>div.on,html[data-theme=dark] body:not(#z) nav>div.on span{color:#4fd1c5!important}
+html[data-theme=dark] body:not(#z) nav>div.on svg{stroke:#4fd1c5!important}
+html[data-theme=dark] body:not(#z) nav>div.on::after{background:#4fd1c5!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
