@@ -3361,6 +3361,10 @@ function ci(){try{document.querySelectorAll('a[href^="tel:"],button,a.b').forEac
 (function(){const _r8=render;render=function(){const r=_r8.apply(this,arguments);ci();return r};if(typeof ovl=='function'){const _o8=ovl;ovl=function(){const r=_o8.apply(this,arguments);ci();return r}}})();
 
 (function(){const _r9=render;render=function(){const r=_r9.apply(this,arguments);try{document.querySelectorAll('.chips').forEach(c=>{const a=c.querySelector('.on,.s.on,button:not(.o)');if(a&&c.scrollWidth>c.clientWidth&&!c.dataset.sc){c.dataset.sc=1;c.scrollLeft=Math.max(0,a.offsetLeft-20)}})}catch(e){}return r}})();
+
+/* bill: tap -> PDF opens inline in-app viewer (no download); UPI QR shown under the pages */
+(function(){const _pd=pdfDl;pdfDl=async function(id){const o=S.orders.find(x=>x.id==id);if(!o)return;try{toast('बिल खुल रहा है…');const se=usr(o.seller)||{name:'?'},up=(se.upi||'').trim(),p=openPV(mkPDF([o]),'FreshVeg-bill-'+String(id).slice(-8)+'.pdf','Bill #'+String(id).slice(-8));await p;if(up){const B=document.getElementById('pvb');if(B&&!document.getElementById('pvupi')){const uri='upi://pay?pa='+up+'&pn='+encodeURIComponent(se.name)+'&am='+Math.round(+o.total).toFixed(2)+'&cu=INR&tn='+encodeURIComponent('FreshVeg '+String(o.id).slice(-8));const c=document.createElement('div');c.id='pvupi';c.style.cssText='margin:0 auto 14px;max-width:420px';c.innerHTML='<a href="'+uri+'" style="display:block;text-align:center;background:#2e7d32;color:#fff;border-radius:12px;padding:13px;text-decoration:none;font-weight:700">UPI ऐप में पेमेंट करें</a>';B.append(c)}}return p}catch(e){toast('PDF error: '+String(e&&e.message||e).slice(0,80))}};
+showBill=function(id){return pdfDl(id)};window.billDl=function(id){return pdfDl(id)}})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
