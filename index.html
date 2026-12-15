@@ -2388,12 +2388,12 @@ function tabs(r){return r=='admin'?[['home','📊','डैशबोर्ड'],[
  r=='vendor'?[['home','🏭','थोक मंडी'],['sell','➕','मेरी दुकान'],['cmp','💰','Best Price'],['map','📍','नेविगेशन'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]:
  [['home','🥬','सब्ज़ी'],['cmp','💰','Best Price'],['map','📍','नेविगेशन'],['cart','🛒','कार्ट'],['orders','📦','ऑर्डर']]}
 function login(){return`<div style="text-align:right;padding:10px"><button class="o s" onclick="setLang()">${S.lang=='en'?'हिन्दी':'English'}</button></div><div class="hero"><div class="em">🥬</div><h2 style="color:#2e7d32">FreshVeg</h2><p class="m">ताज़ी सब्ज़ी • सही दाम • पास में</p></div><div class="c"><div class="card"><h3>रजिस्टर / लॉगिन</h3>
-<input id="n" placeholder="आपका नाम / दुकान का नाम"><input id="ph" type="tel" placeholder="मोबाइल नंबर" maxlength="10">
+<input id="n" placeholder="आपका नाम / दुकान का नाम"><input id="ph" type="tel" inputmode="numeric" placeholder="मोबाइल नंबर" maxlength="18">
 <select id="r" onchange="$('#adw').style.display=this.value=='customer'?'none':'block'">${Object.entries(ROLE).filter(e=>e[0]!='admin').map(e=>`<option value="${e[0]}">${e[1]}</option>`).join('')}</select>
 <div id="adw" style="display:none"><input id="ad" type="tel" inputmode="numeric" maxlength="4" placeholder="आधार के आख़िरी 4 अंक (सेलर के लिए ज़रूरी)"></div>
 <button style="width:100%" onclick="doLogin()">📍 लोकेशन के साथ शुरू करें</button></div>
 <p class="m" style="text-align:center;margin-bottom:6px"><a href="#" onclick="adminLogin();return false" style="color:#2e7d32">🔐 एडमिन लॉगिन</a></p><p class="m" style="text-align:center">डेमो के लिए आसपास के सब्ज़ी वाले और थोक विक्रेता पहले से जुड़े हैं</p><p class="m" style="text-align:center;opacity:.6;margin-top:10px">v3.0 • 15 Dec 2026</p></div>`}
-async function doLogin(){await pull();const n=$('#n').value.trim(),ph=$('#ph').value.trim();if(!n||ph.length<10)return alert('नाम और 10 अंकों का मोबाइल नंबर डालें');
+async function doLogin(){await pull();const n=$('#n').value.trim(),ph=($('#ph').value||'').replace(/\D/g,'').slice(-10);if(!n){$('#n').focus();return toast('पहले अपना नाम / दुकान का नाम डालें')}if(ph.length<10){$('#ph').focus();return toast('10 अंकों का मोबाइल नंबर डालें')}
  let u=S.users.find(x=>x.phone==ph&&!x.demo);if(u&&u.blocked)return alert('आपका अकाउंट बंद है');if(!u&&$('#r').value!='customer'&&!/^\d{4}$/.test(($('#ad').value||'').trim()))return alert('सेलर के लिए आधार के आख़िरी 4 अंक डालें');if(!u){u={id:'u'+Date.now(),name:n,phone:ph,role:$('#r').value,lat:S.loc.lat,lng:S.loc.lng};u.appr=u.role=='customer'?'approved':'pending';if(u.role!='customer')u.aadhaar4=$('#ad').value.trim();S.users.push(u)}S.me=u.id;tab='home';gps(()=>{save();render()})}
 function logout(){S.me&&S.me!='admin'&&0;S.me=null;S.cart=[];save();render()}
 
