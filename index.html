@@ -3964,6 +3964,9 @@ function dev2lat(w){const c=[...w],sy=[];for(let i=0;i<c.length;i++){const ch=c[
 function devEn(t){let o=t;Object.keys(DW).sort((a,b)=>b.length-a.length).forEach(k=>{o=o.split(k).join(DW[k])});return o.replace(/[\u0900-\u097F]+/g,w=>{const l=dev2lat(w);return l.charAt(0).toUpperCase()+l.slice(1)})}
 function adrTr(){try{document.querySelectorAll('.adr,.adr2').forEach(e=>{if(e.dataset.at==S.lang+e.textContent)return;arTr(e);if(S.lang=='en'){const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=devEn(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}e.dataset.at=S.lang+e.textContent})}catch(x){}}
 (function(){const _r=render;render=function(){const r=_r.apply(this,arguments);adrTr();return r};if(typeof ovl=='function'){const _o=ovl;ovl=function(){const r=_o.apply(this,arguments);adrTr();return r}}new MutationObserver(()=>adrTr()).observe(document.body,{childList:true,subtree:true})})();
+/* visible 'Details' link on tappable order cards */
+function odLnk(){try{document.querySelectorAll('.card[onclick*="cardTap(event,\'od\'"]').forEach(c=>{if(c.querySelector('.odl'))return;const d=document.createElement('div');d.className='odl m';d.style.cssText='text-align:right;margin-top:8px;font-weight:700;color:#2f7ac9;cursor:pointer';d.innerHTML=(S.lang=='en'?'View order details':'ऑर्डर का पूरा विवरण देखें')+' ›';c.appendChild(d)})}catch(x){}}
+(function(){const _r=render;render=function(){const r=_r.apply(this,arguments);odLnk();return r};new MutationObserver(()=>odLnk()).observe(document.body,{childList:true,subtree:true})})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
