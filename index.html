@@ -512,6 +512,13 @@ html body:not(#a1):not(#a2):not(#a3) .st.delivered{background:#dff6ea!important;
 html body:not(#a1):not(#a2):not(#a3) .st.placed{background:#fef0c7!important;color:#93370d!important}
 html body:not(#a1):not(#a2):not(#a3) .st.accepted{background:#d1e9ff!important;color:#175cd3!important}
 html body:not(#a1):not(#a2):not(#a3) .st.cancelled{background:#fee4e2!important;color:#b42318!important}
+html body:not(#a1):not(#a2):not(#a3) .ostc{flex-wrap:wrap!important;overflow:visible!important}
+html body:not(#a1):not(#a2):not(#a3) .ostc button{padding:5px 10px!important;font-size:12px!important;gap:4px}
+html body:not(#a1):not(#a2):not(#a3) .ostc button b{margin-left:3px}
+html body:not(#a1):not(#a2):not(#a3) .ostc .st-delivered b{color:#157a4a}
+html body:not(#a1):not(#a2):not(#a3) .ostc .st-cancelled b{color:#b42318}
+html body:not(#a1):not(#a2):not(#a3) .ostc .st-accepted b{color:#b54708}
+html body:not(#a1):not(#a2):not(#a3) .ostc .st-placed b{color:#175cd3}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3301,7 +3308,7 @@ const SLB=s=>S.lang=='en'?({placed:'New order',accepted:'Approved',delivered:'De
 function aDash(){const c=r=>S.users.filter(u=>u.role==r).length,o=S.orders,dv=o.filter(x=>x.status=='delivered').reduce((s,x)=>s+x.total,0);
  return`<h3>📊 डैशबोर्ड</h3><div class="dg"><div class="card g dt" style="--c:59,130,246;text-align:center;cursor:pointer" onclick="uf='customer';go('au')"><div class="di">👥</div><div class="p">${c('customer')}</div><div class="m">ग्राहक</div></div><div class="card g dt" style="--c:20,100,181;text-align:center;cursor:pointer" onclick="uf='vendor';go('au')"><div class="di">🥬</div><div class="p">${c('vendor')}</div><div class="m">सब्ज़ी वाले</div></div><div class="card g dt" style="--c:245,158,11;text-align:center;cursor:pointer" onclick="uf='wholesaler';go('au')"><div class="di">🏭</div><div class="p">${c('wholesaler')}</div><div class="m">थोक विक्रेता</div></div></div>
  <div class="dg"><div class="card g dt" style="--c:139,92,246;text-align:center;cursor:pointer" onclick="go('al')"><div class="di">📦</div><div class="p">${S.listings.length}</div><div class="m">लिस्टिंग</div></div><div class="card g dt" style="--c:20,97,184;text-align:center;cursor:pointer" onclick="go('ao')"><div class="di">🧾</div><div class="p">${o.length}</div><div class="m">ऑर्डर</div></div><div class="card g dt" style="--c:34,123,197;text-align:center;cursor:pointer" onclick="go('ao')"><div class="di">💰</div><div class="p" style="font-size:18px;white-space:nowrap">₹${Math.round(+dv||0).toLocaleString('en-IN')}</div><div class="m">डिलीवर कुल</div></div></div>
- <div class="card sec" style="--c:59,130,246"><b>📋 ऑर्डर स्थिति</b>${['placed','accepted','delivered','cancelled'].map(s=>`<div class="row sp m" style="cursor:pointer;padding:4px 0" onclick="opO('${s}')"><span><i class="sd sd-${s}"></i>${SLB(s)}</span><b class="pill">${o.filter(x=>x.status==s).length} ›</b></div>`).join('')}</div>${adminMore()}<button class="o" style="width:100%" onclick="pull().then(render)">🔄 रिफ्रेश</button><button class="o" style="width:100%;margin-top:8px" onclick="backupAll()">💾 पूरा बैकअप (सारा डेटा, छोटी फ़ाइल)</button>`}
+ <div class="card sec" style="--c:59,130,246"><b>📋 ऑर्डर स्थिति</b><div class="chips ochp ostc" style="margin-top:8px">${[['placed','🕐'],['accepted','✅'],['delivered','📦'],['cancelled','❌']].map(c=>`<button class="o s st-${c[0]}" onclick="opO('${c[0]}')">${c[1]} ${SLB(c[0])} <b>${o.filter(x=>x.status==c[0]).length}</b></button>`).join('')}</div></div>${adminMore()}<button class="o" style="width:100%" onclick="pull().then(render)">🔄 रिफ्रेश</button><button class="o" style="width:100%;margin-top:8px" onclick="backupAll()">💾 पूरा बैकअप (सारा डेटा, छोटी फ़ाइल)</button>`}
 function adminMore(){const o=S.orders,dl=o.filter(x=>x.status=='delivered'),rt=o.filter(x=>x.rate),av=rt.length?(rt.reduce((a,x)=>a+x.rate,0)/rt.length).toFixed(1):'-',nm=id=>usr(id)?usr(id).name:'?';
 const it={};dl.forEach(x=>x.items.forEach(i=>{it[i.name]=(it[i.name]||0)+i.q*i.price}));const top=Object.entries(it).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const sl={};dl.forEach(x=>{sl[x.seller]=(sl[x.seller]||0)+x.total});const ts=Object.entries(sl).sort((a,b)=>b[1]-a[1]).slice(0,5);
