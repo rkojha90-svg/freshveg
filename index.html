@@ -417,6 +417,7 @@ html body:not(#z):not(#zz) #arb button.g:not(.o),html body:not(#z):not(#zz) #rcb
 html[data-theme=dark] body:not(#z):not(#zz) #arb button.g:not(.o),html[data-theme=dark] body:not(#z):not(#zz) #rcb button.g:not(.o),html[data-theme=dark] body:not(#z):not(#zz) #arb .chips button:not(.o),html[data-theme=dark] body:not(#z):not(#zz) #rcb .chips button:not(.o){background:rgba(142,197,252,.18)!important;color:#cfe3ff!important;border-color:rgba(142,197,252,.35)!important}
 html body:not(#z):not(#zz) #arb .chips button.o,html body:not(#z):not(#zz) #rcb .chips button.o{color:#475569!important;border-color:#dbe3ee!important}
 html body:not(#z):not(#zz) #arb button.o,html body:not(#z):not(#zz) #rcb button.o{color:#334155!important;border-color:#cbd5e1!important;background:transparent!important}
+html body:not(#z):not(#zz) button.r,html body:not(#z):not(#zz) button.r.s{background:#dc2626!important;background-image:none!important;color:#fff!important;border:1px solid #dc2626!important;box-shadow:none!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3778,6 +3779,8 @@ const zlab=t=>{if(S.lang=='en')return t;const M={Jan:'जन',Feb:'फ़र',Ma
 /* ===== 20 km rule: customer/vendor see only sellers within RAD km ===== */
 (function(){const _r=render;render=function(){try{const u=S.me&&me();if(u&&(u.role=='customer'||u.role=='vendor')&&S.cart.length){const n=S.cart.length;S.cart=S.cart.filter(c=>{const l=S.listings.find(x=>x.id==c.id),o=l&&usr(l.owner);return o&&dist(u,o)<=RAD});if(S.cart.length!=n){try{save()}catch(e){}}}}catch(e){}return _r.apply(this,arguments)};
  const _h=home;home=function(u){const h=_h.apply(this,arguments);try{if(u&&(u.role=='customer'||u.role=='vendor')&&!lst(u).length)return`<div class="card" style="text-align:center"><div style="font-size:34px">📍</div><b>${S.lang=='en'?'No sellers within '+RAD+' km':'आपके '+RAD+' किमी के अंदर कोई विक्रेता नहीं'}</b><div class="m" style="margin-top:4px">${S.lang=='en'?'Only sellers within '+RAD+' km of your location are shown. Check that your address/location is set.':'सिर्फ़ आपकी लोकेशन से '+RAD+' किमी के अंदर के विक्रेता दिखते हैं। अपना पता/लोकेशन सही डालें।'}</div></div>`+h}catch(e){}return h}})();
+/* ===== Remove / reject / delete / cancel buttons are always red ===== */
+(function(){const RE=/हटा|डिलीट|मिटा|रिजेक्ट|अस्वीकार|रद्द|Remove|Delete|Reject|Decline|Cancel order/i,OC=/(^|[^A-Za-z])(del|rm|rmImg|catDel|aUDel|aODel|aRmImg|rej|reject|decline|remove)[A-Za-z]*\(|'cancelled'|'rejected'/;let q=0;const run=()=>{q=0;document.querySelectorAll('button:not(.r)').forEach(b=>{const t=b.textContent||'',oc=b.getAttribute('onclick')||'';if(/^\s*[✕×]\s*$/.test(t))return;if(RE.test(t)||OC.test(oc)){b.classList.remove('o');b.classList.add('r')}})};new MutationObserver(()=>{if(!q)q=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true});run()})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
