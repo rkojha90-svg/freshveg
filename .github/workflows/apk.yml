@@ -29,5 +29,6 @@ jobs:
           gh release upload apk FreshVeg.apk --clobber
           echo '{"apk":${{ github.run_number }},"url":"https://github.com/${{ github.repository }}/releases/download/apk/FreshVeg.apk"}' > version.json
           git config user.name "FreshVeg Bot"; git config user.email "bot@example.com"
+          git checkout -- capacitor.config.json package.json package-lock.json 2>/dev/null || true
           git add version.json; git commit -m "version ${{ github.run_number }} [skip ci]" || true
           git pull --rebase origin main && git push origin HEAD:main
