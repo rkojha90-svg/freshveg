@@ -512,10 +512,10 @@ html body:not(#a1):not(#a2):not(#a3) .st.delivered{background:#dff6ea!important;
 html body:not(#a1):not(#a2):not(#a3) .st.placed{background:#fef0c7!important;color:#93370d!important}
 html body:not(#a1):not(#a2):not(#a3) .st.accepted{background:#d1e9ff!important;color:#175cd3!important}
 html body:not(#a1):not(#a2):not(#a3) .st.cancelled{background:#fee4e2!important;color:#b42318!important}
-html body:not(#a1):not(#a2):not(#a3) .ostc{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important;overflow:visible!important;margin:8px 0 0!important;padding:0!important}
-html body:not(#a1):not(#a2):not(#a3) .ostc button{display:flex!important;align-items:center;justify-content:center;gap:6px;width:100%!important;padding:11px 8px!important;font-size:14px!important;font-weight:700!important;border-radius:14px!important;background:#eef4fb!important;color:#255a8c!important;border:1px solid #cfdcea!important;box-shadow:none!important;white-space:nowrap}
+html body:not(#a1):not(#a2):not(#a3) .ostc{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px!important;overflow:visible!important;margin:8px 0 0!important;padding:0!important}
+html body:not(#a1):not(#a2):not(#a3) .ostc button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%!important;min-width:0;padding:8px 2px!important;font-size:11px!important;font-weight:700!important;border-radius:14px!important;background:#eef4fb!important;color:#255a8c!important;border:1px solid #cfdcea!important;box-shadow:none!important;white-space:nowrap}
 html body:not(#a1):not(#a2):not(#a3) .ostc button svg{display:inline-block!important;width:1.15em;height:1.15em}
-html body:not(#a1):not(#a2):not(#a3) .ostc button b{margin-left:2px;font-size:15px}
+html body:not(#a1):not(#a2):not(#a3) .ostc button b{margin:0;font-size:15px}
 html body:not(#a1):not(#a2):not(#a3) .ostc .st-cancelled{background:#ec6a6a!important;color:#fff!important;border-color:#ec6a6a!important}
 </style></head><body><div id="app"></div>
 <script>
