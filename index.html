@@ -442,6 +442,15 @@ html body .vs:not(:last-child):before,html body .vs.on:not(:last-child):before{b
 html body .vs i,html body .vs.on i{background:#fff!important;border:1.5px solid #dfe7ee!important;color:#22c55e!important;box-shadow:0 1px 3px rgba(20,40,60,.12)}
 html body .vs.on i{border-color:#b9ecd0!important}
 [data-theme=dark] .tl u,[data-theme=dark] .vs:not(:last-child):before{background:#2a3b4a!important}
+/* thinner timeline, bold ticks, PDF icon */
+html body .tl u,html body .tl u.on{height:1.5px!important;box-shadow:none!important;background:#e9eef3!important}
+[data-theme=dark] body .tl u,[data-theme=dark] body .tl u.on{background:#cfd8e1!important}
+html body .vs:not(:last-child):before,html body .vs.on:not(:last-child):before{width:1.5px!important;box-shadow:none!important}
+html body .tl i svg,html body .vs i svg,html body .tl i .ic2,html body .vs i .ic2{width:15px!important;height:15px!important;margin:0!important}
+html body .tl i svg *,html body .vs i svg *,html body .tl i .ic2 *,html body .vs i .ic2 *{stroke-width:3!important;stroke:#16a34a!important}
+html body .tl i,html body .vs i{font-weight:900!important;-webkit-text-stroke:.6px currentColor}
+.pdfi{width:1.25em!important;height:1.25em!important;margin-right:.35em;vertical-align:-.25em;flex:none}
+html body .pdfi *{stroke-width:1.4!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3885,6 +3894,10 @@ function phMissList(){const seen={},o=[];S.listings.forEach(l=>{const k=String(l
 function phMissHTML(){const L=phMissList();return`<div class="card"><b>${zl('सिर्फ़ वही आइटम जिनकी फोटो कार्टून/आइकन दिख रही है','Only items still showing a cartoon/icon')}</b><div class="m" style="margin-top:4px">${zl('हर आइटम पर "गैलरी से फोटो" दबाकर अपनी असली फोटो चुनें। बाकी किसी आइटम की फोटो को छुआ नहीं जाएगा।','Tap "Pick from gallery" and choose your original photo. No other item photo is touched.')}</div></div>`+(L.map(x=>`<div class="card row" style="gap:12px">${IM0({...x.l,img:null},'l')}<div class="g"><b>${NMV(x.l.name)}</b><div class="m">${x.n} ${zl('लिस्टिंग','listings')}</div></div><button class="s" onclick="phMissPick('${x.k.replace(/'/g,"\\'")}')">📷 ${zl('गैलरी से फोटो','Pick from gallery')}</button></div>`).join('')||`<div class="card m" style="text-align:center">✅ ${zl('सभी आइटम में असली फोटो है','All items have a real photo')}</div>`)}
 function phMiss(){ovl(zl('🎨 बिना फोटो (कार्टून) वाले आइटम','🎨 Items without photo (cartoon)'),'<div id="pmb">'+phMissHTML()+'</div>')}
 function phMissPick(k){const l=S.listings.find(x=>String(x.name||'').toLowerCase().trim()==k);if(!l)return;pickImg(async d=>{await admImg(l,d);const b=document.getElementById('pmb');if(b){b.innerHTML=phMissHTML();applyLang(b)}},VE(l.name))}
+/* Adobe-style PDF icon on every PDF button */
+const SVPDF='<svg class="pdfi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="#fff" stroke="#d93025"/><path d="M14 2v5h5" fill="none" stroke="#d93025"/><path d="M8.2 17.5c2-1.2 3.6-4 4.2-7 .2-1 0-1.8-.5-1.8s-.7 1 .2 3c.8 1.8 2.3 3.2 4 3.5.8.1 1.1-.5.6-.8-.9-.5-3-.4-5.300.2-1.800.5-3.300 1.800-3.200 2.900z" fill="none" stroke="#d93025"/></svg>';
+function pdfIc(){try{document.querySelectorAll('button,a.b,a').forEach(e=>{if(e.dataset.pi)return;const t=(e.textContent||'');if(!/pdf/i.test(t)||t.length>60)return;const f=e.querySelector('svg.ic2');if(!f)return;e.dataset.pi=1;f.outerHTML=SVPDF})}catch(x){}}
+(function(){const _r=render;render=function(){const r=_r.apply(this,arguments);pdfIc();return r};if(typeof ovl=='function'){const _o=ovl;ovl=function(){const r=_o.apply(this,arguments);pdfIc();return r}}new MutationObserver(()=>pdfIc()).observe(document.body,{childList:true,subtree:true})})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
