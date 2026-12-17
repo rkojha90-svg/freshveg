@@ -4156,6 +4156,7 @@ function odLnk(){try{document.querySelectorAll('.card[onclick*="cardTap(event,\'
   d.innerHTML='<div style="flex:1;color:#1f3a52;font-size:13.5px;font-weight:600">'+(S.lang=='en'?'New app version available':'ऐप का नया वर्ज़न उपलब्ध है')+'</div><button class="s" id="updgo" style="white-space:nowrap">'+(S.lang=='en'?'Update':'अपडेट करें')+'</button><button class="o s" id="updx" style="white-space:nowrap">'+(S.lang=='en'?'Later':'बाद में')+'</button>';
   document.body.appendChild(d);document.body.style.paddingTop=document.body.style.paddingTop;document.getElementById('updx').onclick=()=>{sessionStorage.setItem('fv_upd','1');d.remove()};document.getElementById('updgo').onclick=()=>{window.open(v.url,'_system');toast(S.lang=='en'?'Download started. Open the file and tap Install.':'डाउनलोड शुरू। फ़ाइल खोलकर Install दबाइए।')}}catch(e){}},4000)}catch(e){}})();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+setTimeout(async()=>{try{if(!navigator.onLine)return;const r=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}),t=await r.text();let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;const k='fv_bh',o=localStorage.getItem(k);localStorage.setItem(k,String(h));if(o&&o!=String(h)&&!document.querySelector('.ov')&&!(document.activeElement&&document.activeElement.matches('input,textarea')))location.reload()}catch(e){}},1500);
 try{if(!localStorage.getItem('fv_hi1')){S.lang='hi';localStorage.setItem('fv_hi1','1');save()}}catch(e){}
 render();pull();
 </script></body></html>
