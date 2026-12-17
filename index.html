@@ -3105,6 +3105,146 @@ function mapOpen(id){const u=usr(id);if(u)window.open('https://www.google.com/ma
 function userPg(id){const u=usr(id);if(!u)return;const O=S.orders.filter(o=>o.buyer==id||o.seller==id),n=S.listings.filter(l=>l.owner==id).length;ovl(u.name,`<div class="card"><b style="font-size:18px">${u.name}</b><div class="m">${ROLE[u.role]}${u.blocked?' • 🚫 ब्लॉक':''}</div><div class="m">📞 ${u.phone||'-'}${u.aadhaar4?' • 🪪 '+u.aadhaar4:''}</div><div class="m" style="margin-top:4px">${adrHTML(id)}</div><div class="m">Lat/Lng: ${u.lat?(+u.lat).toFixed(5)+', '+(+u.lng).toFixed(5):'-'}</div><div class="row" style="gap:8px;margin-top:10px"><a class="b s g" style="text-decoration:none;text-align:center" href="tel:${u.phone}">📞 कॉल</a>${u.role!='customer'?`<button class="s g" style="background:#1565c0" onclick="shopPg('${id}')">🛒 दुकान</button>`:''}</div></div><div class="card"><div class="row" style="gap:8px"><div class="g" style="text-align:center"><b>${O.length}</b><div class="m">ऑर्डर</div></div><div class="g" style="text-align:center"><b>${n}</b><div class="m">लिस्टिंग</div></div><div class="g" style="text-align:center"><b>₹${Math.round(O.filter(o=>o.status=='delivered').reduce((a,o)=>a+ +o.total,0))}</b><div class="m">डिलीवर्ड</div></div></div></div><div class="card"><b>हाल के ऑर्डर</b>${O.sort((a,b)=>b.t-a.t).slice(0,15).map(o=>`<div class="row sp" style="padding:9px 0;border-bottom:1px solid #edf0f2;cursor:pointer" onclick="od('${o.id}')"><span class="m">${new Date(o.t).toLocaleDateString('en-IN')} • #${String(o.id).slice(-6)} • ${o.status}</span><b>₹${Math.round(o.total)} ›</b></div>`).join('')||'<div class="m">कोई ऑर्डर नहीं</div>'}</div>`)}
 function cardTap(e,f,id){if(e.target.closest('button,a,input,select,textarea'))return;if(e.target.closest('[onclick]')!==e.currentTarget)return;window[f](id)}
 const NMV=n=>VN[n]?VN[n][S.lang=='en'?0:1]:n,P2=p=>{const a=String(Math.round(p*100)/100).split('.');return`<span style="font-size:13px;vertical-align:top;position:relative;top:3px">₹</span><span style="font-size:30px;font-weight:500;color:#0f1111">${a[0]}</span>${a[1]?`<span style="font-size:13px;vertical-align:top;position:relative;top:3px">${a[1]}</span>`:''}`};
+const NUTT=`Aloo|77,2,17,.1,2.2
+Tamatar,Tamatar Salad,Cherry Tomato|18,.9,3.9,.2,1.2
+Pyaaz,Pyaaz Safed,Pyaaz Salad|40,1.1,9.3,.1,1.7
+Hara Pyaaz,Hari Pyaaz|32,1.8,7.3,.2,2.6
+Adrak|80,1.8,18,.8,2
+Lehsun|149,6.4,33,.5,2.1
+Hara Lehsun|40,2,9,.2,2
+Gajar,Gajar Salad|41,.9,9.6,.2,2.8
+Baingan|25,1,5.9,.2,3
+Gobhi|25,1.9,5,.3,2
+Patta Gobhi|25,1.3,5.8,.1,2.5
+Lal Patta Gobhi|31,1.4,7.4,.2,2.1
+Broccoli|34,2.8,6.6,.4,2.6
+Matar,Desi Matar|81,5.4,14,.4,5.7
+Lauki|15,.6,3.4,.1,.5
+Bhindi|33,1.9,7.5,.2,3.2
+Palak|23,2.9,3.6,.4,2.2
+Methi|49,4.4,6,.9,1.1
+Kasuri Methi|280,25,45,6,25
+Sarson Saag|27,2.7,4.7,.5,3.4
+Bathua|30,3.7,4.6,.4,2
+Chaulai|23,2.5,4,.3,2
+Sua Bhaji|43,3.5,7,1.1,2.1
+Hara Dhaniya,Dhaniya|23,2.1,3.7,.5,2.8
+Pudina,Pudina Patta|44,3.3,8,.7,6.8
+Curry Patta|108,6.1,18.7,1,6.4
+Tej Patta|313,7.6,75,8.4,26
+Shimla Mirch|20,.9,4.6,.2,1.7
+Hari Mirch|40,2,9.5,.2,1.5
+Lal Mirch|282,12,50,14,35
+Kali Mirch|251,10,64,3.3,25
+Haldi|312,9.7,67,3.3,22.7
+Kachchi Haldi|80,1.8,18,.9,2.2
+Kheera|15,.7,3.6,.1,.5
+Karela|17,1,3.7,.2,2.8
+Kaddu|26,1,6.5,.1,.5
+Tinda|21,1.4,3.4,.2,1.7
+Tori Kali,Turai,Tori|20,1.2,4.4,.2,1.1
+Parwal|20,2,2.2,.3,3
+Sem|48,3.8,7.7,.2,2
+Gwar Phali|38,3.2,6.5,.3,3.2
+French Beans|31,1.8,7,.1,2.7
+Lobiya|47,2.8,8.4,.4,3.2
+Arbi|112,1.5,26,.2,4.1
+Zimikand|79,1.8,18,.1,4
+Shakarkand,Shakarkandi|86,1.6,20,.1,3
+Shalgam|28,.9,6.4,.1,1.8
+Mooli,Mooli Salad|18,.6,4.1,.1,1.6
+Chukandar,Beetroot Salad|43,1.6,9.6,.2,2.8
+Kamal Kakdi|74,2.6,17,.1,4.9
+Sehjan,Sahjan|37,2.1,8.5,.2,3.2
+Singhada|97,1.4,23,.1,3
+Kathal|95,1.7,23,.6,1.5
+Kachha Kela|122,1.3,32,.4,2.3
+Kachha Papita,Kachha Papita|27,.5,6.2,.1,1.8
+Kachha Aam|60,.5,15,.3,1.8
+Mushroom|22,3.1,3.3,.3,1
+Baby Corn|26,2.5,5,.4,2
+Sweet Corn|86,3.3,19,1.4,2.7
+Zucchini|17,1.2,3.1,.3,1
+Iceberg Lettuce|14,.9,3,.1,1.2
+Lettuce|15,1.4,2.9,.2,1.3
+Nimbu|29,1.1,9.3,.3,2.8
+Karonda|42,.4,9.1,.5,3
+Amla,Aamla|44,.9,10,.6,4.3
+Imli|239,2.8,62.5,.6,5.1
+Chakotra|42,.8,10.6,.1,1.6
+Aam,Chausa Aam,Dussehri Aam,Langda Aam|60,.8,15,.4,1.6
+Aloo Bukhara|46,.7,11.4,.3,1.4
+Amrood,Guava Taiwan|68,2.6,14,1,5.4
+Ananas|50,.5,13,.1,1.4
+Anar,Anar Bhagwa|83,1.7,18.7,1.2,4
+Angoor Hara,Angoor Kala,Angoor|69,.7,18,.2,.9
+Anjeer|74,.8,19,.3,2.9
+Avocado|160,2,8.5,14.7,6.7
+Bel|137,1.8,32,.3,2.9
+Ber|79,1.2,20,.2,.6
+Blueberry|57,.7,14.5,.3,2.4
+Cherry|63,1.1,16,.2,2.1
+Chikoo|83,.4,20,1.1,5.3
+Dragon Fruit|60,1.2,13,.4,3
+Elaichi Hari|311,11,68,6.7,28
+Falsa|90,1.3,22,.9,5
+Jamun|62,.7,14,.2,.6
+Kamrakh|31,1,6.8,.3,2.8
+Kela,Kela Robusta|89,1.1,23,.3,2.6
+Kharbooja,Muskmelon|34,.8,8.2,.2,.9
+Khajoor|277,1.8,75,.2,6.7
+Khubani|48,1.4,11,.4,2
+Kinnow,Malta,Santra|47,.9,12,.1,2.4
+Mosambi|43,.8,9.3,.3,.5
+Kiwi|61,1.1,15,.5,3
+Litchi|66,.8,17,.4,1.3
+Nariyal|354,3.3,15,33,9
+Nashpati|57,.4,15,.1,3.1
+Papita,Papita Taiwan|43,.5,11,.3,1.7
+Seb,Seb Hara,Seb Kashmiri|52,.3,14,.2,2.4
+Sharifa,Sitafal|94,2.1,24,.3,4.4
+Shehtoot|43,1.4,9.8,.4,1.7
+Strawberry|32,.7,7.7,.3,2
+Tarbooj,Tarbooz|30,.6,7.6,.2,.4
+Aadu|39,.9,9.5,.3,1.5
+Anda,Anda Brown,Anda Desi|143,12.6,.7,9.5,0
+Bater Quail|134,22,0,4.5,0
+Chicken,Chicken Curry Cut|167,20,0,9,0
+Desi Chicken|172,22,0,9,0
+Chicken Breast|165,31,0,3.6,0
+Chicken Keema|143,21,0,6,0
+Chicken Leg|190,22,0,11,0
+Chicken Liver|119,17,.7,4.8,0
+Chicken Wings|203,30,0,8.1,0
+Duck|201,18,0,14,0
+Turkey|148,21,0,6,0
+Mutton,Mutton Boneless|143,20,0,6.3,0
+Mutton Chops|200,19,0,13,0
+Mutton Keema|220,18,0,16,0
+Mutton Liver|139,20,3,4.4,0
+Lamb Leg|206,20,0,14,0
+Bangda|205,19,0,14,0
+Basa,Pangas|90,16,0,3,0
+Bhetki|92,19,0,1.6,0
+Bombil|66,13,0,1.2,0
+Crab|87,18,0,1.1,0
+Hilsa|273,21,0,21,0
+Jhinga Small,Tiger Prawns,Prawns|99,24,.2,.3,0
+Katla|111,19,0,3.5,0
+Lobster|89,19,0,.9,0
+Magur,Singhi|119,17,0,5,0
+Pomfret|96,18,0,2,0
+Rawas|100,20,0,2,0
+Rohu|97,16.6,0,1.4,0
+Salmon|208,20,0,13,0
+Squid|92,16,3,1.4,0
+Surmai|105,20,0,2.5,0
+Tarli Sardine|135,21,0,5,0
+Tilapia|96,20,0,1.7,0
+Tuna|109,24,0,.5,0`;
+const NUT={};NUTT.split('\n').forEach(l=>{const[a,b]=l.split('|'),v=b.split(',').map(Number);a.split(',').forEach(n=>NUT[n.trim().toLowerCase()]=v)});
+function nutOf(n){n=String(n||'').toLowerCase().trim();return NUT[n]||NUT[n.replace(/\s*\(.*\)/,'')]||null}
+function nutCard(name){const v=nutOf(name);if(!v)return'';const r=[[zl('🔥 ऊर्जा (कैलोरी)','🔥 Energy (calories)'),Math.round(v[0])+' kcal ('+Math.round(v[0]*4.184)+' kJ)'],[zl('वसा (फैट)','Fat'),v[3]+' g'],[zl('प्रोटीन','Protein'),v[1]+' g'],[zl('कार्बोहाइड्रेट','Carbohydrates'),v[2]+' g'],[zl('रेशा (फाइबर)','Fibre'),v[4]+' g']];return`<div class="card"><b>${zl('पोषण जानकारी','Nutrition')}</b> <span class="m">${zl('(प्रति 100 ग्राम, लगभग)','(per 100 g, approx.)')}</span>${r.map(x=>`<div class="row sp" style="padding:7px 0;border-bottom:1px solid #edf0f2"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`}
 function pdHTML(id){const l=S.listings.find(x=>x.id==id);if(!l)return'';const u=me(),o=usr(l.owner)||{name:'?',phone:''},d=dist(u,o),c=S.cart.find(x=>x.id==id),all=lst(u).filter(x=>x.name==l.name),mn=Math.min(...all.map(x=>x.price)),oth=all.filter(x=>x.id!=id).sort((a,b)=>a.price-b.price),rt=RT(l.owner),un=UN(l.name);
  const low=l.qty<=10;return`<div class="card" style="text-align:center;padding:16px"><div style="display:flex;justify-content:center">${IM(l,'xl')}</div></div>
 <div class="card"><div style="font-size:19px;line-height:1.25;color:#0f1111">${NMV(l.name)}</div><div class="m" style="margin:2px 0">${l.cat} • ${o.name}</div>${rt?`<div style="margin:4px 0;cursor:pointer;color:#007185" onclick="rdet('${l.owner}')"><span style="color:#2f7ac9">★</span> <b>${rt.a}</b> <span class="m">(${rt.n} ratings) ›</span></div>`:''}<hr style="border:0;border-top:1px solid #e7e7e7;margin:8px 0">
@@ -3113,6 +3253,7 @@ ${l.price==mn&&all.length>1?'<div style="margin:6px 0"><span class="tag best">�
 <div style="margin:10px 0;color:${low?'#b12704':'#1e5981'};font-size:17px">${l.qty<=0?'स्टॉक खत्म':low?'सिर्फ़ '+l.qty+' '+un+' बचा':'स्टॉक में है'} <span class="m" style="font-size:13px">(${l.qty} ${un})</span></div>
 <div class="m">${l.min>1?'न्यूनतम ऑर्डर: '+l.min+' '+un+'<br>':''}${u.role=='customer'?(FEE(0,u)?'🚚 ₹200 से ऊपर डिलीवरी फ्री':'🚚 डिलीवरी'):'🚚 थोक डिलीवरी / पिकअप'} • 📍 ${d} km ${DL(d)}</div></div>
 <div class="card"><div class="row sp"><div><b>${o.name}</b> ${HR(l.owner)}<div class="m">${RS(l.owner)||''} ${o.open===false?'🔴 अभी बंद':'🟢 खुली है'}</div><div class="m" style="margin-top:3px">${adrHTML(l.owner)}</div></div><div class="row" style="gap:6px"><button class="o s" onclick="shareItem('${id}')">📤</button><button class="o s" onclick="shopPg('${l.owner}')">दुकान देखें ›</button></div></div></div>
+${nutCard(l.name)}
 ${oth.length?`<div class="card"><b>इसी आइटम के दूसरे विक्रेता</b>${oth.map(x=>`<div class="row sp" style="padding:10px 0;border-bottom:1px solid #edf0f2;cursor:pointer" onclick="pd('${x.id}')"><span>${x.o.name} <span class="m">• ${x.d} km</span></span><b>₹${x.price} ›</b></div>`).join('')}</div>`:''}
 <div style="height:76px"></div><div style="position:sticky;bottom:0;background:#fff;border-top:1px solid #d5d9d9;margin:0 -10px -10px;padding:10px 12px;display:flex;gap:10px;align-items:center">${c?`<div class="row" style="gap:8px"><button class="o s" onclick="pqty('${id}',-1)">−</button><b>${c.q} ${un}</b><button class="o s" onclick="pqty('${id}',1)">+</button></div>`:`<button class="g" style="background:linear-gradient(180deg,#9ac4ec,#4f90d1);color:#143353;border:1px solid #3c7ec0" ${l.qty<=0?'disabled':''} onclick="padd('${id}')">कार्ट में डालें</button>`}<button class="g" style="background:#2f7ac9;color:#fff;border:1px solid #2869ac" ${l.qty<=0?'disabled':''} onclick="pbuy('${id}')">अभी खरीदें</button></div>`}
 function pd(id){const l=S.listings.find(x=>x.id==id);if(!l)return;const d=ovl(NMV(l.name),pdHTML(id));d.dataset.k='pd'+id}
