@@ -3,7 +3,7 @@ const res=path.join('android','app','src','main','res');
 if(!fs.existsSync(res)){console.log('no android res');process.exit(0)}
 const leaf='<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5-6.5 2.5-.9 4.5-2.5 6-4.5"/>';
 const g='<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2fbf7a"/><stop offset="1" stop-color="#62d69f"/></linearGradient></defs>';
-const fg='<g transform="translate(27 27) scale(2.25)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+leaf+'</g>';
+const fg='<g transform="translate(23.4 23.4) scale(2.55)" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'+leaf+'</g>';
 const full=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">${g}<rect width="108" height="108" fill="url(#g)"/>${fg}</svg>`;
 const round=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">${g}<circle cx="54" cy="54" r="54" fill="url(#g)"/>${fg}</svg>`;
 const fore=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">${fg}</svg>`;
