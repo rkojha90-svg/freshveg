@@ -604,7 +604,7 @@ html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk{color:
 .drk,.drk.r0,.drk.r1,.drk.r2{color:#334155!important}
 html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r0,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r1,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r2{color:#e2e8f0!important}
 
-.adth{display:inline-block;width:1.75em;height:1.1em;border-radius:3px;vertical-align:-.22em;background:var(--adth,linear-gradient(135deg,#0f766e,#1d6fc4 60%,#6d4bd8)) center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.2)}
+.adth{overflow:hidden;display:inline-block;width:1.75em;height:1.1em;border-radius:3px;vertical-align:-.22em;background:var(--adth,linear-gradient(135deg,#0f766e,#1d6fc4 60%,#6d4bd8)) center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.2)}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3818,7 +3818,9 @@ function ddBody(id){const E=DDX[id],L=E.L,sm=a=>a.reduce((t,x)=>t+(+x.total||0),
 function ddMore(id){DDX[id].n+=100;const b=document.getElementById(id);if(b){b.innerHTML=ddBody(id);applyLang(b)}}
 function ddShow(t,L){const id='ddb'+(++DDC);DDX[id]={L:L.slice().sort((a,b)=>b.t-a.t),n:60};ovl(t,'<div id="'+id+'">'+ddBody(id)+'</div>')}
 
-async function adTh(){const R=async ph=>{const big=await adImg(adSvgs(ph)[0]),c=document.createElement('canvas');c.width=240;c.height=151;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(big,0,0,240,151);const u=c.toDataURL('image/jpeg',.82);if(u.length<2000)throw 0;document.documentElement.style.setProperty('--adth','url("'+u+'")')};try{await R(await adPhotos())}catch(e){try{await R([])}catch(e2){}}}
+function adFill(){try{if(!window.__adth)return;document.querySelectorAll('.adth:not([data-f])').forEach(e=>{e.dataset.f=1;e.innerHTML=window.__adth})}catch(e){}}
+async function adTh(){try{const ph=await adPhotos();window.__adth=adSvgs(ph)[0].replace(/ width="1012" height="638"/,' style="width:100%;height:100%;display:block"');adFill()}catch(e){try{window.__adth=adSvgs([])[0].replace(/ width="1012" height="638"/,' style="width:100%;height:100%;display:block"');adFill()}catch(e2){}}}
+(function(){let q=0;new MutationObserver(()=>{if(!q)q=requestAnimationFrame(()=>{q=0;adFill()})}).observe(document.body,{childList:true,subtree:true})})();
 setTimeout(adTh,2500);setTimeout(adTh,9000);
 function adminMore(){const o=S.orders,dl=o.filter(x=>x.status=='delivered'),rt=o.filter(x=>x.rate),av=rt.length?(rt.reduce((a,x)=>a+x.rate,0)/rt.length).toFixed(1):'-',nm=id=>usr(id)?usr(id).name:'?';
 const it={};dl.forEach(x=>x.items.forEach(i=>{it[i.name]=(it[i.name]||0)+i.q*i.price}));const top=Object.entries(it).sort((a,b)=>b[1]-a[1]).slice(0,5);
