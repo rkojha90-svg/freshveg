@@ -4692,7 +4692,7 @@ const _catsPg=catsPg;catsPg=function(u){if(!needSel(u))return _catsPg(u);return 
 const _add=add;add=function(id){const u=me(),l=S.listings.find(x=>x.id==id);if(l&&needSel(u)){if(S.cart.some(c=>{const k=S.listings.find(x=>x.id==c.id);return k&&k.owner!=l.owner})){if(!confirm(zl('कार्ट में दूसरे विक्रेता का माल है। कार्ट खाली करके इस विक्रेता से खरीदें?','Your cart has another seller\'s items. Clear the cart and buy from this seller?')))return;S.cart=[]}if(S.shopSel!=l.owner)S.shopSel=l.owner}return _add(id)};
 
 /* ===== universal search ===== */
-function qIn(el){q=el.value;render();const i=document.querySelector('input.srch');if(i){i.focus();const n=i.value.length;try{i.setSelectionRange(n,n)}catch(e){}}}
+let _qt;function qIn(el){q=el.value;clearTimeout(_qt);_qt=setTimeout(()=>{const old=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('srch')?document.activeElement:el;const v=old.value;q=v;render();const nw=document.querySelector('input.srch');if(nw&&old.isConnected===false){nw.value=v;nw.focus();const n=v.length;try{nw.setSelectionRange(n,n)}catch(e){}}},300)}
 const nrm=t=>String(t==null?'':t).toLowerCase();
 const sAdr=x=>nrm((x.adr||'')+' '+(AC[x.id]||''));
 const tokOK=(hay,qq)=>{const T=nrm(qq).split(/[\s,]+/).filter(Boolean);return T.every(t=>hay.includes(t))};
