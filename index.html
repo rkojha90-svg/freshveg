@@ -723,6 +723,14 @@ html body:not(#z):not(#y):not(#x) nav{width:204px!important;max-width:204px!impo
 @media(min-width:1000px){html body:not(#z) .cts>div{aspect-ratio:3.2!important;max-height:150px}
 html body:not(#z) .gg .gi{aspect-ratio:1.15/1!important}
 html body:not(#z) .gg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
+
+@media(min-width:1000px){html body::before{width:125vw!important;height:125vh!important;right:auto!important;bottom:auto!important}}
+
+@media(min-width:1000px){html body:not(#z) .c{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:start}
+html body:not(#z) .c>*{grid-column:1/-1;margin-top:0!important;margin-bottom:0!important}
+html body:not(#z) .c>.dg,html body:not(#z) .c>.card.sec{grid-column:span 6}
+html body:not(#z) .c>.dg{grid-template-columns:repeat(3,1fr)}
+html body:not(#z) .c>.dhero{padding-top:12px;padding-bottom:12px}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
