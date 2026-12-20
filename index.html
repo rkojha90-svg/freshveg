@@ -4801,4 +4801,11 @@ const _userPg2=userPg;userPg=function(id){_userPg2(id);const u=usr(id);if(u&&u.r
 /* notifications when app is in background */
 try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notification&&Notification.permission=='granted')new Notification('FreshVeg',{body:String(m).replace(/<[^>]+>/g,'')})}catch(e){}}}catch(e){}
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
-</script></body></html>
+
+/* ===== where-is-my-order banner + build stamp ===== */
+window.FV_BUILD='20-Dec 12:41';
+const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
+ const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
+ return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
+document.addEventListener('DOMContentLoaded',()=>{});
+</script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
