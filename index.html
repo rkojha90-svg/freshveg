@@ -857,6 +857,17 @@ html body:not(#z):not(#y):not(#x):not(#w):not(#v) .fl>span,html body:not(#z):not
 html body:not(#z):not(#y):not(#x):not(#w):not(#v) .chips{gap:6px!important;margin:4px 0 8px!important}
 html body:not(#z):not(#y):not(#x):not(#w):not(#v) .fl,html body:not(#z):not(#y):not(#x):not(#w):not(#v) .sub{padding-top:4px!important;padding-bottom:4px!important}
 }
+
+@media(min-width:1000px){
+html body:not(#z):not(#y) .c{display:block!important;column-count:2;column-gap:12px;column-fill:balance}
+html body:not(#z):not(#y) .c>*{column-span:all;grid-column:auto!important;margin:0 0 10px!important;break-inside:avoid}
+html body:not(#z):not(#y) .c>.card:not(.ban):not(.tdr):not(.hero):not(.xk):not(:has(.hero)):not(:has(table)):not(:has(canvas)):not(.sxtop),html body:not(#z):not(#y) .c>.card.sec,html body:not(#z):not(#y) .c>.dg,html body:not(#z):not(#y) .c>.card.sxtop,html body:not(#z):not(#y) .c>.card.sxtop+.card{column-span:none}
+html body:not(#z):not(#y) .c>.card.sec.xk{column-span:none}
+html body:not(#z):not(#y) .c .card .row.sp[style*="padding:7px"]{padding:3px 0!important}
+html body:not(#z):not(#y) .c .card div[style*="margin-top:9px"]{margin-top:4px!important}
+html body:not(#z):not(#y) .c .card div[style*="height:6px"]{margin-top:1px!important}
+}
+@media(min-width:1500px){html body:not(#z):not(#y) .c{column-count:3}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
