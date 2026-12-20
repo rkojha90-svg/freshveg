@@ -605,6 +605,60 @@ html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk{color:
 html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r0,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r1,html[data-theme=dark] body:not(#z):not(#y):not(#x):not(#a1):not(#a5) .drk.r2{color:#e2e8f0!important}
 
 .adth{overflow:hidden;display:inline-block;width:1.75em;height:1.1em;border-radius:3px;vertical-align:-.22em;background:var(--adth,linear-gradient(135deg,#0f766e,#1d6fc4 60%,#6d4bd8)) center/cover no-repeat;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.2)}
+verride) ===== */
+html{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.38);--glb:rgba(255,255,255,.75);--gls:0 8px 28px rgba(31,80,140,.13),inset 0 1px 0 rgba(255,255,255,.9)}
+html[data-theme=dark]{--gl:rgba(38,52,66,.55);--gl2:rgba(38,52,66,.38);--glb:rgba(255,255,255,.12);--gls:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10)}
+body{background:linear-gradient(165deg,#dcecff 0%,#eef8f1 45%,#f6ecff 100%) fixed!important}
+html[data-theme=dark] body{background:linear-gradient(165deg,#0f1d2b 0%,#14262a 50%,#1c1730 100%) fixed!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 320px at 8% 6%,rgba(86,160,255,.28),transparent 70%),radial-gradient(380px 300px at 96% 30%,rgba(76,212,150,.22),transparent 70%),radial-gradient(420px 340px at 20% 96%,rgba(190,120,255,.20),transparent 70%)}
+header{background:var(--gl)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important;border:0!important;border-bottom:1px solid var(--glb)!important;box-shadow:0 6px 24px rgba(31,80,140,.10)!important}
+.card{background:var(--gl)!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--glb)!important;border-radius:22px!important;box-shadow:var(--gls)!important}
+.card .card{background:var(--gl2)!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
+button,.b{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),linear-gradient(135deg,var(--acc),#1f5fae)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;box-shadow:0 6px 16px rgba(31,95,174,.28),inset 0 1px 0 rgba(255,255,255,.6)!important;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+button.o,.o{background:var(--gl)!important;color:var(--acc)!important;border:1px solid var(--glb)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 3px 10px rgba(31,80,140,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;text-shadow:none}
+header button,header button.o{background:var(--gl)!important;color:var(--ink)!important;border-radius:999px!important;text-shadow:none}
+input,select,textarea{background:var(--gl)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glb)!important;border-radius:999px!important;box-shadow:inset 0 1px 3px rgba(31,80,140,.08),0 2px 8px rgba(31,80,140,.06)!important}
+textarea{border-radius:20px!important}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 4px rgba(47,122,201,.18)!important}
+.chips button{background:var(--gl)!important;color:var(--ink)!important;border:1px solid var(--glb)!important;box-shadow:0 2px 8px rgba(31,80,140,.08),inset 0 1px 0 rgba(255,255,255,.8)!important;text-shadow:none}
+.chips button:not(.o){background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--acc),#1f5fae)!important;color:#fff!important}
+nav{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;max-width:500px!important;border-radius:26px!important;background:var(--gl)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important;border:1px solid var(--glb)!important;box-shadow:0 10px 32px rgba(31,80,140,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;padding-bottom:0!important}
+nav button{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mut)!important;backdrop-filter:none;text-shadow:none}
+nav button.on,nav button.act,nav .on{color:var(--acc)!important}
+.ov{background:linear-gradient(165deg,#dcecff,#eef8f1 50%,#f6ecff)!important}
+html[data-theme=dark] .ov{background:linear-gradient(165deg,#0f1d2b,#14262a 50%,#1c1730)!important}
+.ovh{background:var(--gl)!important;color:var(--ink)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--glb)}
+.ovh *{color:var(--ink)!important}
+.tst{background:rgba(20,40,64,.72)!important;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:999px!important}
+nav .on{background:rgba(47,122,201,.13);border-radius:20px;margin:4px 2px}
+nav div{border-radius:20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== ULTRA-HD POLISH ===== */
+html{-webkit-text-size-adjust:100%;text-rendering:geometricPrecision}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-kerning:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.011em;line-height:1.42}
+b,strong,h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h3{font-size:17px}
+.m,small{letter-spacing:-.005em}
+.card{padding:16px!important}
+.p{font-weight:800;letter-spacing:-.03em}
+img,svg,canvas{image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;shape-rendering:geometricPrecision;backface-visibility:hidden}
+.im,.card img{transform:translateZ(0)}
+.card:hover .im{transform:none!important}
+img{filter:contrast(1.03) saturate(1.06)}
+@media (min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){
+ .card,header,nav,input,select,textarea,button.o,.o,.chips button{border-width:.5px!important}
+ .card{box-shadow:0 10px 30px rgba(31,80,140,.10),0 1px 2px rgba(31,80,140,.10),inset 0 .5px 0 rgba(255,255,255,.95)!important}
+ button,.b{border-width:.5px!important}
+}
+button,.b{font-weight:700;letter-spacing:-.005em;font-size:14.5px}
+input,select,textarea{font-size:15.5px}
+.ic,.card svg{stroke-linecap:round;stroke-linejoin:round}
+::selection{background:rgba(47,122,201,.25)}
+*{-webkit-tap-highlight-color:transparent}
+body.hasvab{padding-top:38px}html body.hasvab:not(#z):not(#y) header{top:38px!important}
+
+.sxr{display:flex!important;flex-wrap:wrap;gap:6px;margin:6px 0}html body:not(#z):not(#y):not(#x):not(#v):not(#u) button.sxc{background-image:none!important;border-radius:99px!important;padding:5px 11px!important;font-size:12px!important;min-height:0!important;height:auto!important;background:var(--gl)!important;color:var(--acc)!important;border:1px solid var(--glb)!important;box-shadow:none!important;font-weight:600!important}html body:not(#z):not(#y):not(#x):not(#v):not(#u) button.sxc.on{background-image:linear-gradient(135deg,var(--acc),#1f5fae)!important;color:#fff!important}html body:not(#z) .sxk{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px;margin:8px 0}html body:not(#z) .sxk .card{padding:9px 10px!important;margin:0!important}.sxt{border-collapse:collapse;width:100%;font-size:12px}.sxt th{text-align:left;padding:6px 8px;color:#6a7f8c;font-weight:600;white-space:nowrap;border-bottom:1px solid #dde6ec}.sxt td{padding:7px 8px;border-bottom:1px solid #edf0f2;white-space:nowrap;position:relative}.sxt tr.tp{cursor:pointer}.sxb{height:3px;background:var(--acc);border-radius:3px;margin-top:3px;opacity:.55}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -3500,59 +3554,7 @@ async function adSave(){try{const sv=window.__adsv;await saveFile(await adU8(sv[
 async function adSaveSvg(){try{const sv=window.__adsv,E=new TextEncoder();await saveFile(E.encode(sv[0]),'FreshVeg-Card-Front.svg');await saveFile(E.encode(sv[1]),'FreshVeg-Card-Back.svg')}catch(e){toast('सेव नहीं हो सका')}}
 async function adFlipHtml(){const sv=window.__adsv,en=S.lang=='en',J=[];for(const x of sv){const c=await adImg(x);J.push(c.toDataURL('image/jpeg',.92))}
  return`<!DOCTYPE html><html lang="${en?'en':'hi'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FreshVeg</title><style>html,body{margin:0;padding:0;background:#fff}#w{width:100vw;max-width:100%;aspect-ratio:85.6/54;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;margin:0 auto}#i{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}#w.f #i{transform:rotateY(180deg)}.s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.s img{width:100%;height:100%;display:block}.b{transform:rotateY(180deg)}
-/* ===== GLASS THEME (final override) ===== */
-html{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.38);--glb:rgba(255,255,255,.75);--gls:0 8px 28px rgba(31,80,140,.13),inset 0 1px 0 rgba(255,255,255,.9)}
-html[data-theme=dark]{--gl:rgba(38,52,66,.55);--gl2:rgba(38,52,66,.38);--glb:rgba(255,255,255,.12);--gls:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.10)}
-body{background:linear-gradient(165deg,#dcecff 0%,#eef8f1 45%,#f6ecff 100%) fixed!important}
-html[data-theme=dark] body{background:linear-gradient(165deg,#0f1d2b 0%,#14262a 50%,#1c1730 100%) fixed!important}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px 320px at 8% 6%,rgba(86,160,255,.28),transparent 70%),radial-gradient(380px 300px at 96% 30%,rgba(76,212,150,.22),transparent 70%),radial-gradient(420px 340px at 20% 96%,rgba(190,120,255,.20),transparent 70%)}
-header{background:var(--gl)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important;border:0!important;border-bottom:1px solid var(--glb)!important;box-shadow:0 6px 24px rgba(31,80,140,.10)!important}
-.card{background:var(--gl)!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--glb)!important;border-radius:22px!important;box-shadow:var(--gls)!important}
-.card .card{background:var(--gl2)!important;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)!important}
-button,.b{background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 52%),linear-gradient(135deg,var(--acc),#1f5fae)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;border-radius:999px!important;box-shadow:0 6px 16px rgba(31,95,174,.28),inset 0 1px 0 rgba(255,255,255,.6)!important;text-shadow:0 1px 0 rgba(0,0,0,.12)}
-button.o,.o{background:var(--gl)!important;color:var(--acc)!important;border:1px solid var(--glb)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 3px 10px rgba(31,80,140,.10),inset 0 1px 0 rgba(255,255,255,.85)!important;text-shadow:none}
-header button,header button.o{background:var(--gl)!important;color:var(--ink)!important;border-radius:999px!important;text-shadow:none}
-input,select,textarea{background:var(--gl)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--glb)!important;border-radius:999px!important;box-shadow:inset 0 1px 3px rgba(31,80,140,.08),0 2px 8px rgba(31,80,140,.06)!important}
-textarea{border-radius:20px!important}
-input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;box-shadow:0 0 0 4px rgba(47,122,201,.18)!important}
-.chips button{background:var(--gl)!important;color:var(--ink)!important;border:1px solid var(--glb)!important;box-shadow:0 2px 8px rgba(31,80,140,.08),inset 0 1px 0 rgba(255,255,255,.8)!important;text-shadow:none}
-.chips button:not(.o){background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--acc),#1f5fae)!important;color:#fff!important}
-nav{left:10px!important;right:10px!important;bottom:calc(env(safe-area-inset-bottom) + 8px)!important;max-width:500px!important;border-radius:26px!important;background:var(--gl)!important;backdrop-filter:blur(22px) saturate(1.7)!important;-webkit-backdrop-filter:blur(22px) saturate(1.7)!important;border:1px solid var(--glb)!important;box-shadow:0 10px 32px rgba(31,80,140,.18),inset 0 1px 0 rgba(255,255,255,.9)!important;padding-bottom:0!important}
-nav button{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--mut)!important;backdrop-filter:none;text-shadow:none}
-nav button.on,nav button.act,nav .on{color:var(--acc)!important}
-.ov{background:linear-gradient(165deg,#dcecff,#eef8f1 50%,#f6ecff)!important}
-html[data-theme=dark] .ov{background:linear-gradient(165deg,#0f1d2b,#14262a 50%,#1c1730)!important}
-.ovh{background:var(--gl)!important;color:var(--ink)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--glb)}
-.ovh *{color:var(--ink)!important}
-.tst{background:rgba(20,40,64,.72)!important;backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:999px!important}
-nav .on{background:rgba(47,122,201,.13);border-radius:20px;margin:4px 2px}
-nav div{border-radius:20px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-
-/* ===== ULTRA-HD POLISH ===== */
-html{-webkit-text-size-adjust:100%;text-rendering:geometricPrecision}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-kerning:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.011em;line-height:1.42}
-b,strong,h1,h2,h3{font-weight:700;letter-spacing:-.02em}
-h3{font-size:17px}
-.m,small{letter-spacing:-.005em}
-.card{padding:16px!important}
-.p{font-weight:800;letter-spacing:-.03em}
-img,svg,canvas{image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;shape-rendering:geometricPrecision;backface-visibility:hidden}
-.im,.card img{transform:translateZ(0)}
-.card:hover .im{transform:none!important}
-img{filter:contrast(1.03) saturate(1.06)}
-@media (min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){
- .card,header,nav,input,select,textarea,button.o,.o,.chips button{border-width:.5px!important}
- .card{box-shadow:0 10px 30px rgba(31,80,140,.10),0 1px 2px rgba(31,80,140,.10),inset 0 .5px 0 rgba(255,255,255,.95)!important}
- button,.b{border-width:.5px!important}
-}
-button,.b{font-weight:700;letter-spacing:-.005em;font-size:14.5px}
-input,select,textarea{font-size:15.5px}
-.ic,.card svg{stroke-linecap:round;stroke-linejoin:round}
-::selection{background:rgba(47,122,201,.25)}
-*{-webkit-tap-highlight-color:transparent}
-body.hasvab{padding-top:38px}body.hasvab header{top:38px!important}
-</style></head><body><div id="w" onclick="this.classList.toggle('f')"><div id="i"><div class="s"><img src="${J[0]}"></div><div class="s b"><img src="${J[1]}"></div></div></div></body></html>`}
+/* ===== GLASS THEME (final o</style></head><body><div id="w" onclick="this.classList.toggle('f')"><div id="i"><div class="s"><img src="${J[0]}"></div><div class="s b"><img src="${J[1]}"></div></div></div></body></html>`}
 function adShare(){const en=S.lang=='en',d=document.createElement('div');d.id='adch';d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';d.innerHTML=`<div style="background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px"><div style="font-weight:700;margin-bottom:12px;color:#12663f">${en?'Share card':'कार्ड शेयर करें'}</div><button style="width:100%;margin-bottom:10px" data-w="0">${en?'Card only':'सिर्फ़ कार्ड'}</button><button style="width:100%;margin-bottom:10px" data-w="1">${en?'Card with link':'कार्ड + लिंक के साथ'}</button><button style="width:100%;background:#eee;color:#333" data-w="x">${en?'Cancel':'रद्द करें'}</button></div>`;d.onclick=e=>{const w=e.target.getAttribute&&e.target.getAttribute('data-w');if(w==null&&e.target!==d)return;d.remove();if(w=='0'||w=='1')adShare2(+w)};document.body.append(d)}
 async function adShare2(wl){toast(S.lang=='en'?'Preparing…':'तैयार हो रहा है…');const sv=window.__adsv,E=new TextEncoder(),us=[E.encode(await adFlipHtml()),await adU8(sv[0]),await adU8(sv[1])],nm=['FreshVeg-Card-Flip.html','FreshVeg-Card-Front.png','FreshVeg-Card-Back.png'],ty=['text/html','image/png','image/png'],C=window.Capacitor||{},nat=C.isNativePlatform&&C.isNativePlatform(),txt=wl?(S.lang=='en'?'FreshVeg - fresh vegetables app. Download: ':'FreshVeg - ताज़ी सब्ज़ी ऐप। डाउनलोड: ')+AD_WEB:'';
  try{if(nat){const PG=n=>(C.Plugins||{})[n]||(C.registerPlugin?C.registerPlugin(n):null),F=PG('Filesystem'),Sh=PG('Share'),uris=[];for(let k=0;k<us.length;k++){let b='';for(let i=0;i<us[k].length;i+=8192)b+=String.fromCharCode.apply(null,us[k].subarray(i,i+8192));await F.writeFile({path:nm[k],data:btoa(b),directory:'CACHE'});uris.push((await F.getUri({path:nm[k],directory:'CACHE'})).uri)}const go1=async u=>{const o={title:'FreshVeg',files:u,dialogTitle:'शेयर करें'};if(txt)o.text=txt;await Sh.share(o)};try{await go1(uris)}catch(e1){if(/cancel|abort|dismiss/i.test(String(e1&&(e1.name+e1.message))))return;await go1(uris.slice(1))}return}
@@ -4945,4 +4947,80 @@ function refCard(u){const code=u.ref_code||(usr(u.id)||{}).ref_code;setTimeout(a
  const link='https://freshveg-chi.vercel.app/?ref='+code,msg=zl('FreshVeg से ताज़ी सब्ज़ी और फल मंगाएँ! साइन-अप के समय मेरा रेफ़रल कोड डालें: ','Order fresh veggies & fruit on FreshVeg! Use my referral code at sign-up: ')+code+'\n'+link;
  return`<div class="card" style="margin-top:8px;border:1.5px solid #059669;background:#effaf3"><b>🎁 ${zl('रेफ़रल इंसेंटिव','Referral incentive')}</b><div class="m">${zl('नया ग्राहक आपके कोड से जुड़े और जुड़ने के 30 दिन में अपना पहला ऑर्डर ₹499 या ज़्यादा का करे (और वह डिलीवर हो), तो आपको उसका 10% (अधिकतम ₹200) — हर ग्राहक पर सिर्फ़ एक बार। पहला ऑर्डर ₹499 से कम हो तो इंसेंटिव नहीं।','When a new customer joins with your code and places their FIRST order of ₹499+ within 30 days (and it is delivered), you earn 10% (max ₹200) — once per customer. No incentive if the first order is under ₹499.')}</div><div style="margin:8px 0;font-size:26px;font-weight:800;letter-spacing:4px;text-align:center">${code||'—'}</div><div class="row" style="gap:8px"><button class="s" style="flex:1;margin:0" onclick="window.open('https://wa.me/?text='+encodeURIComponent(${JSON.stringify(msg).replace(/"/g,'&quot;')}))">💬 ${zl('WhatsApp पर शेयर','Share on WhatsApp')}</button><button class="o s" style="margin:0" onclick="try{navigator.clipboard.writeText('${code}');toast('✅')}catch(e){}">${zl('कोड कॉपी','Copy code')}</button></div><h3 style="margin-top:12px">${zl('आपके जोड़े ग्राहक','Customers you referred')}</h3><div id="refl"><span class="m">…</span></div></div>`}
 Object.assign(EN,{'रेफ़रल कोड (हो तो डालें) — वैकल्पिक':'Referral code (if any) — optional','यह रेफ़रल कोड सही नहीं है। सही कोड डालें या खाली छोड़ दें।':'This referral code is not valid. Enter a correct code or leave it blank.'});
+
+/* ===== ADMIN SALES ANALYTICS ===== */
+const SX={per:'month',g:'month',v:'item',f:'',t:'',st:'delivered',sel:null,q:''};
+const sxE=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sxR=n=>'₹'+Math.round(n).toLocaleString('en-IN'),sxN=n=>(Math.round(n*10)/10).toLocaleString('en-IN');
+const sxIt=n=>sxE(zl(n,(typeof VN!='undefined'&&VN[n]?VN[n][0]:n)));
+function sxSet(k,v){SX[k]=v;if(k!='sel'&&k!='q')SX.sel=SX.sel;try{rkeep()}catch(e){render()}}
+function sxRange(){const d=new Date();d.setHours(0,0,0,0);const D=864e5,t0=d.getTime();let a=0,b=t0+D;const p=SX.per;
+ if(p=='today')a=t0;else if(p=='week')a=perStart('week');else if(p=='month')a=perStart('month');else if(p=='qtr'){const x=new Date(d);x.setMonth(Math.floor(x.getMonth()/3)*3,1);a=x.getTime()}else if(p=='half'){const x=new Date(d);x.setMonth(x.getMonth()<6?0:6,1);a=x.getTime()}else if(p=='year')a=perStart('year');else if(p=='l30')a=t0-29*D;else if(p=='l365')a=t0-364*D;else if(p=='custom'){a=SX.f?new Date(SX.f+'T00:00').getTime():0;b=SX.t?new Date(SX.t+'T00:00').getTime()+D:t0+D}else{a=0}
+ return[a,b]}
+function sxLines(a,b){const out=[];S.orders.forEach(o=>{if(o.t<a||o.t>=b)return;if(SX.st=='delivered'?o.status!='delivered':o.status=='cancelled')return;(o.items||[]).forEach(i=>{const q=+i.q||0,p=+i.price||0;out.push({o,t:o.t,seller:o.seller,buyer:o.buyer,name:i.name,q,p,amt:q*p,mrp:+i.mrp||p})})});return out}
+function sxBk(t,g){const d=new Date(t),y=d.getFullYear(),m=d.getMonth(),pad=n=>String(n).padStart(2,'0');
+ if(g=='day')return y+'-'+pad(m+1)+'-'+pad(d.getDate());if(g=='week'){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return y>0?x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()):''}
+ if(g=='month')return y+'-'+pad(m+1);if(g=='qtr')return y+' Q'+(Math.floor(m/3)+1);if(g=='half')return y+(m<6?' H1':' H2');return''+y}
+function sxBl(k,g){if(g=='week')return zl('हफ़्ता ','Week of ')+k.slice(5).split('-').reverse().join('/')+'/'+k.slice(2,4);if(g=='day'){const p=k.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2)}if(g=='month'){const M=zl('जन,फ़र,मार्च,अप्रै,मई,जून,जुला,अग,सित,अक्टू,नव,दिस','Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec').split(',');return M[+k.slice(5)-1]+' '+k.slice(0,4)}return k}
+function sxAgg(L,keyf){const m={};L.forEach(x=>{const k=keyf(x),z=m[k]=m[k]||{k,amt:0,q:0,n:0,ords:new Set(),cu:new Set(),se:new Set(),it:new Set(),min:1e9,max:0,last:0};z.amt+=x.amt;z.q+=x.q;z.n++;z.ords.add(x.o.id);z.cu.add(x.buyer);z.se.add(x.seller);z.it.add(x.name);if(x.p<z.min)z.min=x.p;if(x.p>z.max)z.max=x.p;if(x.t>z.last)z.last=x.t});return Object.values(m).sort((a,b)=>b.amt-a.amt)}
+const sxUn=id=>{const u=usr(id)||{};return sxE(u.name||id)},sxDt=t=>{const d=new Date(t);return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'2-digit'})};
+function sxTbl(h,rows){return'<div style="overflow-x:auto;margin:0 -4px"><table class="sxt"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>'}
+function sxInsights(L,P,a,b){const I=[],tot=L.reduce((s,x)=>s+x.amt,0),ptot=P.reduce((s,x)=>s+x.amt,0);if(!L.length)return[zl('इस अवधि में कोई बिक्री नहीं','No sales in this period')];
+ const it=sxAgg(L,x=>x.name),se=sxAgg(L,x=>x.seller),cu=sxAgg(L,x=>x.buyer);
+ I.push(`🏆 <b>${zl('टॉप आइटम','Top item')}:</b> ${sxIt(it[0].k)} — ${sxR(it[0].amt)} (${Math.round(it[0].amt/tot*100)}%), ${sxN(it[0].q)} ${zl('मात्रा','qty')}`);
+ I.push(`🏪 <b>${zl('टॉप विक्रेता','Top seller')}:</b> ${sxUn(se[0].k)} — ${sxR(se[0].amt)} (${Math.round(se[0].amt/tot*100)}%)`);
+ I.push(`👤 <b>${zl('टॉप ग्राहक','Top customer')}:</b> ${sxUn(cu[0].k)} — ${sxR(cu[0].amt)}, ${cu[0].ords.size} ${zl('ऑर्डर','orders')}`);
+ const t3=se.slice(0,3).reduce((s,x)=>s+x.amt,0)/tot*100;I.push(`⚖️ <b>${zl('निर्भरता','Concentration')}:</b> ${zl('टॉप 3 विक्रेता कुल बिक्री का','top 3 sellers make')} ${Math.round(t3)}%${t3>70?' — '+zl('जोखिम: कुछ ही विक्रेताओं पर निर्भरता','risk: depends on few sellers'):''}`);
+ if(ptot>0){const g=(tot-ptot)/ptot*100;I.push(`📈 <b>${zl('पिछली अवधि से तुलना','Vs previous period')}:</b> ${g>=0?'▲':'▼'} ${Math.abs(Math.round(g))}% (${sxR(ptot)} → ${sxR(tot)})`)}else I.push(`📈 ${zl('पिछली अवधि में बिक्री नहीं थी, तुलना संभव नहीं','No sales in previous period to compare')}`);
+ const pm={};P.forEach(x=>pm[x.name]=(pm[x.name]||0)+x.amt);const ch=it.filter(x=>pm[x.k]>0).map(x=>({k:x.k,d:x.amt-pm[x.k],pc:(x.amt-pm[x.k])/pm[x.k]*100})).sort((p,q)=>q.d-p.d);
+ if(ch.length){const up=ch.slice(0,3).filter(x=>x.d>0),dn=ch.slice(-3).reverse().filter(x=>x.d<0);if(up.length)I.push(`🚀 <b>${zl('बढ़ रहे आइटम','Rising items')}:</b> ${up.map(x=>sxIt(x.k)+' +'+Math.round(x.pc)+'%').join(', ')}`);if(dn.length)I.push(`📉 <b>${zl('घट रहे आइटम','Falling items')}:</b> ${dn.map(x=>sxIt(x.k)+' '+Math.round(x.pc)+'%').join(', ')}`)}
+ const nw=it.filter(x=>!(x.k in pm));if(ptot>0&&nw.length)I.push(`🆕 <b>${zl('नए बिकने वाले आइटम','Newly selling')}:</b> ${nw.slice(0,4).map(x=>sxIt(x.k)).join(', ')}`);
+ const WD=zl('रवि,सोम,मंगल,बुध,गुरु,शुक्र,शनि','Sun,Mon,Tue,Wed,Thu,Fri,Sat').split(','),wd=Array(7).fill(0),hr=Array(24).fill(0);const seen=new Set();L.forEach(x=>{if(seen.has(x.o.id))return;seen.add(x.o.id);const d=new Date(x.t);wd[d.getDay()]+=x.o.total;hr[d.getHours()]++});
+ const bd=wd.indexOf(Math.max(...wd)),bh=hr.indexOf(Math.max(...hr));I.push(`📅 <b>${zl('सबसे अच्छा दिन','Best weekday')}:</b> ${WD[bd]} (${sxR(wd[bd])}) • <b>${zl('व्यस्त समय','Peak hour')}:</b> ${bh}:00–${bh+1}:00`);
+ const rep=cu.filter(x=>x.ords.size>1).length;I.push(`🔁 <b>${zl('दोबारा खरीदने वाले ग्राहक','Repeat customers')}:</b> ${rep}/${cu.length} (${Math.round(rep/cu.length*100)}%)`);
+ const cs={};L.forEach(x=>{const l=S.listings.find(y=>y.name==x.name);const c=(l&&l.cat)||'—';cs[c]=(cs[c]||0)+x.amt});const ca=Object.entries(cs).sort((p,q)=>q[1]-p[1]);I.push(`🗂 <b>${zl('कैटेगरी हिस्सा','Category share')}:</b> ${ca.slice(0,4).map(x=>sxE(x[0])+' '+Math.round(x[1]/tot*100)+'%').join(' • ')}`);
+ const sp=[];it.forEach(z=>{const bs={};L.filter(x=>x.name==z.k).forEach(x=>{const s=bs[x.seller]=bs[x.seller]||{a:0,q:0};s.a+=x.amt;s.q+=x.q});const r=Object.values(bs).filter(s=>s.q>0).map(s=>s.a/s.q);if(r.length>1){const mn=Math.min(...r),mx=Math.max(...r);if(mx/mn>1.15)sp.push({k:z.k,mn,mx})}});sp.sort((p,q)=>q.mx/q.mn-p.mx/p.mn);
+ if(sp.length)I.push(`💡 <b>${zl('रेट में बड़ा अंतर (विक्रेताओं के बीच)','Big rate gap between sellers')}:</b> ${sp.slice(0,4).map(x=>sxIt(x.k)+' ₹'+sxN(x.mn)+'–₹'+sxN(x.mx)).join(', ')}`);
+ const disc=L.reduce((s,x)=>s+(x.mrp-x.p)*x.q,0);if(disc>0)I.push(`🏷 <b>${zl('ग्राहकों को दी गई छूट (MRP के मुकाबले)','Discount given vs MRP')}:</b> ${sxR(disc)}`);
+ const all=S.orders.filter(o=>o.t>=a&&o.t<b),cn=all.filter(o=>o.status=='cancelled').length;if(all.length)I.push(`❌ <b>${zl('रद्द ऑर्डर','Cancelled')}:</b> ${cn}/${all.length} (${Math.round(cn/all.length*100)}%)`);
+ return I}
+function sxCsv(L){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Date','Order','Item','Seller','Seller phone','Customer','Customer phone','Qty','Rate','MRP','Amount','Status','Pay']];[...L].sort((x,y)=>y.t-x.t).forEach(x=>{const s=usr(x.seller)||{},c=usr(x.buyer)||{};rows.push([new Date(x.t).toLocaleString('en-IN'),String(x.o.id).slice(-8),x.name,s.name||x.seller,s.phone||'',c.name||x.buyer,c.phone||'',x.q,x.p,x.mrp,Math.round(x.amt*100)/100,x.o.status,x.o.pay||''])});return'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')}
+async function sxExport(){const[a,b]=sxRange(),L=sxLines(a,b),f='freshveg_sales_'+new Date().toISOString().slice(0,10)+'.csv';try{const bl=new Blob([sxCsv(L)],{type:'text/csv'}),file=new File([bl],f,{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f});return}const u=URL.createObjectURL(bl),A=document.createElement('a');A.href=u;A.download=f;document.body.append(A);A.click();setTimeout(()=>{A.remove();URL.revokeObjectURL(u)},3000);toast('✓ '+f)}catch(e){if(e&&e.name!='AbortError')toast(zl('एक्सपोर्ट नहीं हो पाया','Export failed'))}}
+function sxPage(){const[a,b]=sxRange(),L=sxLines(a,b),len=Math.max(864e5,(b-(a||(L.reduce((m,x)=>Math.min(m,x.t),Date.now())))));const P=a?sxLines(a-len,a):[];
+ const PER=[['today','आज','Today'],['week','इस हफ़्ते','Week'],['month','इस महीने','Month'],['qtr','तिमाही','Quarter'],['half','6 माह','6 months'],['year','इस साल','Year'],['l30','30 दिन','30 days'],['l365','365 दिन','365 days'],['all','सभी','All'],['custom','तारीख़ चुनें','Custom']];
+ const chip=(on,fn,t)=>`<button class="sxc${on?' on':''}" onclick="${fn}">${t}</button>`;
+ let h=`<div class="row sp"><h3 style="margin:6px 0">📈 ${zl('सेल्स हिस्ट्री और विश्लेषण','Sales history & analysis')}</h3><button class="sxc" onclick="tab='home';render()">‹ ${zl('वापस','Back')}</button></div>`;
+ h+=`<div class="sxr">${PER.map(p=>chip(SX.per==p[0],`sxSet('per','${p[0]}')`,zl(p[1],p[2]))).join('')}</div>`;
+ if(SX.per=='custom')h+=`<div class="row" style="gap:8px;margin:6px 0"><input type="date" value="${SX.f}" onchange="SX.f=this.value;sxSet('f',this.value)"><input type="date" value="${SX.t}" onchange="SX.t=this.value;sxSet('t',this.value)"></div>`;
+ h+=`<div class="sxr">${chip(SX.st=='delivered',"sxSet('st','delivered')",zl('सिर्फ़ डिलीवर हुए','Delivered only'))}${chip(SX.st!='delivered',"sxSet('st','all')",zl('सभी (बिना कैंसिल)','All (no cancelled)'))}<button class="sxc" onclick="sxExport()">⬇️ ${zl('एक्सपोर्ट (Excel/CSV)','Export (Excel/CSV)')}</button></div>`;
+ const tot=L.reduce((s,x)=>s+x.amt,0),ords=new Set(L.map(x=>x.o.id)),otot=[...ords].reduce((s,i)=>s+(S.orders.find(o=>o.id==i)||{}).total,0);
+ const K=[[zl('बिक्री (आइटम)','Item sales'),sxR(tot)],[zl('ऑर्डर','Orders'),ords.size],[zl('औसत ऑर्डर','Avg order'),ords.size?sxR(otot/ords.size):'—'],[zl('कुल मात्रा','Total qty'),sxN(L.reduce((s,x)=>s+x.q,0))],[zl('ग्राहक','Customers'),new Set(L.map(x=>x.buyer)).size],[zl('विक्रेता','Sellers'),new Set(L.map(x=>x.seller)).size]];
+ h+=`<div class="sxk">${K.map(k=>`<div class="card" style="margin:0;padding:10px"><div class="m" style="font-size:11px">${k[0]}</div><b style="font-size:17px">${k[1]}</b></div>`).join('')}</div>`;
+ h+=`<div class="card"><b>🧠 ${zl('पूरा विश्लेषण','Full analysis')}</b><div style="font-size:13px;line-height:1.55;margin-top:6px">${sxInsights(L,P,a,b).map(x=>`<div style="padding:5px 0;border-bottom:1px solid #edf0f2">${x}</div>`).join('')}</div></div>`;
+ const G=[['day','दैनिक','Daily'],['week','साप्ताहिक','Weekly'],['month','मासिक','Monthly'],['qtr','तिमाही','Quarterly'],['half','छमाही','Half-yearly'],['year','वार्षिक','Yearly']];
+ const bk=sxAgg(L,x=>sxBk(x.t,SX.g)).sort((p,q)=>p.k<q.k?-1:1),mx=Math.max(1,...bk.map(x=>x.amt));
+ const rows=bk.map((z,i)=>{const pv=bk[i-1],g=pv&&pv.amt?Math.round((z.amt-pv.amt)/pv.amt*100):null;return`<tr><td>${sxE(sxBl(z.k,SX.g))}<div class="sxb" style="width:${Math.max(3,z.amt/mx*100)}%"></div></td><td><b>${sxR(z.amt)}</b></td><td>${z.ords.size}</td><td>${sxN(z.q)}</td><td>${z.cu.size}</td><td>${z.se.size}</td><td style="color:${g==null?'#889':g>=0?'#0a7d3c':'#c0392b'}">${g==null?'—':(g>=0?'▲':'▼')+Math.abs(g)+'%'}</td></tr>`}).reverse();
+ h+=`<div class="card"><b>🗓 ${zl('समय के हिसाब से बिक्री','Sales over time')}</b><div class="sxr" style="margin:8px 0">${G.map(g=>chip(SX.g==g[0],`sxSet('g','${g[0]}')`,zl(g[1],g[2]))).join('')}</div>${rows.length?sxTbl([zl('अवधि','Period'),zl('बिक्री','Sales'),zl('ऑर्डर','Ord'),zl('मात्रा','Qty'),zl('ग्राहक','Cust'),zl('विक्रेता','Sell'),zl('बदलाव','Chg')],rows.slice(0,400)):'<div class="m" style="padding:14px">'+zl('कोई डेटा नहीं','No data')+'</div>'}</div>`;
+ if(SX.sel)h+=sxDetail(L);
+ else{const V=[['item','🥬 आइटम','Items'],['seller','🏪 विक्रेता/दुकान','Sellers/Shops'],['cust','👤 ग्राहक','Customers'],['led','🧾 सारे लेन-देन','All transactions']];
+  h+=`<div class="card"><div class="sxr">${V.map(v=>chip(SX.v==v[0],`sxSet('v','${v[0]}')`,zl(v[1],v[2]))).join('')}</div><input placeholder="${zl('खोजें…','Search…')}" value="${sxE(SX.q)}" onchange="SX.q=this.value;sxSet('q',this.value)" style="margin:6px 0;width:100%">`;
+  const qq=SX.q.trim().toLowerCase(),flt=(L2)=>qq?L2.filter(x=>((x.name||'')+' '+((usr(x.seller)||{}).name||'')+' '+((usr(x.buyer)||{}).name||'')).toLowerCase().includes(qq)):L2,LF=flt(L);
+  if(SX.v=='item'){const A=sxAgg(LF,x=>x.name);h+=sxTbl([zl('आइटम','Item'),zl('बिक्री','Sales'),zl('मात्रा','Qty'),zl('बार','Times'),zl('औसत रेट','Avg rate'),zl('न्यू–मैक्स','Min–Max'),zl('विक्रेता','Sell'),zl('ग्राहक','Cust')],A.slice(0,300).map(z=>`<tr onclick="SX.sel={k:'item',id:this.dataset.k};sxSet('sel',SX.sel)" data-k="${sxE(z.k)}" class="tp"><td>${sxIt(z.k)}</td><td><b>${sxR(z.amt)}</b></td><td>${sxN(z.q)}</td><td>${z.n}</td><td>₹${sxN(z.amt/z.q)}</td><td>${sxN(z.min)}–${sxN(z.max)}</td><td>${z.se.size}</td><td>${z.cu.size}</td></tr>`))}
+  else if(SX.v=='seller'){const A=sxAgg(LF,x=>x.seller);h+=sxTbl([zl('विक्रेता / दुकान','Seller / shop'),zl('बिक्री','Sales'),zl('ऑर्डर','Ord'),zl('मात्रा','Qty'),zl('आइटम','Items'),zl('ग्राहक','Cust'),zl('औसत ऑर्डर','Avg')],A.slice(0,300).map(z=>`<tr class="tp" data-k="${sxE(z.k)}" onclick="SX.sel={k:'seller',id:this.dataset.k};sxSet('sel',SX.sel)"><td>${sxUn(z.k)}<div class="m" style="font-size:10px">${sxE(((usr(z.k)||{}).role)||'')}</div></td><td><b>${sxR(z.amt)}</b></td><td>${z.ords.size}</td><td>${sxN(z.q)}</td><td>${z.it.size}</td><td>${z.cu.size}</td><td>${sxR(z.amt/z.ords.size)}</td></tr>`))}
+  else if(SX.v=='cust'){const A=sxAgg(LF,x=>x.buyer);h+=sxTbl([zl('ग्राहक','Customer'),zl('खर्च','Spent'),zl('ऑर्डर','Ord'),zl('मात्रा','Qty'),zl('आइटम','Items'),zl('विक्रेता','Sell'),zl('आख़िरी','Last')],A.slice(0,300).map(z=>`<tr class="tp" data-k="${sxE(z.k)}" onclick="SX.sel={k:'cust',id:this.dataset.k};sxSet('sel',SX.sel)"><td>${sxUn(z.k)}<div class="m" style="font-size:10px">${sxE(((usr(z.k)||{}).phone)||'')}</div></td><td><b>${sxR(z.amt)}</b></td><td>${z.ords.size}</td><td>${sxN(z.q)}</td><td>${z.it.size}</td><td>${z.se.size}</td><td>${sxDt(z.last)}</td></tr>`))}
+  else h+=sxLed(LF);
+  h+='</div>'}
+ return h}
+function sxLed(L){const R=[...L].sort((x,y)=>y.t-x.t);return`<div class="m" style="font-size:12px;margin:4px 0">${R.length} ${zl('लेन-देन','transactions')} ${R.length>300?'('+zl('ऊपर के 300 दिख रहे, बाकी Export में','top 300 shown, rest in Export')+')':''}</div>`+sxTbl([zl('तारीख़','Date'),zl('आइटम','Item'),zl('विक्रेता','Seller'),zl('ग्राहक','Customer'),zl('मात्रा','Qty'),zl('रेट','Rate'),zl('रकम','Amt')],R.slice(0,300).map(x=>`<tr><td>${sxDt(x.t)}</td><td>${sxIt(x.name)}</td><td>${sxUn(x.seller)}</td><td>${sxUn(x.buyer)}</td><td>${sxN(x.q)}</td><td>₹${sxN(x.p)}</td><td><b>${sxR(x.amt)}</b></td></tr>`))}
+function sxDetail(L){const s=SX.sel,F=L.filter(x=>s.k=='item'?x.name==s.id:s.k=='seller'?x.seller==s.id:x.buyer==s.id);const tot=F.reduce((a,x)=>a+x.amt,0);
+ let h=`<div class="card"><div class="row sp"><b>${s.k=='item'?'🥬 '+sxIt(s.id):s.k=='seller'?'🏪 '+sxUn(s.id):'👤 '+sxUn(s.id)}</b><button class="sxc" onclick="SX.sel=null;sxSet('sel',null)">‹ ${zl('वापस','Back')}</button></div><div class="m" style="font-size:12px;margin:4px 0">${sxR(tot)} • ${F.length} ${zl('बिक्री-लाइन','sale lines')} • ${new Set(F.map(x=>x.o.id)).size} ${zl('ऑर्डर','orders')} • ${sxN(F.reduce((a,x)=>a+x.q,0))} ${zl('मात्रा','qty')}</div>`;
+ const bt=sxAgg(F,x=>sxBk(x.t,SX.g)).sort((p,q)=>p.k<q.k?-1:1).reverse();h+=`<b style="font-size:13px">${zl('समय के हिसाब से','Over time')}</b>`+sxTbl([zl('अवधि','Period'),zl('बिक्री','Sales'),zl('मात्रा','Qty'),zl('बार','Times'),zl('औसत रेट','Avg rate')],bt.slice(0,200).map(z=>`<tr><td>${sxE(sxBl(z.k,SX.g))}</td><td><b>${sxR(z.amt)}</b></td><td>${sxN(z.q)}</td><td>${z.n}</td><td>₹${sxN(z.amt/z.q)}</td></tr>`));
+ const sub=(t,kf,nm)=>`<b style="font-size:13px;display:block;margin-top:10px">${t}</b>`+sxTbl([nm,zl('बिक्री','Sales'),zl('मात्रा','Qty'),zl('बार','Times'),zl('औसत रेट','Avg rate'),zl('न्यू–मैक्स','Min–Max')],sxAgg(F,kf).slice(0,100).map(z=>`<tr><td>${z.nm}</td><td><b>${sxR(z.amt)}</b></td><td>${sxN(z.q)}</td><td>${z.n}</td><td>₹${sxN(z.amt/z.q)}</td><td>${sxN(z.min)}–${sxN(z.max)}</td></tr>`).map(x=>x));
+ const ag=(kf,nf)=>sxAgg(F,kf).map(z=>({...z,nm:nf(z.k)}));
+ const tb=(t,A,nm)=>`<b style="font-size:13px;display:block;margin-top:10px">${t}</b>`+sxTbl([nm,zl('बिक्री','Sales'),zl('मात्रा','Qty'),zl('बार','Times'),zl('औसत रेट','Avg rate'),zl('न्यू–मैक्स','Min–Max')],A.slice(0,100).map(z=>`<tr><td>${z.nm}</td><td><b>${sxR(z.amt)}</b></td><td>${sxN(z.q)}</td><td>${z.n}</td><td>₹${sxN(z.amt/z.q)}</td><td>${sxN(z.min)}–${sxN(z.max)}</td></tr>`));
+ if(s.k!='item')h+=tb('🥬 '+zl('कौन सा आइटम','Items'),ag(x=>x.name,sxIt),zl('आइटम','Item'));
+ if(s.k!='seller')h+=tb('🏪 '+zl('किस विक्रेता/दुकान से','From which seller/shop'),ag(x=>x.seller,sxUn),zl('विक्रेता','Seller'));
+ if(s.k!='cust')h+=tb('👤 '+zl('किस ग्राहक को','To which customer'),ag(x=>x.buyer,sxUn),zl('ग्राहक','Customer'));
+ h+=`<b style="font-size:13px;display:block;margin-top:10px">🧾 ${zl('हर बिक्री का रेट-इतिहास','Rate history of every sale')}</b>`+sxLed(F)+'</div>';return h}
+const _pgSX=page;page=function(u){if(u.role=='admin'){if(tab=='sx')return sxPage();if(tab=='home')return _pgSX(u)+`<div class="card tp" onclick="tab='sx';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>📈 ${zl('सेल्स हिस्ट्री और विश्लेषण','Sales history & analysis')}</b><div class="m" style="font-size:12px">${zl('आइटम • विक्रेता • ग्राहक • रेट • दैनिक से वार्षिक','Items • sellers • customers • rates • daily to yearly')}</div></div><span>›</span></div>`}return _pgSX(u)};
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
