@@ -3472,9 +3472,9 @@ function mkPDF(list){const pg=[];let c,y;const np=()=>{c=[];pg.push(c);y=800};
   y-=2;RC(X+190,y,W-196,.8,'0.30 0.78 0.60');y-=16;RC(X+186,y-6,W-190,22,'0.86 0.96 0.91');T(X+190,y,'GRAND TOTAL',10,1,'0.05 0.45 0.30 rg');RT(X+346,y,'Rs. '+GT_.toFixed(2),12,1);y-=22;
   const up=PUP(se);
   if(up){const u='upi://pay?pa='+up+'&pn='+encodeURIComponent(se.name)+'&am='+GT_.toFixed(2)+'&cu=INR&tn='+encodeURIComponent('FreshVeg '+String(o.id).slice(-8));
-   const q=qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount(),m=3,Z=72,sz=Z/(n+2*m),QX=X+W-Z-16,QY=y-Z;RC(QX,QY,Z,Z,'1 1 1');
+   const q=qrcode(0,'M');q.addData(u);q.make();const n=q.getModuleCount(),m=3,Z=72,sz=Z/(n+2*m),QX=X+W-Z-70,QY=y-Z;RC(QX,QY,Z,Z,'1 1 1');
    for(let r=0;r<n;r++){let s0=-1;for(let k=0;k<=n;k++){const d=k<n&&q.isDark(r,k);if(d&&s0<0)s0=k;if(!d&&s0>=0){RC(QX+(s0+m)*sz,QY+Z-(r+m+1)*sz,(k-s0)*sz,sz+.2,'0 0 0');s0=-1}}}
-   c.push('0.6 G '+QX+' '+QY+' '+Z+' '+Z+' re S');T(X+14,QY+Z-16,'Scan to pay (UPI)',10,1);T(X+14,QY+Z-31,'UPI: '+cut(up,28),9);T(X+14,QY+Z-45,'Amount: Rs. '+GT_.toFixed(2),9);y=QY-18}
+   c.push('0.6 G '+QX+' '+QY+' '+Z+' '+Z+' re S');CT(QX+Z/2,QY-13,'Scan to pay (UPI)',10,1);CT(QX+Z/2,QY-26,'UPI: '+cut(up,30),9);CT(QX+Z/2,QY-38,'Rs. '+GT_.toFixed(2),9);y=QY-54}
   else{T(X+12,y-10,'Seller has not added a UPI ID. Pay as agreed.',9);y-=28}
   RC(X+6,y-44,W-12,46,'0.88 0.97 0.93');CT(X+W/2,y-15,'Thank you! Visit again.',10,1,'0.05 0.45 0.30 rg');{const f=n=>n.toFixed(2),ox=X+W/2+78,oy=y-12,S3=.8,U=(x,yv)=>f(ox+(x-12)*S3)+' '+f(oy+(12-yv)*S3);c.push('0.05 0.45 0.30 RG 0.9 w 1 J 1 j '+U(12,2)+' m '+U(9,6)+' '+U(7.5,10)+' '+U(8,15)+' c '+U(12,20)+' l '+U(16,15)+' l '+U(16.5,10)+' '+U(15,6)+' '+U(12,2)+' c S '+U(12,2)+' m '+U(12,20)+' l S '+U(8,15)+' m '+U(4,18)+' l S '+U(16,15)+' m '+U(20,18)+' l S')}if(window.__thk){const T_=window.__thk,hh=15,ww=hh*T_.w/T_.h;c.push('q '+ww.toFixed(2)+' 0 0 '+hh+' '+(X+W/2-ww/2).toFixed(2)+' '+(y-38)+' cm /Im1 Do Q');c.im=1}else CT(X+W/2,y-34,'Dhanyavaad! Phir padhaarein.',9,0,'0.05 0.45 0.30 rg');frame(top,y-52)});
   return pdfOut(pg)}
