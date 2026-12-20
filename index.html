@@ -947,6 +947,32 @@ html body:not(#z):not(#y) .lgm .c>.card{padding:28px 30px!important;border-radiu
 .lgm .m{text-align:center}
 }
 @media(min-width:900px) and (max-width:999px){.lgw{grid-template-columns:1fr 1fr}.lga h1{font-size:32px}}
+
+@media(min-width:900px){
+html:has(.lgw){zoom:1!important;overflow:hidden!important}
+html body:has(.lgw){overflow:hidden!important;height:100vh}
+.lgw{height:100vh;min-height:0;overflow:hidden}
+.lga{padding:32px 6vw;gap:14px}
+.lga h1{font-size:clamp(28px,4vh,40px);margin-top:10px}
+.lga ul{margin-top:12px;gap:12px}
+.lga li{padding:11px 16px}
+.lgm{padding:14px 24px;min-height:0;overflow:hidden}
+html body:not(#z):not(#y) .lgm .c>.card{padding:20px 26px!important}
+.lgm .c .card h3{font-size:20px;margin:0 0 10px!important}
+.lgm .c input,.lgm .c select{height:42px;margin-bottom:8px}
+.lgm .c button[onclick="doLogin()"]{height:44px}
+.lgm .c .card .m{margin-top:4px!important;font-size:11px!important}
+.lgm>p{margin:2px 0!important;font-size:12px}
+.lgm .c>p{margin:2px 0!important;font-size:12px}
+}
+@media(min-width:900px) and (max-height:720px){
+.lga li span{display:none}.lga li{padding:8px 14px}.lga p{display:none}
+.lgm .c input,.lgm .c select{height:38px;margin-bottom:6px}
+html body:not(#z):not(#y) .lgm .c>.card{padding:14px 22px!important}
+}
+
+@media(min-width:900px){.lgm .c select{padding-top:0!important;padding-bottom:0!important;line-height:normal}}
+@media(min-width:900px) and (max-height:760px){.lgm .c>p:nth-of-type(2){display:none}.lgm .c{margin-top:34px}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
