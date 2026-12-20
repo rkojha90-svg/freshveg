@@ -765,6 +765,23 @@ html body:not(#z):not(#y) .dhero .dhs{margin-top:6px!important;padding-top:6px!i
 html body:not(#z) .c>.dg .card{padding:10px 6px!important}
 html body:not(#z) .c>.card.sec{padding:10px 14px!important}
 html body:not(#z) .c{gap:10px}}
+
+@media(min-width:1000px){
+html body::before,html body::after{display:none!important}
+html{background:#eef3f9!important}
+html body:not(#z):not(#y) .c>.card.sxtop,html body:not(#z):not(#y) .c>.card.sxtop+.card{grid-column:span 6;padding:8px 16px!important;border-left:1px solid #dfe7f1!important;box-shadow:inset 4px 0 0 #2f7ac9!important}
+html body:not(#z):not(#y) .c>.dhero{padding:6px 16px!important}
+html body:not(#z):not(#y) .dhero .dh1{font-size:15px!important}
+html body:not(#z):not(#y) .dhero .dh2{font-size:11px!important}
+html body:not(#z):not(#y) .dhero [style*="font-size:3"],html body:not(#z):not(#y) .dhero [style*="font-size:4"]{font-size:24px!important;line-height:1.1!important}
+html body:not(#z):not(#y) .dhero svg{max-height:38px!important}
+html body:not(#z):not(#y) .dhero *{margin-top:0!important}
+html body:not(#z):not(#y) .dhero .dhs{padding-top:4px!important;margin-top:4px!important;gap:4px!important}
+html body:not(#z):not(#y) .dhero .dhs *{font-size:12px!important}
+html body:not(#z):not(#y):not(#x) nav{border-right:1px solid #cfd9e6!important}
+html body:not(#z):not(#y) header{border-bottom:1px solid #cfd9e6!important}
+html body:not(#z):not(#y) .c{gap:8px}
+html body:not(#z):not(#y) .c>.card,html body:not(#z):not(#y) .c>.dg .card{padding-top:8px!important;padding-bottom:8px!important}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -5183,7 +5200,7 @@ function sxDetail(L){const s=SX.sel,F=L.filter(x=>s.k=='item'?x.name==s.id:s.k==
  if(s.k!='seller')h+=tb('🏪 '+zl('किस विक्रेता/दुकान से','From which seller/shop'),ag(x=>x.seller,sxUn),zl('विक्रेता','Seller'));
  if(s.k!='cust')h+=tb('👤 '+zl('किस ग्राहक को','To which customer'),ag(x=>x.buyer,sxUn),zl('ग्राहक','Customer'));
  h+=`<b style="font-size:13px;display:block;margin-top:10px">🧾 ${zl('हर बिक्री का रेट-इतिहास','Rate history of every sale')}</b>`+sxLed(F)+'</div>';return h}
-const _pgSX=page;page=function(u){if(u.role=='admin'){if(tab=='sx')return sxPage();if(tab=='home')return _pgSX(u)+`<div class="card tp" onclick="tab='sx';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>📈 ${zl('सेल्स हिस्ट्री और विश्लेषण','Sales history & analysis')}</b><div class="m" style="font-size:12px">${zl('आइटम • विक्रेता • ग्राहक • रेट • दैनिक से वार्षिक','Items • sellers • customers • rates • daily to yearly')}</div></div><span>›</span></div>`}return _pgSX(u)};
+const _pgSX=page;page=function(u){if(u.role=='admin'){if(tab=='sx')return sxPage();if(tab=='home')return `<div class="card tp sxtop" onclick="tab='sx';render()" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><div><b>📈 ${zl('सेल्स हिस्ट्री और विश्लेषण','Sales history & analysis')}</b><div class="m" style="font-size:12px">${zl('आइटम • विक्रेता • ग्राहक • रेट • दैनिक से वार्षिक','Items • sellers • customers • rates • daily to yearly')}</div></div><span>›</span></div>`+_pgSX(u)}return _pgSX(u)};
 
 /* ===== SALES DRILL-DOWN (everything tappable) ===== */
 SX.nav=[];
