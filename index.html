@@ -790,6 +790,17 @@ html body:not(#z):not(#y) .c>.hs+.tdr{display:flex;flex-direction:column;justify
 html body:not(#z):not(#y) .c>.gg~.card{grid-column:span 4}
 html body:not(#z):not(#y) .c>.card.ban{max-height:170px;overflow:hidden}
 html body:not(#z):not(#y) .c>.cts{gap:10px}}
+
+@media(min-width:1000px){
+html body:not(#z):not(#y) .c>.card{grid-column:span 6}
+html body:not(#z):not(#y) .c>.card.ban,html body:not(#z):not(#y) .c>.card.row.sp:first-child,html body:not(#z):not(#y) .c>.card.tdr,html body:not(#z):not(#y) .c>.card.xk{grid-column:1/-1}
+html body:not(#z):not(#y) .c>.card.sxtop,html body:not(#z):not(#y) .c>.card.sxtop+.card{grid-column:span 6}
+html body:not(#z):not(#y) .c>.card.sec.xk{grid-column:span 6}
+html body:not(#z):not(#y) .c{grid-auto-flow:row dense}
+html body:not(#z):not(#y) .c>table,html body:not(#z):not(#y) .c>.tw{grid-column:1/-1}
+}
+
+@media(min-width:1000px){html body:not(#z):not(#y) .c>.hero,html body:not(#z):not(#y) .c>.card:has(.hero),html body:not(#z):not(#y) .c>.card:has(table),html body:not(#z):not(#y) .c>.card:has(canvas){grid-column:1/-1}}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
