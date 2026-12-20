@@ -3527,6 +3527,29 @@ html[data-theme=dark] .ov{background:linear-gradient(165deg,#0f1d2b,#14262a 50%,
 nav .on{background:rgba(47,122,201,.13);border-radius:20px;margin:4px 2px}
 nav div{border-radius:20px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ===== ULTRA-HD POLISH ===== */
+html{-webkit-text-size-adjust:100%;text-rendering:geometricPrecision}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-kerning:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.011em;line-height:1.42}
+b,strong,h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h3{font-size:17px}
+.m,small{letter-spacing:-.005em}
+.card{padding:16px!important}
+.p{font-weight:800;letter-spacing:-.03em}
+img,svg,canvas{image-rendering:-webkit-optimize-contrast;image-rendering:high-quality;shape-rendering:geometricPrecision;backface-visibility:hidden}
+.im,.card img{transform:translateZ(0)}
+.card:hover .im{transform:none!important}
+img{filter:contrast(1.03) saturate(1.06)}
+@media (min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){
+ .card,header,nav,input,select,textarea,button.o,.o,.chips button{border-width:.5px!important}
+ .card{box-shadow:0 10px 30px rgba(31,80,140,.10),0 1px 2px rgba(31,80,140,.10),inset 0 .5px 0 rgba(255,255,255,.95)!important}
+ button,.b{border-width:.5px!important}
+}
+button,.b{font-weight:700;letter-spacing:-.005em;font-size:14.5px}
+input,select,textarea{font-size:15.5px}
+.ic,.card svg{stroke-linecap:round;stroke-linejoin:round}
+::selection{background:rgba(47,122,201,.25)}
+*{-webkit-tap-highlight-color:transparent}
 </style></head><body><div id="w" onclick="this.classList.toggle('f')"><div id="i"><div class="s"><img src="${J[0]}"></div><div class="s b"><img src="${J[1]}"></div></div></div></body></html>`}
 function adShare(){const en=S.lang=='en',d=document.createElement('div');d.id='adch';d.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';d.innerHTML=`<div style="background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:16px"><div style="font-weight:700;margin-bottom:12px;color:#12663f">${en?'Share card':'कार्ड शेयर करें'}</div><button style="width:100%;margin-bottom:10px" data-w="0">${en?'Card only':'सिर्फ़ कार्ड'}</button><button style="width:100%;margin-bottom:10px" data-w="1">${en?'Card with link':'कार्ड + लिंक के साथ'}</button><button style="width:100%;background:#eee;color:#333" data-w="x">${en?'Cancel':'रद्द करें'}</button></div>`;d.onclick=e=>{const w=e.target.getAttribute&&e.target.getAttribute('data-w');if(w==null&&e.target!==d)return;d.remove();if(w=='0'||w=='1')adShare2(+w)};document.body.append(d)}
 async function adShare2(wl){toast(S.lang=='en'?'Preparing…':'तैयार हो रहा है…');const sv=window.__adsv,E=new TextEncoder(),us=[E.encode(await adFlipHtml()),await adU8(sv[0]),await adU8(sv[1])],nm=['FreshVeg-Card-Flip.html','FreshVeg-Card-Front.png','FreshVeg-Card-Back.png'],ty=['text/html','image/png','image/png'],C=window.Capacitor||{},nat=C.isNativePlatform&&C.isNativePlatform(),txt=wl?(S.lang=='en'?'FreshVeg - fresh vegetables app. Download: ':'FreshVeg - ताज़ी सब्ज़ी ऐप। डाउनलोड: ')+AD_WEB:'';
