@@ -1008,6 +1008,8 @@ html[data-theme=dark] body:not(#z):not(#y):not(#x) .lgm .o.s{background:#1d2e41!
 html[data-theme=dark] .admt svg{color:#8cc8ff}}
 html[data-theme=dark] body:not(#z):not(#y):not(#x) .adw .lgm .m{color:#b8c9db!important}
 .adw .lgm .card .m{text-align:left!important}.adw .lgm .c{display:flex;flex-direction:column;gap:10px}
+.otpm{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}.otpm .oc{background:#fff;color:#1a2b22;border-radius:22px;padding:22px 18px;width:min(340px,92vw);box-sizing:border-box;flex:none;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.25)}.otpm .ot{font-size:18px;font-weight:700}.otpm .om{font-size:13px;opacity:.7;margin:6px 0 14px}.otpm input{display:inline-block!important;width:52px!important;min-width:0;height:58px;font-size:26px;font-weight:700;text-align:center;border:1.5px solid #cfd8d3;border-radius:14px;margin:0 4px;background:#fff;color:#111;padding:0}.otpm input:focus{border-color:#059669;outline:0}.otpm input.er{border-color:#dc2626;animation:otps .35s}.otpm .oe{color:#dc2626;font-weight:600;font-size:14px;min-height:20px;margin:12px 0 10px}.otpm .ob{display:flex;gap:8px}.otpm .ob button{flex:1;width:auto;white-space:nowrap;border-radius:99px;margin:0;padding:12px}@keyframes otps{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}html[data-theme=dark] body:not(#z):not(#y):not(#x) .otpm .oc{background:#1b2420;color:#e8f0ec}html[data-theme=dark] body:not(#z):not(#y):not(#x) .otpm input{background:#121a16;color:#fff;border-color:#3a4a42}
+.otpm .oc,.otpm .oc>div{text-align:center!important;width:auto}.otpm .oc>div.ob{display:flex!important;width:100%!important;box-sizing:border-box}.otpm .ob button{flex:1 1 0!important;width:auto!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -5235,13 +5237,28 @@ const OTP_FROM=1797753743486;
 (function(){const _p=pullImgs;pullImgs=async function(){try{const m=await idbG('map'),k=m?Object.keys(m).length:0,ts=+localStorage.fv_imgts||0;if(k>200&&Date.now()-ts<72e5){window.__imgOK=true;return}}catch(e){}await _p();try{if(window.__po===0&&window.__imgOK)localStorage.fv_imgts=Date.now()}catch(e){}}})();
 /* --- delivery OTP --- */
 S.otp=S.otp||{};
-async function otpLoad(){if(window.__otpL)return;const u=me();if(!u||u.id=='admin')return;const ids=S.orders.filter(o=>o.buyer==u.id&&o.dtype=='home'&&(o.status=='accepted'||o.status=='transit')&&!S.otp[o.id]).map(o=>o.id);if(!ids.length)return;window.__otpL=1;try{const r=await fetch(SB+'fv_otp?select=order_id,code&order_id=in.('+ids.map(encodeURIComponent).join(',')+')',{headers:H});if(r.ok){(await r.json()).forEach(x=>S.otp[x.order_id]=x.code);render()}}catch(e){}setTimeout(()=>window.__otpL=0,4000)}
-const _dpMove2=dpMove;dpMove=async function(id,st){const o=S.orders.find(x=>x.id==id);if(st!='delivered'||!o||o.t<OTP_FROM||o.dtype!='home')return _dpMove2(id,st);
+async function otpLoad(){if(window.__otpL)return;const u=me();if(!u||u.id=='admin')return;const ids=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')&&!S.otp[o.id]).map(o=>o.id);if(!ids.length)return;window.__otpL=1;try{const r=await fetch(SB+'fv_otp?select=order_id,code&order_id=in.('+ids.map(encodeURIComponent).join(',')+')',{headers:H});if(r.ok){(await r.json()).forEach(x=>S.otp[x.order_id]=x.code);render()}}catch(e){}setTimeout(()=>window.__otpL=0,4000)}
+const _dpMove2=dpMove;
+function otpAsk(id,done){document.querySelectorAll('.otpm').forEach(x=>x.remove());const d=document.createElement('div');d.className='otpm';
+ d.innerHTML=`<div class="oc"><div class="ot">${zl('डिलीवरी OTP डालें','Enter delivery OTP')}</div><div class="om">#${String(id).slice(-6).toUpperCase()} • ${zl('ग्राहक के ऐप में दिख रहा 4 अंक का कोड','4-digit code shown in the customer app')}</div><div>${[0,1,2,3].map(i=>`<input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code" data-i="${i}">`).join('')}</div><div class="oe" role="alert"></div><div class="ob"><button class="o" data-x>${zl('रद्द करें','Cancel')}</button><button data-ok>${zl('सबमिट करें','Submit')}</button></div></div>`;
+ document.body.appendChild(d);const ins=[...d.querySelectorAll('input')],er=d.querySelector('.oe');let busy=0;
+ const clr=()=>{ins.forEach(x=>{x.value='';x.classList.remove('er')});ins[0].focus()};
+ const bad=m=>{er.textContent=m;ins.forEach(x=>x.classList.add('er'));setTimeout(()=>{ins.forEach(x=>{x.value='';x.classList.remove('er')});ins[0].focus()},450)};
+ ins.forEach((x,i)=>{x.oninput=()=>{x.value=x.value.replace(/\D/g,'').slice(-1);er.textContent='';if(x.value&&i<3)ins[i+1].focus();if(ins.every(y=>y.value))go()};x.onkeydown=e=>{if(e.key=='Backspace'&&!x.value&&i>0)ins[i-1].focus();if(e.key=='Enter')go()};x.onpaste=e=>{const t=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,4);if(t){e.preventDefault();t.split('').forEach((c,j)=>ins[j].value=c);if(t.length==4)go()}}});
+ d.querySelector('[data-x]').onclick=()=>d.remove();d.querySelector('[data-ok]').onclick=()=>go();
+ async function go(){if(busy)return;const c=ins.map(x=>x.value).join('');if(c.length<4){er.textContent=zl('4 अंक का OTP डालें','Enter the 4-digit OTP');return}busy=1;er.textContent='';let r=null;try{r=await rpc('fv_deliver',{p_id:id,p_otp:c})}catch(e){}busy=0;
+  if(r&&r.ok){d.remove();try{const g=await fetch(SB+'orders?id=eq.'+encodeURIComponent(id),{headers:H}).then(x=>x.json());if(g&&g[0])dpSync(g[0]);else{const o=S.orders.find(x=>x.id==id);if(o)o.status='delivered'}}catch(e){const o=S.orders.find(x=>x.id==id);if(o)o.status='delivered'}toast(zl('डिलीवर हो गया','Delivered'));render();if(done)done();return}
+  if(r&&r.err=='wrong')bad(zl('गलत OTP। बचे प्रयास: ','Wrong OTP. Attempts left: ')+r.left);
+  else if(r&&r.err=='locked')bad(zl('कई गलत प्रयास। एडमिन से संपर्क करें।','Too many wrong attempts. Contact admin.'));
+  else if(r&&r.err=='notyours')bad(zl('यह ऑर्डर आपका नहीं है।','This order is not assigned to you.'));
+  else if(r&&r.err=='status')bad(zl('ऑर्डर अभी रास्ते में नहीं है।','Order is not on the way yet.'));
+  else bad(zl('अभी नहीं हो पाया। दोबारा कोशिश करें।','Could not complete. Try again.'))}
+ setTimeout(()=>ins[0].focus(),50)}
+dpMove=async function(id,st){const o=S.orders.find(x=>x.id==id);if(st!='delivered'||!o)return _dpMove2(id,st);
  if(isCash(o)&&!confirm(zl('क्या आपने ग्राहक से ₹'+o.total+' कैश ले लिया?','Did you collect ₹'+o.total+' cash from the customer?')))return;
- const c=prompt(zl('ग्राहक के पास जो 4 अंक का डिलीवरी कोड है, वह डालें','Enter the 4-digit delivery code shown to the customer'));if(c===null)return;
- let r=null;try{r=await rpc('fv_deliver',{p_id:id,p_otp:String(c).trim()})}catch(e){}
- if(r&&r.ok){try{const g=await fetch(SB+'orders?id=eq.'+encodeURIComponent(id),{headers:H}).then(x=>x.json());if(g&&g[0])dpSync(g[0]);else{o.status='delivered'}}catch(e){o.status='delivered'}toast('✅ '+zl('डिलीवर हो गया','Delivered'));render();return}
- alert(r&&r.err=='wrong'?zl('कोड गलत है। बचे प्रयास: ','Wrong code. Attempts left: ')+r.left:r&&r.err=='locked'?zl('कई गलत प्रयास। एडमिन से संपर्क करें।','Too many wrong attempts. Contact admin.'):zl('अभी नहीं हो पाया। दोबारा कोशिश करें।','Could not complete. Try again.'))};
+ otpAsk(id)};
+{const _ost=ost;ost=function(id,s){const o=S.orders.find(x=>x.id==id);if(s=='delivered'&&o&&S.me!='admin'){if(isCash(o)&&!confirm(zl('क्या आपने ग्राहक से ₹'+o.total+' कैश ले लिया?','Did you collect ₹'+o.total+' cash from the customer?')))return;return otpAsk(id)}return _ost(id,s)}}
+if(typeof odAct=='function'){const _oda=odAct;odAct=function(id,s){const o=S.orders.find(x=>x.id==id);if(s=='delivered'&&o&&S.me!='admin'){if(isCash(o)&&!confirm(zl('क्या आपने ग्राहक से ₹'+o.total+' कैश ले लिया?','Did you collect ₹'+o.total+' cash from the customer?')))return;return otpAsk(id)}return _oda(id,s)}}
 /* --- complaints / refunds --- */
 S.iss=S.iss||[];
 async function issLoad(){try{const r=await fetch(SB+'fv_issue?select=*&order=t.desc&limit=200',{headers:H});if(r.ok){S.iss=await r.json();return true}}catch(e){}return false}
@@ -5257,8 +5274,8 @@ const _page5=page;page=function(u){if(u.role=='admin'&&tab=='iss')return issAdmi
 const _orders6=orders;orders=function(u){otpLoad();if(!window.__issT||Date.now()-window.__issT>30000){window.__issT=Date.now();issLoad().then(ok=>{if(ok&&S.iss.length!=window.__issN){window.__issN=S.iss.length;render()}})}
  let h=_orders6(u);const mine=S.iss.filter(i=>i.buyer==u.id||i.seller==u.id);
  if(mine.length)h=`<div class="card"><b>⚠️ ${zl('शिकायतें','Complaints')}</b>${mine.slice(0,4).map(i=>`<div class="m" style="margin-top:6px"><b>#${String(i.order_id).slice(-6).toUpperCase()}</b> • ${ISK()[i.kind]||''} • ${ISS()[i.status]}${i.refund>0?' ₹'+i.refund:''}${i.note?'<br>📝 '+String(i.note).replace(/</g,'&lt;'):''}</div>`).join('')}</div>`+h;
- const act=S.orders.filter(o=>o.buyer==u.id&&o.dtype=='home'&&S.otp[o.id]&&(o.status=='accepted'||o.status=='transit'));
- if(act.length)h=`<div class="card" style="border:1.5px solid #059669;background:#effaf3"><b>🔑 ${zl('डिलीवरी कोड','Delivery code')}</b>${act.map(o=>`<div style="margin-top:6px">#${String(o.id).slice(-6).toUpperCase()} → <b style="font-size:24px;letter-spacing:5px">${S.otp[o.id]}</b></div>`).join('')}<div class="m">${zl('यह कोड सिर्फ़ सामान मिलने पर डिलीवरी पार्टनर को बताएँ।','Share this code with the delivery partner only when you receive the items.')}</div></div>`+h;
+ const act=S.orders.filter(o=>o.buyer==u.id&&S.otp[o.id]&&(o.status=='placed'||o.status=='accepted'||o.status=='transit'));
+ if(act.length)h=`<div class="card" style="border:1.5px solid #059669;background:#effaf3"><b>🔑 ${zl('डिलीवरी कोड','Delivery code')}</b>${act.map(o=>`<div style="margin-top:6px">#${String(o.id).slice(-6).toUpperCase()} → <b style="font-size:24px;letter-spacing:5px">${S.otp[o.id]}</b></div>`).join('')}<div class="m">${zl('हर ऑर्डर का अलग कोड है। यह कोड सिर्फ़ सामान मिलने पर डिलीवरी करने वाले को बताएँ।','Each order has its own code. Share it with the delivery person only when you receive the items.')}</div></div>`+h;
  return h};
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.card');},true);
 /* --- stock alerts --- */
