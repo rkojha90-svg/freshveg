@@ -1031,6 +1031,15 @@ html[data-theme=dark] body:not(#z):not(#y):not(#x) .adm input,html[data-theme=da
 html[data-theme=dark] body:not(#z):not(#y):not(#x) .adm .rw{border-color:#2d3a33}
 html[data-theme=dark] body:not(#z):not(#y):not(#x) .adbn .ads:not(.im){background:linear-gradient(135deg,#1d3a2e,#1c2e45);color:#e8f0ec}
 html[data-theme=dark] body:not(#z):not(#y):not(#x) .adbn .ar button{background:#1b2420;border-color:#2d3a33;color:#7fd8ac}
+
+.adbn{position:relative}.adbn .ads{color:#fff!important;min-height:112px;padding:16px 64px 16px 18px;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.adbn .ads.g0{background-image:linear-gradient(135deg,#ff9a3c,#ff5e62)}.adbn .ads.g1{background-image:linear-gradient(135deg,#1fb47a,#2bc0e4)}.adbn .ads.g2{background-image:linear-gradient(135deg,#7f53ac,#647dee)}.adbn .ads.g3{background-image:linear-gradient(135deg,#f7971e,#f5c400)}.adbn .ads.g4{background-image:linear-gradient(135deg,#ee0979,#ff6a00)}
+.adbn .ads.im{background-image:none}.adbn .ads b{font-size:18px;text-shadow:0 1px 4px rgba(0,0,0,.25)}.adbn .ads span.d{opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.adbn .ar{position:absolute;top:8px;right:8px;margin:0!important;gap:6px!important}.adbn .ar button{width:30px;height:30px;padding:0!important;justify-content:center;background:rgba(255,255,255,.85)!important;border:0!important;color:#16654a!important}.adbn .ar button svg{width:16px;height:16px}
+html[data-theme=dark] body:not(#z):not(#y):not(#x) .adbn .ads:not(.im){color:#fff}html[data-theme=dark] body:not(#z):not(#y):not(#x) .adbn .ar button{background:rgba(255,255,255,.85)!important;color:#16654a!important}
+html body:not(#z):not(#y):not(#x) .adbn .ar button{background:rgba(255,255,255,.9)!important;color:#16654a!important;border:0!important;box-shadow:none!important;width:30px;height:30px;padding:0!important}
+html body:not(#z):not(#y):not(#x) .adm .rw button,html body:not(#z):not(#y):not(#x) .adm .bt button:not(.p){background:#f4fbf7!important;color:#1c6b47!important;border:1px solid #cfe3d8!important;box-shadow:none!important}
+html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(135deg,#2fa36f,#58c795)!important;color:#fff!important;border:0!important}
 </style></head><body><div id="app"></div>
 <script>
 const $=s=>document.querySelector(s),LS='freshveg_v1';
@@ -5254,7 +5263,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='22-Dec 13:10 ads-banner';
+window.FV_BUILD='22-Dec 13:50 ads-color';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5653,10 +5662,10 @@ const SV={mega:'<svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l7 4V6L
 const E=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ADS=[],ADT=0,ADL=false,SEEN={},idx=0;
 window.adLoad=async function(force){if(ADL||(!force&&Date.now()-ADT<18e4))return;ADL=true;try{const r=await rpc('fv_ads_list');ADT=Date.now();if(Array.isArray(r)){const a=JSON.stringify(ADS.map(x=>x.id)),b=JSON.stringify(r.map(x=>x.id));ADS=r;if(a!==b||force)adPaint()}}catch(e){}ADL=false};
-function slides(){if(!ADS.length)return`<div class="ads" onclick="adForm()"><b>${zl('यहाँ आपका विज्ञापन','Your ad here')}</b><span class="d">${zl('अपनी दुकान या ऑफ़र का प्रचार करें','Promote your shop or offer')}</span></div>`;
- return ADS.map(a=>`<div class="ads${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i>`:''}<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}</div>`).join('')}
+function slides(){if(!ADS.length)return`<div class="ads g1" onclick="adForm()"><b>${zl('यहाँ आपका विज्ञापन','Your ad here')}</b><span class="d">${zl('अपनी दुकान या ऑफ़र का प्रचार करें','Promote your shop or offer')}</span></div>`;
+ return ADS.map(a=>`<div class="ads g${a.id%5}${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i>`:''}<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}</div>`).join('')}
 function dots(){return ADS.length>1?`<div class="dots">${ADS.map((a,i)=>`<u class="${i==idx?'on':''}"></u>`).join('')}</div>`:''}
-function bar(){const adm=S.me=='admin';return`<div class="ar">${adm?`<button onclick="adAdm()">${SV.gear}${zl('प्रबंधन','Manage')}</button>`:`<button onclick="adMine()">${SV.mega}${zl('मेरे विज्ञापन','My ads')}</button>`}<button onclick="adForm()">${SV.plus}${zl('विज्ञापन दें','Advertise')}</button></div>`}
+function bar(){const adm=S.me=='admin';return`<div class="ar">${adm?`<button onclick="adAdm()" title="${zl('प्रबंधन','Manage')}">${SV.gear}</button>`:`<button onclick="adMine()" title="${zl('मेरे विज्ञापन','My ads')}">${SV.mega}</button>`}<button onclick="adForm()" title="${zl('विज्ञापन दें','Advertise')}">${SV.plus}</button></div>`}
 function inner(){return`<div class="adt" onscroll="adSc(this)">${slides()}</div><div id="addots">${dots()}</div>${bar()}`}
 window.adHTML=function(){adLoad();return`<div class="adbn" id="adbn">${inner()}</div>`};
 function adPaint(){const e=document.getElementById('adbn');if(e){idx=0;e.innerHTML=inner();adSee()}}
@@ -5689,4 +5698,4 @@ window.adAct=async function(id,a){try{await rpc('fv_ad_admin',{p_id:id,p_act:a,p
 const _pa=page,_bn=banner;banner=function(u){return adHTML()+_bn(u)};page=function(u){const h=_pa(u);if(tab!='home'||u.role=='customer'||u.role=='vendor'||(typeof cg!='undefined'&&cg)||u.appr=='pending')return h;return adHTML()+h};
 })();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:22-Dec 13:10 ads-banner-->
+<!--FVB:22-Dec 13:50 ads-color-->
