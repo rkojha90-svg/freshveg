@@ -1044,7 +1044,8 @@ html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(1
 .ti{display:inline-flex;vertical-align:middle;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #e1e8e4;margin-right:5px;flex:none}.ti .im,.ti img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;padding:0!important;border:0!important;font-size:13px!important;display:flex;align-items:center;justify-content:center}
 .chips .sci{display:inline-flex;width:18px;height:18px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:5px;background:#fff}.chips .sci img{width:18px;height:18px;object-fit:cover;border-radius:50%}
 </style></head><body><div id="app"></div>
-<script>
+<script>window.sci=window.sci||function(){return''};window.tI=window.tI||function(x){return''};window.adHTML=window.adHTML||function(){return''};
+
 const $=s=>document.querySelector(s),LS='freshveg_v1';
 //---------------------------------------------------------------------
 //
@@ -5266,7 +5267,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='22-Dec 14:50 real-img-all';
+window.FV_BUILD='22-Dec 15:20 flash-fix';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5709,4 +5710,4 @@ window.sci=function(c){const P={'सब्ज़ी':'img/p/tamatar.jpg','फल
 ;(function(){window.tI=function(x,z){let h='';try{h=IM0({name:x.name,e:x.e||'',img:x.img},'s')}catch(e){}z=z||24;return`<span class="ti" style="width:${z}px;height:${z}px">${h}</span>`};
 const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg'};if(P[c])return`<span class="sci"><img src="${P[c]}" alt=""></span>`;return _s(c)};})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:22-Dec 14:50 real-img-all-->
+<!--FVB:22-Dec 15:20 flash-fix-->
