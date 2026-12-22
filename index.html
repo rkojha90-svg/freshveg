@@ -1055,6 +1055,9 @@ html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(1
 @keyframes adc{0%{opacity:1;transform:translate(0,0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--sw),150px) rotate(var(--r))}}
 .adbn .ads .rvl.go b{animation:adsh 1.6s 1.4s ease-in-out 2}@keyframes adsh{0%,100%{text-shadow:0 1px 4px rgba(0,0,0,.25)}50%{text-shadow:0 0 14px #fff,0 0 26px rgba(255,255,255,.8)}}
 .adbn .ads .fx b.fl{animation-duration:1.1s}
+
+.adbn .ads .fx s{border-radius:50%!important;height:auto!important;aspect-ratio:1;width:6px!important;box-shadow:0 0 6px 2px currentColor,0 0 14px 4px rgba(255,255,255,.55);color:inherit;filter:blur(.3px);animation-name:adl!important}
+@keyframes adl{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}30%{opacity:.35;transform:translate(calc(var(--sw)*.3),40px) scale(1.15)}45%{opacity:1}60%{opacity:.4}75%{opacity:1}100%{opacity:0;transform:translate(var(--sw),150px) scale(.7)}}
 </style></head><body><div id="app"></div>
 <script>window.sci=window.sci||function(){return''};window.tI=window.tI||function(x){return''};window.adHTML=window.adHTML||function(){return''};
 
@@ -5279,7 +5282,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='22-Dec 16:10 offer-burst2';
+window.FV_BUILD='22-Dec 16:30 offer-lights';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5690,7 +5693,7 @@ function adSee(){const a=ADS[idx];if(a&&!SEEN[a.id]){SEEN[a.id]=1;rpc('fv_ad_hit
 setInterval(()=>{const t=document.querySelector('#adbn .adt');if(!t||ADS.length<2||document.hidden||document.querySelector('.adm'))return;const w=t.clientWidth,n=(idx+1)%ADS.length;t.scrollTo({left:n*w,behavior:'smooth'})},4500);
 window.adGo=function(i){const sl=document.querySelectorAll('#adbn .ads')[i];if(!sl||!sl.querySelector('.fx'))return;const fx=sl.querySelector('.fx'),rv=sl.querySelector('.rvl');if(sl.dataset.t&&Date.now()-sl.dataset.t<3000)return;sl.dataset.t=Date.now();rv.classList.remove('go');fx.innerHTML='';const C=['#ffd54a','#ff5e62','#7cf29c','#5ad1ff','#ffffff','#ff8ad8','#ffb347','#b388ff'],R=Math.random;let h='<b class="fl"></b>';
  [[50,55,0],[22,45,.18],[78,45,.34]].forEach(([x,y,d])=>{for(let n=0;n<30;n++){const an=R()*6.283,dd=45+R()*110,sz=5+R()*8,st=n%4==0;h+=`<u class="${st?'st':''}" style="left:${x}%;top:${y}%;--dx:${Math.cos(an)*dd*1.6|0}px;--dy:${Math.sin(an)*dd*.9|0}px;width:${sz}px;height:${sz}px;background:${C[(n+x)%C.length]};animation-delay:${(d+R()*.12).toFixed(2)}s"></u>`}});
- for(let n=0;n<46;n++){const w=5+R()*6;h+=`<s style="left:${(R()*100).toFixed(1)}%;width:${w|0}px;height:${(w*1.7)|0}px;background:${C[n%C.length]};animation-duration:${(2.2+R()*2).toFixed(2)}s;animation-delay:${(.5+R()*3).toFixed(2)}s;--r:${(R()*720-360)|0}deg;--sw:${(R()*60-30)|0}px"></s>`}
+ for(let n=0;n<46;n++){const w=5+R()*6;h+=`<s style="left:${(R()*100).toFixed(1)}%;width:${(w*.8)|0}px;background:${C[n%C.length]};color:${C[n%C.length]};animation-duration:${(2.2+R()*2).toFixed(2)}s;animation-delay:${(.5+R()*3).toFixed(2)}s;--r:${(R()*720-360)|0}deg;--sw:${(R()*60-30)|0}px"></s>`}
  fx.innerHTML=h;void rv.offsetWidth;rv.classList.add('go')};
 window.adTap=function(id){const a=ADS.find(x=>x.id==id);if(!a)return;rpc('fv_ad_hit',{p_id:id,p_click:true}).catch(()=>{});let l=(a.link||'').trim();if(l){if(!/^https?:\/\//i.test(l))l='https://'+l;window.open(l,'_blank','noopener')}else if(a.phone)location.href='tel:'+a.phone};
 function pop(h){cls();const d=document.createElement('div');d.className='adm';d.id='admo';d.innerHTML=`<div class="ac">${h}</div>`;d.addEventListener('click',e=>{if(e.target==d)cls()});document.body.appendChild(d);try{vec(d)}catch(e){}}
@@ -5726,4 +5729,4 @@ window.sci=function(c){const P={'सब्ज़ी':'img/p/tamatar.jpg','फल
 ;(function(){window.tI=function(x,z){let h='';try{h=IM0({name:x.name,e:x.e||'',img:x.img},'s')}catch(e){}z=z||24;return`<span class="ti" style="width:${z}px;height:${z}px">${h}</span>`};
 const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg'};if(P[c])return`<span class="sci"><img src="${P[c]}" alt=""></span>`;return _s(c)};})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:22-Dec 16:10 offer-burst2-->
+<!--FVB:22-Dec 16:30 offer-lights-->
