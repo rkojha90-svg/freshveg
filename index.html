@@ -1058,6 +1058,10 @@ html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(1
 
 .adbn .ads .fx s{border-radius:50%!important;height:auto!important;aspect-ratio:1;width:6px!important;box-shadow:0 0 6px 2px currentColor,0 0 14px 4px rgba(255,255,255,.55);color:inherit;filter:blur(.3px);animation-name:adl!important}
 @keyframes adl{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:1}30%{opacity:.35;transform:translate(calc(var(--sw)*.3),40px) scale(1.15)}45%{opacity:1}60%{opacity:.4}75%{opacity:1}100%{opacity:0;transform:translate(var(--sw),150px) scale(.7)}}
+
+.adbn .ads .cd{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;background:rgba(0,0,0,.22);border-radius:99px;padding:4px 12px;color:#fff}.adbn .ads .cd svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.adbn .ads .cd b{font-size:13px!important;display:inline!important;font-variant-numeric:tabular-nums;text-shadow:none!important}
+.adbn .ads:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:adsw 4.5s 2.5s ease-in-out infinite;pointer-events:none}
+@keyframes adsw{0%{left:-80px}35%,100%{left:120%}}
 </style></head><body><div id="app"></div>
 <script>window.sci=window.sci||function(){return''};window.tI=window.tI||function(x){return''};window.adHTML=window.adHTML||function(){return''};
 
@@ -5282,7 +5286,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='22-Dec 16:30 offer-lights';
+window.FV_BUILD='22-Dec 20:55 offer-countdown';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5682,7 +5686,7 @@ const E=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 let ADS=[],ADT=0,ADL=false,SEEN={},idx=0;
 window.adLoad=async function(force){if(ADL||(!force&&Date.now()-ADT<18e4))return;ADL=true;try{const r=await rpc('fv_ads_list');ADT=Date.now();if(Array.isArray(r)){const a=JSON.stringify(ADS.map(x=>x.id)),b=JSON.stringify(r.map(x=>x.id));ADS=r;if(a!==b||force)adPaint()}}catch(e){}ADL=false};
 function slides(){if(!ADS.length)return`<div class="ads g1" onclick="adForm()"><b>${zl('यहाँ आपका विज्ञापन','Your ad here')}</b><span class="d">${zl('अपनी दुकान या ऑफ़र का प्रचार करें','Promote your shop or offer')}</span></div>`;
- return ADS.map(a=>`<div class="ads g${a.id%5}${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<div class="fx"></div><div class="rvl"><i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i><b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}</div>`:`<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}`}</div>`).join('')}
+ return ADS.map(a=>`<div class="ads g${a.id%5}${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<div class="fx"></div><div class="rvl"><i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i><b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}${a.ends?`<div class="cd" data-e="${E(a.ends)}"></div>`:''}</div>`:`<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}`}</div>`).join('')}
 function dots(){return ADS.length>1?`<div class="dots">${ADS.map((a,i)=>`<u class="${i==idx?'on':''}"></u>`).join('')}</div>`:''}
 function bar(){const adm=S.me=='admin';return`<div class="ar">${adm?`<button onclick="adAdm()" title="${zl('प्रबंधन','Manage')}">${SV.gear}</button>`:`<button onclick="adMine()" title="${zl('मेरे विज्ञापन','My ads')}">${SV.mega}</button>`}<button onclick="adForm()" title="${zl('विज्ञापन दें','Advertise')}">${SV.plus}</button></div>`}
 function inner(){return`<div class="adt" onscroll="adSc(this)">${slides()}</div><div id="addots">${dots()}</div>${bar()}`}
@@ -5695,7 +5699,9 @@ window.adGo=function(i){const sl=document.querySelectorAll('#adbn .ads')[i];if(!
  [[50,55,0],[22,45,.18],[78,45,.34]].forEach(([x,y,d])=>{for(let n=0;n<30;n++){const an=R()*6.283,dd=45+R()*110,sz=5+R()*8,st=n%4==0;h+=`<u class="${st?'st':''}" style="left:${x}%;top:${y}%;--dx:${Math.cos(an)*dd*1.6|0}px;--dy:${Math.sin(an)*dd*.9|0}px;width:${sz}px;height:${sz}px;background:${C[(n+x)%C.length]};animation-delay:${(d+R()*.12).toFixed(2)}s"></u>`}});
  for(let n=0;n<46;n++){const w=5+R()*6;h+=`<s style="left:${(R()*100).toFixed(1)}%;width:${(w*.8)|0}px;background:${C[n%C.length]};color:${C[n%C.length]};animation-duration:${(2.2+R()*2).toFixed(2)}s;animation-delay:${(.5+R()*3).toFixed(2)}s;--r:${(R()*720-360)|0}deg;--sw:${(R()*60-30)|0}px"></s>`}
  fx.innerHTML=h;void rv.offsetWidth;rv.classList.add('go')};
-window.adTap=function(id){const a=ADS.find(x=>x.id==id);if(!a)return;rpc('fv_ad_hit',{p_id:id,p_click:true}).catch(()=>{});let l=(a.link||'').trim();if(l){if(!/^https?:\/\//i.test(l))l='https://'+l;window.open(l,'_blank','noopener')}else if(a.phone)location.href='tel:'+a.phone};
+function cdTick(){document.querySelectorAll('#adbn .cd').forEach(e=>{const p=(e.dataset.e||'').split('-');if(p.length<3)return;const t=new Date(+p[0],+p[1]-1,+p[2],23,59,59).getTime()-Date.now();if(t<=0){e.textContent='';return}const d=Math.floor(t/864e5),h=Math.floor(t%864e5/36e5),m=Math.floor(t%36e5/6e4),sc=Math.floor(t%6e4/1e3),z=n=>String(n).padStart(2,'0');e.innerHTML=`<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>${zl('ख़त्म होने में','Ends in')} <b>${d?d+zl(' दिन ',' d '):''}${z(h)}:${z(m)}:${z(sc)}</b>`})}
+setInterval(cdTick,1000);setTimeout(cdTick,50);
+window.adTap=function(id){const a=ADS.find(x=>x.id==id);if(!a)return;rpc('fv_ad_hit',{p_id:id,p_click:true}).catch(()=>{});let l=(a.link||'').trim();if(l){if(!/^https?:\/\//i.test(l))l='https://'+l;window.open(l,'_blank','noopener')}else if(a.phone)location.href='tel:'+a.phone;else if(a.kind=='offer'&&typeof go=='function')go('cats')};
 function pop(h){cls();const d=document.createElement('div');d.className='adm';d.id='admo';d.innerHTML=`<div class="ac">${h}</div>`;d.addEventListener('click',e=>{if(e.target==d)cls()});document.body.appendChild(d);try{vec(d)}catch(e){}}
 function cls(){const d=document.getElementById('admo');if(d)d.remove()}window.adCls=cls;
 let IMG='';
@@ -5729,4 +5735,4 @@ window.sci=function(c){const P={'सब्ज़ी':'img/p/tamatar.jpg','फल
 ;(function(){window.tI=function(x,z){let h='';try{h=IM0({name:x.name,e:x.e||'',img:x.img},'s')}catch(e){}z=z||24;return`<span class="ti" style="width:${z}px;height:${z}px">${h}</span>`};
 const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg'};if(P[c])return`<span class="sci"><img src="${P[c]}" alt=""></span>`;return _s(c)};})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:22-Dec 16:30 offer-lights-->
+<!--FVB:22-Dec 20:55 offer-countdown-->
