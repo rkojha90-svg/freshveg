@@ -1043,6 +1043,12 @@ html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(1
 .sub span.sci{padding:0!important;margin:0 5px 0 0!important;border:0!important;background:none!important;box-sizing:border-box;min-width:20px;flex:none;display:inline-flex;width:20px;height:20px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:5px;background:#fff;border:1px solid #e1e8e4}.sub span.sci img{width:20px;height:20px;border-radius:50%;object-fit:cover;display:block}
 .ti{display:inline-flex;vertical-align:middle;border-radius:50%;overflow:hidden;background:#fff;border:1px solid #e1e8e4;margin-right:5px;flex:none}.ti .im,.ti img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;padding:0!important;border:0!important;font-size:13px!important;display:flex;align-items:center;justify-content:center}
 .chips .sci{display:inline-flex;width:18px;height:18px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:5px;background:#fff}.chips .sci img{width:18px;height:18px;object-fit:cover;border-radius:50%}
+
+.adbn .ads .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.adbn .ads .fx u{position:absolute;left:50%;top:50%;border-radius:50%;text-decoration:none;opacity:0;animation:adp .95s cubic-bezier(.1,.7,.3,1) forwards}.adbn .ads .fx b.fl{position:absolute;inset:0;background:radial-gradient(circle,#fff,transparent 60%);opacity:0;animation:adfl .9s .7s ease-out}
+.adbn .ads .rvl{opacity:0;position:relative}.adbn .ads .rvl.go{animation:adrv .8s .75s cubic-bezier(.2,1.4,.4,1) both}.adbn .ads .rvl b,.adbn .ads .rvl span.d{display:block}
+@keyframes adp{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1)}}
+@keyframes adfl{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+@keyframes adrv{0%{opacity:0;transform:scale(.5);filter:brightness(2.5)}45%{opacity:1;transform:scale(1.12);filter:brightness(1.7)}100%{opacity:1;transform:none;filter:none}}
 </style></head><body><div id="app"></div>
 <script>window.sci=window.sci||function(){return''};window.tI=window.tI||function(x){return''};window.adHTML=window.adHTML||function(){return''};
 
@@ -5267,7 +5273,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='22-Dec 15:20 flash-fix';
+window.FV_BUILD='22-Dec 15:50 offer-burst';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5667,15 +5673,16 @@ const E=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','
 let ADS=[],ADT=0,ADL=false,SEEN={},idx=0;
 window.adLoad=async function(force){if(ADL||(!force&&Date.now()-ADT<18e4))return;ADL=true;try{const r=await rpc('fv_ads_list');ADT=Date.now();if(Array.isArray(r)){const a=JSON.stringify(ADS.map(x=>x.id)),b=JSON.stringify(r.map(x=>x.id));ADS=r;if(a!==b||force)adPaint()}}catch(e){}ADL=false};
 function slides(){if(!ADS.length)return`<div class="ads g1" onclick="adForm()"><b>${zl('यहाँ आपका विज्ञापन','Your ad here')}</b><span class="d">${zl('अपनी दुकान या ऑफ़र का प्रचार करें','Promote your shop or offer')}</span></div>`;
- return ADS.map(a=>`<div class="ads g${a.id%5}${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i>`:''}<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}</div>`).join('')}
+ return ADS.map(a=>`<div class="ads g${a.id%5}${a.img?' im':''}" ${a.img?`style="background-image:url('${E(a.img)}')"`:''} onclick="adTap(${a.id})">${a.kind=='offer'?`<div class="fx"></div><div class="rvl"><i class="k">${zl('आज का ऑफ़र','Today\'s offer')}</i><b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}</div>`:`<b>${E(a.title)}</b>${a.body?`<span class="d">${E(a.body)}</span>`:''}`}</div>`).join('')}
 function dots(){return ADS.length>1?`<div class="dots">${ADS.map((a,i)=>`<u class="${i==idx?'on':''}"></u>`).join('')}</div>`:''}
 function bar(){const adm=S.me=='admin';return`<div class="ar">${adm?`<button onclick="adAdm()" title="${zl('प्रबंधन','Manage')}">${SV.gear}</button>`:`<button onclick="adMine()" title="${zl('मेरे विज्ञापन','My ads')}">${SV.mega}</button>`}<button onclick="adForm()" title="${zl('विज्ञापन दें','Advertise')}">${SV.plus}</button></div>`}
 function inner(){return`<div class="adt" onscroll="adSc(this)">${slides()}</div><div id="addots">${dots()}</div>${bar()}`}
-window.adHTML=function(){adLoad();return`<div class="adbn" id="adbn">${inner()}</div>`};
-function adPaint(){const e=document.getElementById('adbn');if(e){idx=0;e.innerHTML=inner();adSee()}}
-window.adSc=function(t){const w=t.clientWidth||1,i=Math.round(t.scrollLeft/w);if(i!=idx){idx=i;const d=document.getElementById('addots');if(d)d.innerHTML=dots();adSee()}};
+window.adHTML=function(){adLoad();setTimeout(()=>adGo(idx),30);return`<div class="adbn" id="adbn">${inner()}</div>`};
+function adPaint(){const e=document.getElementById('adbn');if(e){idx=0;e.innerHTML=inner();adSee();adGo(0)}}
+window.adSc=function(t){const w=t.clientWidth||1,i=Math.round(t.scrollLeft/w);if(i!=idx){idx=i;const d=document.getElementById('addots');if(d)d.innerHTML=dots();adSee();adGo(i)}};
 function adSee(){const a=ADS[idx];if(a&&!SEEN[a.id]){SEEN[a.id]=1;rpc('fv_ad_hit',{p_id:a.id,p_click:false}).catch(()=>{})}}
 setInterval(()=>{const t=document.querySelector('#adbn .adt');if(!t||ADS.length<2||document.hidden||document.querySelector('.adm'))return;const w=t.clientWidth,n=(idx+1)%ADS.length;t.scrollTo({left:n*w,behavior:'smooth'})},4500);
+window.adGo=function(i){const sl=document.querySelectorAll('#adbn .ads')[i];if(!sl||!sl.querySelector('.fx'))return;const fx=sl.querySelector('.fx'),rv=sl.querySelector('.rvl');if(sl.dataset.t&&Date.now()-sl.dataset.t<2500)return;sl.dataset.t=Date.now();rv.classList.remove('go');fx.innerHTML='';const C=['#ffd54a','#ff5e62','#7cf29c','#5ad1ff','#ffffff','#ff8ad8','#ffb347'];let h='';for(let n=0;n<34;n++){const a=Math.random()*6.283,d=40+Math.random()*120,sz=4+Math.random()*6;h+=`<u style="--dx:${Math.cos(a)*d*1.5|0}px;--dy:${Math.sin(a)*d*.8|0}px;width:${sz}px;height:${sz}px;background:${C[n%C.length]};animation-delay:${(Math.random()*.15).toFixed(2)}s"></u>`}fx.innerHTML='<b class="fl"></b>'+h;void rv.offsetWidth;rv.classList.add('go')};
 window.adTap=function(id){const a=ADS.find(x=>x.id==id);if(!a)return;rpc('fv_ad_hit',{p_id:id,p_click:true}).catch(()=>{});let l=(a.link||'').trim();if(l){if(!/^https?:\/\//i.test(l))l='https://'+l;window.open(l,'_blank','noopener')}else if(a.phone)location.href='tel:'+a.phone};
 function pop(h){cls();const d=document.createElement('div');d.className='adm';d.id='admo';d.innerHTML=`<div class="ac">${h}</div>`;d.addEventListener('click',e=>{if(e.target==d)cls()});document.body.appendChild(d);try{vec(d)}catch(e){}}
 function cls(){const d=document.getElementById('admo');if(d)d.remove()}window.adCls=cls;
@@ -5710,4 +5717,4 @@ window.sci=function(c){const P={'सब्ज़ी':'img/p/tamatar.jpg','फल
 ;(function(){window.tI=function(x,z){let h='';try{h=IM0({name:x.name,e:x.e||'',img:x.img},'s')}catch(e){}z=z||24;return`<span class="ti" style="width:${z}px;height:${z}px">${h}</span>`};
 const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg'};if(P[c])return`<span class="sci"><img src="${P[c]}" alt=""></span>`;return _s(c)};})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:22-Dec 15:20 flash-fix-->
+<!--FVB:22-Dec 15:50 offer-burst-->
