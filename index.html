@@ -3540,7 +3540,7 @@ function mkPDF(list){const pg=[];let c,y;const np=()=>{c=[];pg.push(c);y=800};
   EX.forEach(e=>{T(X+190,y,e[0],9,0,'0.4 g');RT(X+346,y,e[1],9,0,'0.4 g');y-=13});
   y-=2;RC(X+190,y,W-196,.8,'0.62 0.79 0.99');y-=16;GRB(X+186,y-6,W-190,22,26);RC(X+186,y-6.6,W-190,.8,'0.62 0.79 0.99');RC(X+186,y+15.4,W-190,.8,'0.62 0.79 0.99');T(X+190,y,'GRAND TOTAL',10,1,'0.13 0.20 0.58 rg');RT(X+346,y,'₹'+GT_.toFixed(2),12,1,'0.13 0.20 0.58 rg');y-=22;
   if(!up){T(X+12,y-10,'Seller has not added a UPI ID. Pay as agreed.',9);y-=28}else y=Math.min(y,qb);
-  RC(X+6,y-44,W-12,46,'0.949 0.969 1.00');RC(X+6,y-44,W-12,1.2,'0.62 0.79 0.99');RC(X+6,y+.5,W-12,1.2,'1 1 1');{const tt='Thank you! Visit again.',tw=[...tt].reduce((q,ch)=>q+(HB[ch]||.6),0)*10;T(X+W/2-tw/2,y-15,tt,10,1,'0.13 0.20 0.58 rg');const k=.075,ox=X+W/2+tw/2+16-128*k,oy=y-12-128*k,f=n=>n.toFixed(2),P=(x,yv)=>f(ox+x*k)+' '+f(oy+(256-yv)*k);if(window.__nmOn&&window.__nm){c.nm=1;const z=30;c.push('q '+z+' 0 0 '+z+' '+f(X+W/2+tw/2+16-z/2)+' '+f(y-12-z/2)+' cm /Im2 Do Q')}else{let d='0.13 0.20 0.58 rg ';NMP.forEach(o=>{d+=o[0]=='M'?P(o[1],o[2])+' m ':o[0]=='L'?P(o[1],o[2])+' l ':o[0]=='C'?P(o[1],o[2])+' '+P(o[3],o[4])+' '+P(o[5],o[6])+' c ':'h '});c.push(d+'f*')}}if(window.__thk){const T_=window.__thk,hh=15,ww=hh*T_.w/T_.h;c.push('q '+ww.toFixed(2)+' 0 0 '+hh+' '+(X+W/2-ww/2).toFixed(2)+' '+(y-38)+' cm /Im1 Do Q');c.im=1}else CT(X+W/2,y-34,'Dhanyavaad! Phir padhaarein.',9,0,'0.13 0.20 0.58 rg');frame(top,y-52)});
+  RC(X+6,y-44,W-12,46,'0.949 0.969 1.00');RC(X+6,y-44,W-12,1.2,'0.62 0.79 0.99');RC(X+6,y+.5,W-12,1.2,'1 1 1');{const tt='Thank you! Visit again.',tw=[...tt].reduce((q,ch)=>q+(HB[ch]||.6),0)*10;T(X+W/2-tw/2,y-15,tt,10,1,'0.13 0.20 0.58 rg');const k=.075,ox=X+W/2+tw/2+16-128*k,oy=y-12-128*k,f=n=>n.toFixed(2),P=(x,yv)=>f(ox+x*k)+' '+f(oy+(256-yv)*k);if(window.__nm){c.nm=1;const z=30;c.push('q '+z+' 0 0 '+z+' '+f(X+W/2+tw/2+16-z/2)+' '+f(y-12-z/2)+' cm /Im2 Do Q')}else{let d='0.13 0.20 0.58 rg ';NMP.forEach(o=>{d+=o[0]=='M'?P(o[1],o[2])+' m ':o[0]=='L'?P(o[1],o[2])+' l ':o[0]=='C'?P(o[1],o[2])+' '+P(o[3],o[4])+' '+P(o[5],o[6])+' c ':'h '});c.push(d+'f*')}}if(window.__thk){const T_=window.__thk,hh=15,ww=hh*T_.w/T_.h;c.push('q '+ww.toFixed(2)+' 0 0 '+hh+' '+(X+W/2-ww/2).toFixed(2)+' '+(y-38)+' cm /Im1 Do Q');c.im=1}else CT(X+W/2,y-34,'Dhanyavaad! Phir padhaarein.',9,0,'0.13 0.20 0.58 rg');frame(top,y-52)});
   return pdfOut(pg)}
 function prRle(a){const o=[];let i=0,n=a.length;while(i<n){let j=i+1;while(j<n&&a[j]==a[i]&&j-i<128)j++;if(j-i>=2){o.push(257-(j-i),a[i]);i=j}else{const st=i;j=i;while(j<n&&j-st<128&&!(j+1<n&&a[j]==a[j+1]))j++;if(j==st)j=st+1;o.push(j-st-1);for(let q=st;q<j;q++)o.push(a[q]);i=j}}o.push(128);let r='';for(let q=0;q<o.length;q+=8192)r+=String.fromCharCode.apply(null,o.slice(q,q+8192));return r}
 const PRC={};
@@ -5293,7 +5293,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='25-Dec 18:55 namaste-icon';
+window.FV_BUILD='25-Dec 19:10 namaste-hand';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5755,29 +5755,11 @@ window.sci=function(c){const P={'सब्ज़ी':'img/p/tamatar.jpg','फल
 ;(function(){window.tI=function(x,z){let h='';try{h=IM0({name:x.name,e:x.e||'',img:x.img},'s')}catch(e){}z=z||24;return`<span class="ti" style="width:${z}px;height:${z}px">${h}</span>`};
 const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adrak.jpg','सलाद':'img/p/kheera.jpg'};if(P[c])return`<span class="sci"><img src="${P[c]}" alt=""></span>`;return _s(c)};})();
 
-;(function(){function drawNamaste(x,S){x.clearRect(0,0,S,S);x.save();x.scale(S/256,S/256);x.translate(128,128);x.scale(.82,.82);x.translate(-128,-128);x.translate(8,-8);x.translate(128,236);x.rotate(-.30);x.translate(-128,-236);
- const ol='#b4744c',skF=['#fde1c0','#f4bf92','#dea077'],skB=['#f0c39a','#e3a578','#c98960'];
- const grad=(c,x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,c[1]);g.addColorStop(.45,c[0]);g.addColorStop(1,c[2]);return g};
- const hand=(ox,col,front)=>{x.save();x.translate(ox,0);
-  const L=96,R=160,top=34,w=(R-L)/4,hh=[10,0,5,20];
-  // body outline: 4 fingertips -> palm -> wrist
-  x.beginPath();x.moveTo(L,top+hh[0]+26);
-  for(let i=0;i<4;i++){const a=L+i*w,b=a+w,t=top+hh[i];x.lineTo(a,t+w/2);x.arc((a+b)/2,t+w/2,w/2,Math.PI,0);x.lineTo(b,i<3?top+hh[i+1]+w/2:t+w/2)}
-  x.lineTo(R+2,150);x.bezierCurveTo(R+6,180,R-2,200,R-12,214);x.lineTo(L+12,214);x.bezierCurveTo(L-2,200,L-8,170,L,130);x.closePath();
-  x.fillStyle=grad(col,L,R);x.fill();x.strokeStyle=ol;x.lineWidth=2.4;x.lineJoin='round';x.stroke();
-  if(front){x.strokeStyle='rgba(140,88,56,.55)';x.lineWidth=1.6;for(let i=1;i<4;i++){const a=L+i*w;x.beginPath();x.moveTo(a,top+Math.min(hh[i-1],hh[i])+w/2+3);x.lineTo(a,top+112);x.stroke()}
-   x.strokeStyle='rgba(140,88,56,.4)';[.52,.76].forEach(t=>{x.beginPath();x.moveTo(L+2,top+60+t*60);x.lineTo(R-2,top+60+t*60);x.stroke()});
-   // thumb
-   x.save();x.translate(L+16,160);x.rotate(.08);x.beginPath();x.ellipse(0,0,14,36,0,0,6.3);const tg=x.createLinearGradient(-14,0,14,0);tg.addColorStop(0,'#f1b88c');tg.addColorStop(1,'#fde1c0');x.fillStyle=tg;x.fill();x.strokeStyle=ol;x.lineWidth=2.2;x.stroke();
-   x.fillStyle='rgba(255,240,225,.8)';x.beginPath();x.ellipse(0,-26,6,5,0,0,6.3);x.fill();x.restore()}
-  x.restore()};
- hand(14,skB,false);
- // cuffs
- x.fillStyle='#2f45a8';x.beginPath();x.moveTo(92,212);x.lineTo(184,212);x.lineTo(190,262);x.lineTo(86,262);x.closePath();x.fill();x.fillStyle='#e8eefc';x.fillRect(92,210,92,8);
- hand(0,skF,true);
- x.fillStyle='#2f45a8';x.beginPath();x.moveTo(94,214);x.lineTo(162,214);x.lineTo(166,262);x.lineTo(88,262);x.closePath();x.fill();x.fillStyle='#e8eefc';x.fillRect(94,212,68,8);
- x.restore()}
-
+;(function(){function drawNamaste(x,S,col){x.clearRect(0,0,S,S);x.save();x.scale(S/256,S/256);col=col||'#21309e';x.fillStyle=col;x.strokeStyle=col;x.beginPath();NMP.forEach(o=>{if(o[0]=='M')x.moveTo(o[1],o[2]);else if(o[0]=='L')x.lineTo(o[1],o[2]);else if(o[0]=='C')x.bezierCurveTo(o[1],o[2],o[3],o[4],o[5],o[6]);else x.closePath()});x.fill();
+ x.lineCap='round';x.lineJoin='round';x.lineWidth=6.5;
+ const half=()=>{[[104,46,93,98],[116,44,111,96]].forEach(([a,b,c,d])=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()});
+  x.beginPath();x.moveTo(126,104);x.bezierCurveTo(112,112,104,130,106,150);x.stroke()};
+ half();x.translate(256,0);x.scale(-1,1);half();x.restore()}
 const g=async()=>{try{const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');drawNamaste(x,S);const al=x.getImageData(0,0,S,S).data,a=new Uint8Array(S*S);for(let i=0;i<a.length;i++)a[i]=al[i*4+3];const w=document.createElement('canvas');w.width=w.height=S;const y=w.getContext('2d');y.fillStyle='#f2f7ff';y.fillRect(0,0,S,S);y.drawImage(c,0,0);window.__nm={w:S,h:S,j:atob(w.toDataURL('image/jpeg',.93).split(',')[1]),a:prRle(a)}}catch(e){}};setTimeout(g,1600)})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:25-Dec 18:55 namaste-icon-->
+<!--FVB:25-Dec 19:10 namaste-hand-->
