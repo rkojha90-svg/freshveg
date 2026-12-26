@@ -1064,6 +1064,12 @@ html body:not(#z):not(#y):not(#x) .adm .bt button.p{background:linear-gradient(1
 @keyframes adsw{0%{left:-80px}35%,100%{left:120%}}
 .adbn .ads .rvl.nd{animation:none!important;opacity:1}.adbn .ads .rvl.nd b{animation:none!important}
 .adbn .ads .cc{margin-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;border:1.5px dashed rgba(255,255,255,.9);border-radius:10px;padding:4px 10px;font-size:12px;color:#fff;background:rgba(255,255,255,.14)}.adbn .ads .cc svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.7}.adbn .ads .cc b{display:inline!important;font-size:13px!important;letter-spacing:1px}.adbn .ads .cc u{text-decoration:none;opacity:.85;font-size:11px}
+
+.rch{margin:0 0 12px}.rct{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px;margin:2px 2px 8px;color:#1a4d36}.rct svg,.rcp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rcr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}.rcr::-webkit-scrollbar{display:none}
+html body:not(#z):not(#y):not(#x) .rcp{flex:none;display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:9px 16px;font-size:14px;color:#1c6b47!important;background:linear-gradient(135deg,#eafaf1,#e6f1ff)!important;border:1px solid #cfe9db!important;box-shadow:none!important}
+html[data-theme=dark] body:not(#z):not(#y):not(#x) .rct{color:#9be3c0}html[data-theme=dark] body:not(#z):not(#y):not(#x) .rcp{background:#1b2a24!important;color:#9be3c0!important;border-color:#2d4a3c!important}
+html body:not(#z):not(#y):not(#x) #rco .bt button{background:#f4fbf7!important;color:#1c6b47!important;border:1px solid #cfe3d8!important;box-shadow:none!important}html body:not(#z):not(#y):not(#x) #rco .bt button.p{background:linear-gradient(135deg,#2fa36f,#58c795)!important;color:#fff!important;border:0!important}
 </style></head><body><div id="app"></div>
 <script>window.sci=window.sci||function(){return''};window.tI=window.tI||function(x){return''};window.adHTML=window.adHTML||function(){return''};
 
@@ -5293,7 +5299,7 @@ try{const _t=toast;toast=function(m){_t(m);try{if(document.hidden&&window.Notifi
 document.addEventListener('click',function f(){document.removeEventListener('click',f);try{if(window.Notification&&Notification.permission=='default'&&S.me)Notification.requestPermission()}catch(e){}},{once:true});
 
 /* ===== where-is-my-order banner + build stamp ===== */
-window.FV_BUILD='25-Dec 19:50 namaste-line-real';
+window.FV_BUILD='26-Dec 11:40 recipe-kit';
 const _orders5=orders;orders=function(u){const h=_orders5(u);const A=S.orders.filter(o=>o.buyer==u.id&&(o.status=='placed'||o.status=='accepted'||o.status=='transit')).sort((a,b)=>b.t-a.t);if(!A.length)return h;
  const lb=o=>o.status=='placed'?zl('विक्रेता के स्वीकार करने का इंतज़ार','Waiting for seller to accept'):o.status=='accepted'?(o.dp?zl('स्वीकार हुआ — पार्टनर ','Accepted — partner ')+((usr(o.dp)||{}).name||''):zl('स्वीकार हुआ — तैयारी में','Accepted — being prepared')):zl('रास्ते में है','On the way');
  return`<div class="card" style="background:#eef6ff;border:1.5px solid #2a75b3"><b>📍 ${zl('आपके ऑर्डर अभी कहाँ हैं','Where your orders are now')}</b>${A.slice(0,4).map(o=>{const se=usr(o.seller)||{};return`<div style="margin-top:8px;padding-top:8px;border-top:1px solid #cfe0f0"><div class="row sp"><b>#${String(o.id).slice(-6).toUpperCase()} • ₹${o.total}</b><span class="m">${new Date(o.t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span></div><div>📤 ${zl('भेजा गया','Sent to')}: <b>${se.name||'—'}</b></div><div class="m">🕐 ${lb(o)}</div>${se.phone?`<a class="o s" style="text-decoration:none;border-radius:99px;display:inline-block;margin-top:4px" href="tel:${se.phone}" data-ph="1">📞 ${se.phone}</a>`:''}</div>`}).join('')}</div>`+h};
@@ -5766,5 +5772,25 @@ const _s=window.sci;window.sci=function(c){const P={'मसाला':'img/p/adr
  };
  half();x.translate(256,0);x.scale(-1,1);half();x.restore()}
 const g=async()=>{try{const S=384,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');drawNamaste(x,S);const al=x.getImageData(0,0,S,S).data,a=new Uint8Array(S*S);for(let i=0;i<a.length;i++)a[i]=al[i*4+3];const w=document.createElement('canvas');w.width=w.height=S;const y=w.getContext('2d');y.fillStyle='#f2f7ff';y.fillRect(0,0,S,S);y.drawImage(c,0,0);window.__nm={w:S,h:S,j:atob(w.toDataURL('image/jpeg',.93).split(',')[1]),a:prRle(a)}}catch(e){}};setTimeout(g,1600)})();
+
+;(function(){
+const E=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POT='<svg viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM2.5 11h19M9 7c0-1.4 1.2-1.4 1.2-2.8M13 7c0-1.4 1.2-1.4 1.2-2.8"/></svg>';
+const R=[['आलू गोभी','Aloo Gobi',['Aloo','Gobhi','Pyaaz','Tamatar','Adrak','Hari Mirch']],['पालक पनीर','Palak Paneer',['Palak','Paneer','Pyaaz','Tamatar','Lehsun','Adrak']],['मटर पनीर','Matar Paneer',['Matar','Paneer','Pyaaz','Tamatar','Adrak']],['भिंडी फ्राई','Bhindi Fry',['Bhindi','Pyaaz','Tamatar','Hari Mirch']],['बैंगन भर्ता','Baingan Bharta',['Baingan','Pyaaz','Tamatar','Lehsun','Hari Mirch']],['सरसों का साग','Sarson Saag',['Sarson Saag','Palak','Methi','Adrak','Lehsun','Hari Mirch']],['लौकी की सब्ज़ी','Lauki Sabzi',['Lauki','Tamatar','Pyaaz','Adrak']],['शिमला मिर्च आलू','Shimla Mirch Aloo',['Shimla Mirch','Aloo','Pyaaz','Tamatar']],['गाजर मटर','Gajar Matar',['Gajar','Matar','Aloo','Pyaaz']],['सलाद थाली','Salad Platter',['Kheera','Tamatar','Pyaaz','Gajar','Mooli','Nimbu']]];
+let SEL=null;
+const nm=n=>{const a=(typeof VN!='undefined'&&VN[n])||[];return zl(a[1]||a[0]||n,a[0]||n)};
+function match(u){const L=lst(u),by={};L.forEach(l=>{if(!by[l.name]||+l.price<+by[l.name].price)by[l.name]=l});return by}
+window.rcRow=function(){let by;try{by=match(usr(S.me))}catch(e){return ''}const ok=R.map((r,i)=>[r,i,r[2].filter(n=>by[n]).length]).filter(x=>x[2]>=3);if(!ok.length)return '';
+ return`<div class="rch"><div class="rct">${POT}<span>${zl('आज क्या बनाएँ?','What to cook today?')}</span></div><div class="rcr">${ok.map(([r,i])=>`<button class="rcp" onclick="rcOpen(${i})">${POT}${zl(r[0],r[1])}</button>`).join('')}</div></div>`};
+window.rcOpen=function(i){const r=R[i],by=match(usr(S.me));SEL={};const rows=r[2].map(n=>{const l=by[n];if(l)SEL[l.id]=1;return{n,l}});window.__rcR={r,rows};rcPaint()};
+function rcPaint(){const {r,rows}=window.__rcR;let t=0;rows.forEach(x=>{if(x.l&&SEL[x.l.id])t+=(+x.l.price)*(x.l.min>1?x.l.min:1)});
+ const d=document.getElementById('rco')||document.createElement('div');d.className='adm';d.id='rco';d.onclick=e=>{if(e.target==d)d.remove()};
+ d.innerHTML=`<div class="ac"><h3>${POT} ${zl(r[0],r[1])}</h3><p class="m" style="margin:0 0 6px">${zl('ज़रूरी सामान चुनें और एक टैप में कार्ट में जोड़ें','Pick the ingredients and add them to the cart in one tap')}</p>${rows.map(({n,l})=>l?`<div class="rw" style="display:flex;align-items:center;gap:8px;opacity:1"><input type="checkbox" style="width:20px;height:20px;flex:none;padding:0" ${SEL[l.id]?'checked':''} onchange="rcTog('${l.id}')">${tI(l,30)}<div style="flex:1"><b>${E(nm(n))}</b></div><div>₹${l.price}</div></div>`:`<div class="rw" style="display:flex;gap:8px;opacity:.5"><div style="flex:1"><b>${E(nm(n))}</b></div><div>${zl('उपलब्ध नहीं','Not available')}</div></div>`).join('')}
+ <div class="bt"><span style="flex:1;align-self:center;font-weight:700">${zl('कुल','Total')} ₹${t.toFixed(0)}</span><button onclick="document.getElementById('rco').remove()">${zl('बंद करें','Close')}</button><button class="p" onclick="rcAdd()">${zl('कार्ट में जोड़ें','Add to cart')}</button></div></div>`;
+ if(!d.parentNode)document.body.appendChild(d)}
+window.rcTog=function(id){SEL[id]=!SEL[id];rcPaint()};
+window.rcAdd=function(){const {rows}=window.__rcR;let n=0;rows.forEach(({l})=>{if(l&&SEL[l.id]){const c=S.cart.find(x=>x.id==l.id);if(c)c.q+=(l.min||1);else S.cart.push({id:l.id,q:l.min>1?l.min:1});n++}});const d=document.getElementById('rco');if(d)d.remove();if(n){save();toast(zl(n+' सामान कार्ट में जुड़ा','Added '+n+' items to cart'));render()}};
+const _b2=banner;banner=function(u){const h=_b2(u);if(u&&u.role=='customer'&&typeof tab!='undefined'&&tab=='home'){const r=window.rcRow();if(!r)return h;const i=h.indexOf('class="card ban"');if(i<0)return h+r;let st=h.lastIndexOf('<div',i),d=0,re=/<(\/?)div\b/g,m;re.lastIndex=st;while(m=re.exec(h)){d+=m[1]?-1:1;if(!d){const e=h.indexOf('>',m.index)+1;return h.slice(0,e)+r+h.slice(e)}}return h+r}return h};
+})();
 </script><div style="position:fixed;left:6px;bottom:2px;font-size:9px;opacity:.45;pointer-events:none;z-index:1" id="fvb"></div><script>document.getElementById('fvb').textContent='v '+window.FV_BUILD</script></body></html>
-<!--FVB:25-Dec 19:50 namaste-line-real-->
+<!--FVB:26-Dec 11:40 recipe-kit-->
